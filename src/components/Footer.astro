@@ -1,15 +1,15 @@
 ---
 import Logo from './Logo.astro';
-import { categories, url } from '../data/universe';
+import { categories, site, url } from '../data/universe';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container foot">
     <a href={url()} class="brand"><Logo size={28} /><span>SODOBERKI</span></a>
-    <p class="tag">Beyond the ordinary.</p>
+    <p class="tag" data-edit-live="site/motto">{site.motto}</p>
     <nav aria-label="Worlds">
-      {categories.map((c) => <a href={url(`/${c.slug}/`)}>{c.name}</a>)}
+      {categories.map((c) => <a href={url(`/${c.slug}/`)} data-edit-live={`${c.path}/name`}>{c.name}</a>)}
     </nav>
     <p class="copy">© {year} Sodoberki</p>
   </div>

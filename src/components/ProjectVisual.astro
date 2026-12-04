@@ -11,9 +11,11 @@ interface Props {
 }
 const { p, c } = Astro.props;
 const shots = (p.gallery ?? []).slice(0, 3);
+// unde stă proiectul în site.json (pentru editorul de pe pagină, `?edit`)
+const P = p.path;
 ---
 
-<div class:list={['pv', `pv--${p.kind}`]} aria-hidden="true">
+<div class:list={['pv', `pv--${p.kind}`]} aria-hidden="true" data-edit={P} data-edit-title={`Tot proiectul ${p.name}`}>
   <div class="glow"></div>
 
   {
@@ -25,15 +27,15 @@ const shots = (p.gallery ?? []).slice(0, 3);
         </div>
         <div class="inv-body">
           <small>You've been invited to join</small>
-          <strong>{p.name}</strong>
+          <strong data-edit-live={`${P}/name`}>{p.name}</strong>
           <div class="online">
             <span class="dot" /> Open to everyone
           </div>
-          <ul class="channels">
-            {(p.chips ?? []).map((ch) => (
-              <li>
+          <ul class="channels" data-edit-list={`${P}/chips`} data-edit-noadd>
+            {(p.chips ?? []).map((ch, i) => (
+              <li data-edit-item={`${P}/chips/${i}`}>
                 <span>#</span>
-                {ch}
+                <span data-edit-live={`${P}/chips/${i}`}>{ch}</span>
               </li>
             ))}
           </ul>
@@ -45,15 +47,15 @@ const shots = (p.gallery ?? []).slice(0, 3);
 
   {
     p.kind === 'bot' && (
-      <div class="panel chat">
+      <div class="panel chat" data-edit-list={`${P}/chat`} data-edit-noadd>
         <div class="chat-head">
           <span class="hash">#</span> bot-commands
         </div>
-        {(p.chat ?? []).map((m) => (
-          <div class="msg">
+        {(p.chat ?? []).map((m, i) => (
+          <div class="msg" data-edit-item={`${P}/chat/${i}`}>
             <div class="me">
               <span class="who you" />
-              <code>{m.cmd}</code>
+              <code data-edit-live={`${P}/chat/${i}/cmd`}>{m.cmd}</code>
             </div>
             <div class="bot">
               <span class="who">
@@ -61,9 +63,9 @@ const shots = (p.gallery ?? []).slice(0, 3);
               </span>
               <div>
                 <strong>
-                  {p.name} <em>BOT</em>
+                  <span data-edit-live={`${P}/name`}>{p.name}</span> <em>BOT</em>
                 </strong>
-                <p>{m.reply}</p>
+                <p data-edit-live={`${P}/chat/${i}/reply`}>{m.reply}</p>
               </div>
             </div>
           </div>
@@ -80,20 +82,20 @@ const shots = (p.gallery ?? []).slice(0, 3);
             <Icon name="gaming" size={22} />
           </span>
           <div>
-            <strong>{p.name}</strong>
-            <small>{p.server?.name ?? 'Sodoberki · Community server'}</small>
+            <strong data-edit-live={`${P}/name`}>{p.name}</strong>
+            <small data-edit-live={`${P}/server/name`}>{p.server?.name ?? 'Sodoberki · Community server'}</small>
           </div>
           <span class="status status--live">Live</span>
         </div>
-        <div class="modes">
-          {(p.chips ?? []).map((m) => (
-            <span>{m}</span>
+        <div class="modes" data-edit-list={`${P}/chips`} data-edit-noadd>
+          {(p.chips ?? []).map((m, i) => (
+            <span data-edit-item={`${P}/chips/${i}`} data-edit-live={`${P}/chips/${i}`}>{m}</span>
           ))}
         </div>
         <div class="addr">
           <small>Server address</small>
           <div class="addr-row">
-            <code>{p.server?.address ?? 'Revealed at launch'}</code>
+            <code data-edit-live={`${P}/server/address`}>{p.server?.address ?? 'Revealed at launch'}</code>
             <span class="copy">Copy</span>
           </div>
         </div>
@@ -113,7 +115,7 @@ const shots = (p.gallery ?? []).slice(0, 3);
           <i />
           <i />
           <i />
-          <span class="url">{p.url ?? 'sodoberki.io'}</span>
+          <span class="url" data-edit-live={`${P}/url`}>{p.url ?? 'sodoberki.io'}</span>
         </div>
         <div class="b-page">
           <div class="b-hero">
@@ -135,7 +137,7 @@ const shots = (p.gallery ?? []).slice(0, 3);
     p.kind === 'app' && (
       <div class="fan">
         {shots.map((s, i) => (
-          <Image src={s.src} alt="" width={300} quality={80} class={`shot s${i}`} loading="eager" />
+          <Image src={s.src} alt="" width={300} quality={80} class={`shot s${i}`} loading="eager" data-edit-src={`${P}/gallery/${s.n}/src`} />
         ))}
       </div>
     )
@@ -149,14 +151,22 @@ const shots = (p.gallery ?? []).slice(0, 3);
             <span class="ph-notch" />
             <div class="ph-view">
               {(p.gallery ?? []).map((g, i) => (
-                <Image src={g.src} alt="" width={340} quality={82} class={i === 0 ? 'slide on' : 'slide'} loading="eager" />
+                <Image
+                  src={g.src}
+                  alt=""
+                  width={340}
+                  quality={82}
+                  class={i === 0 ? 'slide on' : 'slide'}
+                  loading="eager"
+                  data-edit-src={`${P}/gallery/${g.n}/src`}
+                />
               ))}
             </div>
           </div>
         </div>
         <div class="ph-caption">
           {(p.gallery ?? []).map((g, i) => (
-            <span class:list={['cap', { on: i === 0 }]}>{g.alt}</span>
+            <span class:list={['cap', { on: i === 0 }]} data-edit-live={`${P}/gallery/${g.n}/alt`}>{g.alt}</span>
           ))}
         </div>
         <div class="ph-dots">
@@ -178,15 +188,15 @@ const shots = (p.gallery ?? []).slice(0, 3);
           </div>
           <span class="j-run">Search again</span>
         </div>
-        <ul class="j-list">
-          {(p.matches ?? []).map((m) => (
-            <li>
+        <ul class="j-list" data-edit-list={`${P}/matches`} data-edit-noadd>
+          {(p.matches ?? []).map((m, i) => (
+            <li data-edit-item={`${P}/matches/${i}`}>
               <span class="j-score" style={`--s:${m.score}`}>
-                <b>{m.score}</b>
+                <b data-edit-live={`${P}/matches/${i}/score`}>{m.score}</b>
               </span>
               <span class="j-txt">
-                <strong>{m.title}</strong>
-                <small>{m.meta}</small>
+                <strong data-edit-live={`${P}/matches/${i}/title`}>{m.title}</strong>
+                <small data-edit-live={`${P}/matches/${i}/meta`}>{m.meta}</small>
               </span>
               {m.fresh && <em class="j-new">New</em>}
             </li>

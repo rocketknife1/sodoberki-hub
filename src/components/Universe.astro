@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { categories, paletteVars, url } from '../data/universe';
+import { categories, paletteVars, site, url } from '../data/universe';
 ---
 
 <section class="universe" id="universe">
   <div class="container head">
-    <h2 class="section-title reveal">Explore the Universe</h2>
-    <p class="sub reveal">Four worlds, one identity. Pick a planet.</p>
+    <h2 class="section-title reveal" data-edit="site/universeTitle">{site.universeTitle}</h2>
+    <p class="sub reveal" data-edit="site/universeSub">{site.universeSub}</p>
   </div>
 
   <div class="stage reveal" data-orbit>
@@ -45,21 +45,29 @@ import { categories, paletteVars, url } from '../data/universe';
               ))}
             </span>
           </span>
-          <span class="label">{c.name}</span>
+          <span class="label" data-edit-live={`${c.path}/name`}>{c.name}</span>
         </a>
       ))
     }
   </div>
 
-  <div class="container cards">
+  <div class="container cards" data-edit-list="categories" data-edit-add-label="Lume nouă">
     {
       categories.map((c, i) => (
-        <a class="card spot reveal" href={url(`/${c.slug}/`)} data-cat={c.slug} style={`${paletteVars(c)};animation-delay:${i * 70}ms`}>
+        <a
+          class="card spot reveal"
+          href={url(`/${c.slug}/`)}
+          data-cat={c.slug}
+          style={`${paletteVars(c)};animation-delay:${i * 70}ms`}
+          data-edit-item={c.path}
+          data-edit={c.path}
+          data-edit-title={`Lumea ${c.name}`}
+        >
           <span class="ic">
             <Icon name={c.icon} size={30} />
           </span>
-          <h3>{c.name}</h3>
-          <p>{c.short}</p>
+          <h3 data-edit-live={`${c.path}/name`}>{c.name}</h3>
+          <p data-edit-live={`${c.path}/short`}>{c.short}</p>
           <span class="go">
             {c.projects.length} {c.projects.length === 1 ? 'project' : 'projects'} <Icon name="arrow-right" size={15} />
           </span>

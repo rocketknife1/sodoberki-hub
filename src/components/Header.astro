@@ -21,7 +21,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
         categories.map((c) => (
           <a href={url(`/${c.slug}/`)} class:list={['nav-link', { active: current === c.slug }]} style={paletteVars(c)}>
             <span class="dot" />
-            {c.name}
+            <span data-edit-live={`${c.path}/name`}>{c.name}</span>
           </a>
         ))
       }
@@ -35,19 +35,19 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
         </button>
         <div class="dc-pop" id="dc-pop">
           <p class="dc-head">Discord</p>
-          <a class="dc-item" href={social.discordProfile} target="_blank" rel="noopener">
+          <a class="dc-item" href={social.discordProfile} data-edit-href="social/discordProfile" target="_blank" rel="noopener">
             <span class="dc-ico me"><Logo size={22} /></span>
-            <span class="dc-txt"><b>Personal</b><small>@{social.discordUser}</small></span>
+            <span class="dc-txt"><b>Personal</b><small>@<span data-edit-live="social/discordUser">{social.discordUser}</span></small></span>
             <span class="dc-go"><Icon name="arrow-right" size={16} /></span>
           </a>
-          <a class="dc-item" href={social.discordInvite} target="_blank" rel="noopener">
+          <a class="dc-item" href={social.discordInvite} data-edit-href="social/discordInvite" target="_blank" rel="noopener">
             <span class="dc-ico srv"><Icon name="discord" size={19} /></span>
             <span class="dc-txt"><b>Community</b><small>Join the Sodoberki server</small></span>
             <span class="dc-go"><Icon name="arrow-right" size={16} /></span>
           </a>
         </div>
       </div>
-      <a href={social.steam} class="social" aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={21} /></a>
+      <a href={social.steam} data-edit-href="social/steam" class="social" aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={21} /></a>
       <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -58,18 +58,18 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
       categories.map((c) => (
         <a href={url(`/${c.slug}/`)} class:list={{ active: current === c.slug }} style={paletteVars(c)}>
           <span class="dot" />
-          {c.name}
+          <span data-edit-live={`${c.path}/name`}>{c.name}</span>
         </a>
       ))
     }
     <div class="m-social">
-      <a class="m-dc" href={social.discordProfile} target="_blank" rel="noopener">
-        <Icon name="discord" size={20} /><span><b>Personal</b><small>@{social.discordUser}</small></span>
+      <a class="m-dc" href={social.discordProfile} data-edit-href="social/discordProfile" target="_blank" rel="noopener">
+        <Icon name="discord" size={20} /><span><b>Personal</b><small>@<span data-edit-live="social/discordUser">{social.discordUser}</span></small></span>
       </a>
-      <a class="m-dc" href={social.discordInvite} target="_blank" rel="noopener">
+      <a class="m-dc" href={social.discordInvite} data-edit-href="social/discordInvite" target="_blank" rel="noopener">
         <Icon name="discord" size={20} /><span><b>Community</b><small>Join the server</small></span>
       </a>
-      <a href={social.steam} aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={22} /></a>
+      <a href={social.steam} data-edit-href="social/steam" aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={22} /></a>
     </div>
   </nav>
 </header>

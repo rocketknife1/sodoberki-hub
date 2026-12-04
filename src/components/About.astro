@@ -1,22 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { categories, allProjects, projectHref, statusLabel, url } from '../data/universe';
+import { categories, allProjects, projectHref, site, statusLabel, url } from '../data/universe';
 const live = allProjects.filter((p) => p.status === 'live').length;
 ---
 
 <section class="about container" id="about">
   <div class="text reveal">
     <h2>A digital <span>universe</span><br />built by Sodoberki</h2>
-    <p>
-      From game servers to websites and mobile games, every project lives under one name. New ones join the
-      universe as they launch.
-    </p>
+    <p data-edit="site/aboutText">{site.aboutText}</p>
     <dl class="stats">
       <div><dt>{categories.length}</dt><dd>Worlds</dd></div>
       <div><dt>{allProjects.length}</dt><dd>Projects</dd></div>
       <div><dt>{live}</dt><dd>Live now</dd></div>
     </dl>
-    <a href={url('/community/')} class="btn btn--sm">Join the community <Icon name="arrow-right" size={16} /></a>
+    <a href={url('/community/')} class="btn btn--sm"><span data-edit="site/aboutButton">{site.aboutButton}</span> <Icon name="arrow-right" size={16} /></a>
   </div>
 
   <div class="console-wrap reveal">
@@ -29,8 +26,8 @@ const live = allProjects.filter((p) => p.status === 'live').length;
           allProjects.map((p) => (
             <li>
               <span class={`dot dot--${p.status}`} title={statusLabel[p.status]} />
-              <a href={projectHref(p.category, p)}>{p.name}</a>
-              <em>{p.category.name}</em>
+              <a href={projectHref(p.category, p)} data-edit-live={`${p.path}/name`}>{p.name}</a>
+              <em data-edit-live={`${p.category.path}/name`}>{p.category.name}</em>
             </li>
           ))
         }

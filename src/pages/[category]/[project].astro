@@ -29,10 +29,11 @@ const gallery = await Promise.all(
 );
 
 const steps = await Promise.all(
-  (p.steps ?? []).map(async (s) => ({ ...s, pic: await getImage({ src: s.img, width: 1120, format: 'webp', quality: 88 }) })),
+  (p.steps ?? []).map(async (s) => ({ ...s, pic: await getImage({ src: s.img.src, width: 1120, format: 'webp', quality: 88 }) })),
 );
 
-const facts = [{ label: 'Status', value: statusLabel[p.status] }, ...p.facts];
+// unde stă proiectul în site.json (pentru editorul de pe pagină, `?edit`)
+const P = p.path;
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -62,11 +63,11 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
     <section class="p-hero">
       <div class="container grid">
         <div class="text">
-          <a href={url(`/${c.slug}/`)} class="back"><Icon name="arrow-left" size={16} /> Back to {c.name}</a>
+          <a href={url(`/${c.slug}/`)} class="back"><Icon name="arrow-left" size={16} /> Back to <span data-edit-live={`${c.path}/name`}>{c.name}</span></a>
           <span class={`status status--${p.status}`}>{statusLabel[p.status]}</span>
-          <h1>{p.name}</h1>
-          <p class="tagline">{p.tagline}</p>
-          <div class="ctas">
+          <h1 data-edit={`${P}/name`}>{p.name}</h1>
+          <p class="tagline" data-edit={`${P}/tagline`}>{p.tagline}</p>
+          <div class="ctas" data-edit-list={`${P}/links`} data-edit-add-label="Buton">
             {
               p.links.map((l, k) => (
                 <a
@@ -74,8 +75,11 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
                   href={l.href}
                   target={isExternal(l.href) ? '_blank' : undefined}
                   rel={isExternal(l.href) ? 'noopener' : undefined}
+                  data-edit-item={`${P}/links/${k}`}
+                  data-edit={`${P}/links/${k}`}
+                  data-edit-href={`${P}/links/${k}/href`}
                 >
-                  {l.label} <Icon name="arrow-right" size={17} />
+                  <span data-edit-live={`${P}/links/${k}/label`}>{l.label}</span> <Icon name="arrow-right" size={17} />
                 </a>
               ))
             }
@@ -85,19 +89,19 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
               <div class="addr">
                 <small>Server address</small>
                 <div class="addr-row">
-                  <code>{p.server.address}</code>
+                  <code data-edit={`${P}/server/address`}>{p.server.address}</code>
                   <button type="button" class="copy" data-copy={p.server.address}>
                     Copy
                   </button>
                 </div>
                 <p class="addr-hint">
-                  Or open the game console and type <code>connect {p.server.address}</code>
+                  Or open the game console and type <code>connect <span data-edit-live={`${P}/server/address`}>{p.server.address}</span></code>
                 </p>
               </div>
             )
           }
-          <ul class="tags">
-            {p.tags.map((t) => <li>{t}</li>)}
+          <ul class="tags" data-edit-list={`${P}/tags`} data-edit={`${P}/tags`} data-edit-noadd>
+            {p.tags.map((t, i) => <li data-edit-item={`${P}/tags/${i}`} data-edit-live={`${P}/tags/${i}`}>{t}</li>)}
           </ul>
         </div>
         <ProjectVisual p={p} c={c} />
@@ -105,18 +109,34 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
     </section>
 
     <section class="container overview">
-      <div class="about reveal">
+      <div class="about reveal" data-edit-list={`${P}/about`} data-edit-add-label="Paragraf">
         <h2 class="h">Overview</h2>
-        {p.about.map((para) => <p>{para}</p>)}
-        {p.banner && <Image src={p.banner.src} alt={p.banner.alt} width={900} quality={85} class="banner" />}
+        {p.about.map((para, i) => <p data-edit-item={`${P}/about/${i}`} data-edit={`${P}/about/${i}`}>{para}</p>)}
+        {
+          p.banner && (
+            <Image
+              src={p.banner.src}
+              alt={p.banner.alt}
+              width={900}
+              quality={85}
+              class="banner"
+              data-edit={`${P}/banner/src`}
+              data-edit-alt={`${P}/banner/alt`}
+            />
+          )
+        }
       </div>
       <aside class="facts reveal">
-        <dl>
+        <dl data-edit-list={`${P}/facts`} data-edit-add-label="Rând">
+          <div>
+            <dt>Status</dt>
+            <dd>{statusLabel[p.status]}</dd>
+          </div>
           {
-            facts.map((f) => (
-              <div>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
+            p.facts.map((f, k) => (
+              <div data-edit-item={`${P}/facts/${k}`} data-edit={`${P}/facts/${k}`}>
+                <dt data-edit-live={`${P}/facts/${k}/label`}>{f.label}</dt>
+                <dd data-edit-live={`${P}/facts/${k}/value`}>{f.value}</dd>
               </div>
             ))
           }
@@ -129,22 +149,25 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
         <section class="container how" data-steps>
           <h2 class="section-title reveal">How it works</h2>
           <div class="how-grid reveal">
-            <ol class="how-list">
+            <ol class="how-list" data-edit-list={`${P}/steps`} data-edit-add-label="Pas">
               {steps.map((s, k) => (
-                <li>
+                <li data-edit-item={`${P}/steps/${s.img.n}`} data-edit={`${P}/steps/${s.img.n}`}>
                   <button type="button" class:list={['how-step', { on: k === 0 }]} data-step={k} aria-pressed={k === 0 ? 'true' : 'false'}>
                     <span class="how-n">{k + 1}</span>
                     <span class="how-txt">
-                      <b>{s.title}</b>
-                      <small>{s.text}</small>
+                      <b data-edit-live={`${P}/steps/${s.img.n}/title`}>{s.title}</b>
+                      <small data-edit-live={`${P}/steps/${s.img.n}/text`}>{s.text}</small>
                     </span>
                   </button>
                 </li>
               ))}
             </ol>
-            <figure class="how-screen">
+            <figure class="how-screen" data-edit-list={`${P}/steps`} data-edit-noadd>
               {steps.map((s, k) => (
                 <img
+                  data-edit-item={`${P}/steps/${s.img.n}`}
+                  data-edit-src={`${P}/steps/${s.img.n}/img`}
+                  data-edit-alt={`${P}/steps/${s.img.n}/alt`}
                   class:list={['how-img', { on: k === 0 }]}
                   src={s.pic.src}
                   alt={s.alt}
@@ -165,11 +188,16 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
       p.features.length > 0 && (
         <section class="container features">
           <h2 class="section-title reveal">Features</h2>
-          <div class="f-grid" style={`--cols:${fCols}`}>
+          <div class="f-grid" style={`--cols:${fCols}`} data-edit-list={`${P}/features`} data-edit-add-label="Funcție">
             {p.features.map((f, k) => (
-              <article class="feature spot reveal" style={`animation-delay:${k * 70}ms`}>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
+              <article
+                class="feature spot reveal"
+                style={`animation-delay:${k * 70}ms`}
+                data-edit-item={`${P}/features/${k}`}
+                data-edit={`${P}/features/${k}`}
+              >
+                <h3 data-edit-live={`${P}/features/${k}/title`}>{f.title}</h3>
+                <p data-edit-live={`${P}/features/${k}/text`}>{f.text}</p>
               </article>
             ))}
           </div>
@@ -184,13 +212,13 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
           <div class="cmd-grid">
             <div class="cmd-col reveal">
               <h3 class="h">For everyone</h3>
-              <dl>
+              <dl data-edit-list={`${P}/commands`} data-edit-if="!staff" data-edit-add-label="Comandă">
                 {memberCmds.map((k) => (
-                  <div>
+                  <div data-edit-item={`${P}/commands/${k.n}`} data-edit={`${P}/commands/${k.n}`}>
                     <dt>
-                      <code>{k.cmd}</code>
+                      <code data-edit-live={`${P}/commands/${k.n}/cmd`}>{k.cmd}</code>
                     </dt>
-                    <dd>{k.text}</dd>
+                    <dd data-edit-live={`${P}/commands/${k.n}/text`}>{k.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -199,13 +227,13 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
               {staffCmds.length > 0 && (
                 <>
                   <h3 class="h">For staff</h3>
-                  <dl>
+                  <dl data-edit-list={`${P}/commands`} data-edit-if="staff" data-edit-noadd>
                     {staffCmds.map((k) => (
-                      <div>
+                      <div data-edit-item={`${P}/commands/${k.n}`} data-edit={`${P}/commands/${k.n}`}>
                         <dt>
-                          <code>{k.cmd}</code>
+                          <code data-edit-live={`${P}/commands/${k.n}/cmd`}>{k.cmd}</code>
                         </dt>
-                        <dd>{k.text}</dd>
+                        <dd data-edit-live={`${P}/commands/${k.n}/text`}>{k.text}</dd>
                       </div>
                     ))}
                   </dl>
@@ -214,9 +242,9 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
               {p.panels && (
                 <>
                   <h3 class="h panels-h">Buttons & panels</h3>
-                  <ul class="panels">
-                    {p.panels.map((x) => (
-                      <li>{x}</li>
+                  <ul class="panels" data-edit-list={`${P}/panels`} data-edit={`${P}/panels`} data-edit-noadd>
+                    {p.panels.map((x, i) => (
+                      <li data-edit-item={`${P}/panels/${i}`} data-edit-live={`${P}/panels/${i}`}>{x}</li>
                     ))}
                   </ul>
                 </>
@@ -233,10 +261,27 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
           <div class="container">
             <h2 class="section-title reveal">Screenshots</h2>
           </div>
-          <div class:list={['g-track reveal', { wide: p.kind === 'jobs' }]}>
+          <div class:list={['g-track reveal', { wide: p.kind === 'jobs' }]} data-edit-list={`${P}/gallery`} data-edit-add-label="Captură">
             {gallery.map((g) => (
-              <a href={g.full.src} target="_blank" rel="noopener" class="g-item">
-                <img src={g.thumb.src} alt={g.alt} width={g.thumb.attributes.width} height={g.thumb.attributes.height} loading="lazy" decoding="async" />
+              <a
+                href={g.full.src}
+                target="_blank"
+                rel="noopener"
+                class="g-item"
+                data-edit-item={`${P}/gallery/${g.n}`}
+                data-edit={`${P}/gallery/${g.n}`}
+                data-edit-imghref={`${P}/gallery/${g.n}/src`}
+              >
+                <img
+                  src={g.thumb.src}
+                  alt={g.alt}
+                  width={g.thumb.attributes.width}
+                  height={g.thumb.attributes.height}
+                  loading="lazy"
+                  decoding="async"
+                  data-edit-src={`${P}/gallery/${g.n}/src`}
+                  data-edit-alt={`${P}/gallery/${g.n}/alt`}
+                />
               </a>
             ))}
           </div>
@@ -249,25 +294,25 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
         <section class="container specs">
           <h2 class="section-title reveal">Under the hood</h2>
           {p.code && (
-            <div class="stats reveal">
+            <div class="stats reveal" data-edit={`${P}/code`} data-edit-title="Codul (cifre)">
               <div>
-                <strong>{fmt(p.code.lines)}</strong>
+                <strong data-edit-live={`${P}/code/lines`} data-edit-format="number">{fmt(p.code.lines)}</strong>
                 <span>lines of code</span>
               </div>
               <div>
-                <strong>{fmt(p.code.files)}</strong>
+                <strong data-edit-live={`${P}/code/files`} data-edit-format="number">{fmt(p.code.files)}</strong>
                 <span>source files</span>
               </div>
               {p.code.tests && (
                 <div>
-                  <strong>{fmt(p.code.tests)}</strong>
+                  <strong data-edit-live={`${P}/code/tests`} data-edit-format="number">{fmt(p.code.tests)}</strong>
                   <span>automated tests</span>
                 </div>
               )}
               {p.code.size && (
                 <div>
-                  <strong>{p.code.size.value}</strong>
-                  <span>{p.code.size.label}</span>
+                  <strong data-edit-live={`${P}/code/size/value`}>{p.code.size.value}</strong>
+                  <span data-edit-live={`${P}/code/size/label`}>{p.code.size.label}</span>
                 </div>
               )}
             </div>
@@ -290,9 +335,9 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
             </div>
           )}
           {p.tech && (
-            <ul class="tech reveal">
-              {p.tech.map((t) => (
-                <li>{t}</li>
+            <ul class="tech reveal" data-edit-list={`${P}/tech`} data-edit-add-label="Detaliu">
+              {p.tech.map((t, i) => (
+                <li data-edit-item={`${P}/tech/${i}`} data-edit={`${P}/tech/${i}`}>{t}</li>
               ))}
             </ul>
           )}
@@ -304,13 +349,13 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
     {
       siblings.length > 0 && (
         <nav class="container more" aria-label={`More in ${c.name}`}>
-          <h2 class="h">More in {c.name}</h2>
-          <div class="m-grid">
+          <h2 class="h">More in <span data-edit-live={`${c.path}/name`}>{c.name}</span></h2>
+          <div class="m-grid" data-edit-list={`${c.path}/projects`} data-edit-skip={P} data-edit-noadd>
             {siblings.map((s) => (
-              <a class="m-card spot" href={projectHref(c, s)}>
+              <a class="m-card spot" href={projectHref(c, s)} data-edit-item={s.path}>
                 <span class={`status status--${s.status}`}>{statusLabel[s.status]}</span>
-                <strong>{s.name}</strong>
-                <small>{s.summary}</small>
+                <strong data-edit-live={`${s.path}/name`}>{s.name}</strong>
+                <small data-edit-live={`${s.path}/summary`}>{s.summary}</small>
                 <Icon name="arrow-right" size={17} />
               </a>
             ))}

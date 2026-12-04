@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { site } from '../data/universe';
 ---
 
 <section class="hero">
@@ -55,14 +56,12 @@ import Icon from './Icon.astro';
   </div>
 
   <div class="container inner">
-    <p class="eyebrow anim" style="--d: 0.15s">Welcome to Sodoberki</p>
+    <p class="eyebrow anim" style="--d: 0.15s" data-edit="site/eyebrow">{site.eyebrow}</p>
     <h1 class="wordmark anim" style="--d: 0.3s">SODOBERKI</h1>
-    <p class="motto anim" style="--d: 0.5s">Beyond the ordinary.</p>
-    <p class="lead anim" style="--d: 0.65s">
-      Gaming, development, communities and more, all in one place.
-    </p>
+    <p class="motto anim" style="--d: 0.5s" data-edit="site/motto">{site.motto}</p>
+    <p class="lead anim" style="--d: 0.65s" data-edit="site/lead">{site.lead}</p>
     <a href="#universe" class="btn anim" style="--d: 0.8s">
-      Enter the Universe <Icon name="arrow-down" size={17} />
+      <span data-edit="site/heroButton">{site.heroButton}</span> <Icon name="arrow-down" size={17} />
     </a>
   </div>
 </section>

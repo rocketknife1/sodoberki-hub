@@ -16,8 +16,8 @@ const live = c.projects.filter((p) => p.status === 'live').length;
     <div class="container grid">
       <div class="text">
         <a href={url('/#universe')} class="back"><Icon name="arrow-left" size={16} /> Back to the Universe</a>
-        <h1>{c.name}</h1>
-        <p class="intro">{c.intro}</p>
+        <h1 data-edit={`${c.path}/name`}>{c.name}</h1>
+        <p class="intro" data-edit={`${c.path}/intro`}>{c.intro}</p>
         <div class="meta">
           <span>{c.projects.length} {c.projects.length === 1 ? 'project' : 'projects'}</span>
           {
@@ -31,7 +31,7 @@ const live = c.projects.filter((p) => p.status === 'live').length;
         </div>
       </div>
 
-      <div class="big" aria-hidden="true">
+      <div class="big" aria-hidden="true" data-edit={c.path} data-edit-title={`Lumea ${c.name}`}>
         <div class="halo"></div>
         <div class="ring back"></div>
         <span class="sphere"><span class="surface"></span><Icon name={c.icon} /></span>
@@ -41,18 +41,25 @@ const live = c.projects.filter((p) => p.status === 'live').length;
   </section>
 
   <section class="container list" style={paletteVars(c)}>
-    <div class="projects">
+    <div class="projects" data-edit-list={`${c.path}/projects`} data-edit-add-label="Proiect nou">
       {
         c.projects.map((p, k) => (
-          <a class="project spot reveal" href={projectHref(c, p)} style={`animation-delay:${k * 90}ms`}>
+          <a
+            class="project spot reveal"
+            href={projectHref(c, p)}
+            style={`animation-delay:${k * 90}ms`}
+            data-edit-item={p.path}
+            data-edit={p.path}
+            data-edit-title={`Proiectul ${p.name}`}
+          >
             <div class="top">
               <span class={`status status--${p.status}`}>{statusLabel[p.status]}</span>
             </div>
-            <h3>{p.name}</h3>
-            <p>{p.summary}</p>
-            <ul class="tags">
-              {p.tags.map((t) => (
-                <li>{t}</li>
+            <h3 data-edit-live={`${p.path}/name`}>{p.name}</h3>
+            <p data-edit-live={`${p.path}/summary`}>{p.summary}</p>
+            <ul class="tags" data-edit-list={`${p.path}/tags`} data-edit-noadd>
+              {p.tags.map((t, i) => (
+                <li data-edit-item={`${p.path}/tags/${i}`} data-edit-live={`${p.path}/tags/${i}`}>{t}</li>
               ))}
             </ul>
             <span class="view">
