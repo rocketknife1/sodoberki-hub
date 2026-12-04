@@ -22,7 +22,8 @@
   let stars: Star[] = [];
 
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    // stelele sunt puncte moi: 1,5x ajunge și scade mult munca pe ecrane 4K / 200%
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     w = innerWidth;
     h = innerHeight;
     canvas.width = w * dpr;
@@ -60,8 +61,18 @@
     ctx.globalAlpha = 1;
   }
 
+  // sclipitul e lent: 20 de cadre pe secundă ajung. La scroll se redesenează imediat (parallax lin).
+  // Înainte se redesena tot ecranul de 60 de ori pe secundă, la nesfârșit.
+  const STEP = 1000 / 20;
+  let lastT = -STEP;
+  let lastY = -1;
   function loop(t: number) {
-    draw(t);
+    const y = scrollY;
+    if (y !== lastY || t - lastT >= STEP) {
+      draw(t);
+      lastT = t;
+      lastY = y;
+    }
     requestAnimationFrame(loop);
   }
 

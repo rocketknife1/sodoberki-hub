@@ -6,6 +6,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Starfield from '../components/Starfield.astro';
 import Loader from '../components/Loader.astro';
+// fonturile cerute de la început, ca titlurile să nu-și schimbe fontul după încărcare
+import orbitronUrl from '@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url';
+import manropeUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -27,6 +30,8 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={orbitronUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <script is:inline>
       document.documentElement.classList.add('js');
@@ -59,6 +64,30 @@ const {
         { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // lumina de pe carduri urmărește mouse-ul (o dată pe cadru, doar cardul de sub el)
+      let spot: HTMLElement | null = null;
+      let sx = 0;
+      let sy = 0;
+      let spotRaf = 0;
+      addEventListener(
+        'pointermove',
+        (e) => {
+          const el = (e.target as Element | null)?.closest?.<HTMLElement>('.spot');
+          if (!el) return;
+          spot = el;
+          sx = e.clientX;
+          sy = e.clientY;
+          spotRaf ||= requestAnimationFrame(() => {
+            spotRaf = 0;
+            if (!spot) return;
+            const r = spot.getBoundingClientRect();
+            spot.style.setProperty('--mx', `${sx - r.left}px`);
+            spot.style.setProperty('--my', `${sy - r.top}px`);
+          });
+        },
+        { passive: true },
+      );
 
       // linkurile încă necompletate (href="#") nu sar la începutul paginii
       document.addEventListener('click', (e) => {

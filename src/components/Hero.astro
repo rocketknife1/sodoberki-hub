@@ -202,9 +202,7 @@ import Icon from './Icon.astro';
     width: 820px;
     height: 200px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, rgba(233, 213, 255, 0.7), rgba(139, 92, 246, 0.32) 45%, transparent);
-    filter: blur(8px);
-    mix-blend-mode: screen;
+    background: radial-gradient(closest-side, rgba(233, 213, 255, 0.6), rgba(139, 92, 246, 0.28) 45%, transparent);
     animation: flare 6s ease-in-out 2s infinite;
   }
   .hero-logo {
@@ -277,6 +275,10 @@ import Icon from './Icon.astro';
       display: none;
     }
   }
+  /* hero-ul ieșit din ecran: animațiile stau (scriptul de jos pune clasa) */
+  .hero.off :global(*) {
+    animation-play-state: paused !important;
+  }
   .hero-logo :global(svg) {
     width: 100%;
     height: auto;
@@ -326,3 +328,15 @@ import Icon from './Icon.astro';
     }
   }
 </style>
+
+<script>
+  // când hero-ul iese din ecran, oprește animațiile lui (CSS + luna SMIL), ca să nu lucreze degeaba
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero) {
+    const svgs = [...hero.querySelectorAll<SVGSVGElement>('svg.orbit')];
+    new IntersectionObserver(([e]) => {
+      hero.classList.toggle('off', !e.isIntersecting);
+      for (const s of svgs) e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations();
+    }).observe(hero);
+  }
+</script>

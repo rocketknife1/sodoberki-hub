@@ -318,3 +318,31 @@ html.js .reveal.in {
     transform: none;
   }
 }
+
+/* lumina care urmărește mouse-ul pe carduri (poziția o pune scriptul din Base.astro) */
+.spot {
+  isolation: isolate;
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--a, #a78bfa) 17%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.spot:hover::after {
+  opacity: 1;
+}
+@media (hover: none) {
+  .spot::after {
+    display: none;
+  }
+}

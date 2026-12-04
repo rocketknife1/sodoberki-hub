@@ -37,6 +37,7 @@ import { categories, paletteVars } from '../data/universe';
             <span class="sphere">
               <span class="surface" />
               <Icon name={c.icon} />
+              <span class="dim" />
             </span>
             <span class="moons">
               {c.projects.map((_, k) => (
@@ -53,7 +54,7 @@ import { categories, paletteVars } from '../data/universe';
   <div class="container cards">
     {
       categories.map((c, i) => (
-        <a class="card reveal" href={`/${c.slug}`} data-cat={c.slug} style={`${paletteVars(c)};animation-delay:${i * 70}ms`}>
+        <a class="card spot reveal" href={`/${c.slug}`} data-cat={c.slug} style={`${paletteVars(c)};animation-delay:${i * 70}ms`}>
           <span class="ic">
             <Icon name={c.icon} size={30} />
           </span>
@@ -195,12 +196,21 @@ import { categories, paletteVars } from '../data/universe';
     flex-direction: column;
     align-items: center;
     gap: 14px;
-    filter: brightness(calc(0.5 + var(--depth, 1) * 0.5));
     transition: filter 0.4s;
     will-change: transform;
   }
   .planet:focus-visible {
     outline: none;
+  }
+  /* umbra planetelor din spate: un strat negru, cu opacitatea pusă din script (ieftin, fără filtre) */
+  .dim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 50%;
+    background: #05030c;
+    opacity: 0;
+    pointer-events: none;
   }
   .body {
     position: relative;
@@ -373,7 +383,12 @@ import { categories, paletteVars } from '../data/universe';
   const stage = document.querySelector<HTMLElement>('[data-orbit]');
 
   if (stage) {
-    const planets = [...stage.querySelectorAll<HTMLElement>('.planet')];
+    const planets = [...stage.querySelectorAll<HTMLElement>('.planet')].map((el) => ({
+      el,
+      dim: el.querySelector<HTMLElement>('.dim')!,
+      label: el.querySelector<HTMLElement>('.label')!,
+      moons: el.querySelector<HTMLElement>('.moons')!,
+    }));
     const cards = [...document.querySelectorAll<HTMLElement>('.card[data-cat]')];
     const canvas = stage.querySelector<HTMLCanvasElement>('.waves')!;
     const ctx = canvas.getContext('2d')!;
@@ -394,10 +409,12 @@ import { categories, paletteVars } from '../data/universe';
     let last = performance.now();
     let visible = false;
     let running = false;
+    let tick = 0;
 
     function layout() {
       const r = stage!.getBoundingClientRect();
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      // liniile valurilor sunt subțiri și transparente: la 1x arată la fel și costă de câteva ori mai puțin
+      const dpr = 1;
       W = r.width;
       H = r.height;
       canvas.width = W * dpr;
@@ -419,7 +436,7 @@ import { categories, paletteVars } from '../data/universe';
 
     function place() {
       const n = planets.length;
-      planets.forEach((p, i) => {
+      planets.forEach(({ el: p, dim, label, moons }, i) => {
         const th = angle + (i * Math.PI * 2) / n;
         const ox = Math.cos(th) * rx;
         const oy = Math.sin(th) * ry;
@@ -429,7 +446,9 @@ import { categories, paletteVars } from '../data/universe';
         const s = 0.68 + depth * 0.42;
         p.style.transform = `translate(${x}px, ${y}px) translate(-50%, -38%) scale(${s})`;
         p.style.zIndex = depth > 0.5 ? '30' : '5';
-        p.style.setProperty('--depth', depth.toFixed(3));
+        const light = 0.5 + depth * 0.5; // în față: 1, în spate: 0,5
+        dim.style.opacity = (1 - light).toFixed(3);
+        label.style.opacity = moons.style.opacity = light.toFixed(3);
       });
     }
 
@@ -437,8 +456,8 @@ import { categories, paletteVars } from '../data/universe';
     function waves(t: number) {
       ctx.clearRect(0, 0, W, H);
       const narrow = W < 720;
-      const rows = narrow ? 26 : 40;
-      const step = narrow ? 10 : 14;
+      const rows = narrow ? 22 : 32;
+      const step = narrow ? 12 : 18;
       const T = t * 0.001;
       ctx.lineWidth = 1.1;
       ctx.strokeStyle = grad;
@@ -472,7 +491,8 @@ import { categories, paletteVars } from '../data/universe';
       speed += (target - speed) * Math.min(1, dt * 4);
       angle += dt * speed * ((Math.PI * 2) / PERIOD);
       place();
-      waves(now);
+      // valurile se mișcă încet: un cadru din două ajunge (planetele rămân la 60)
+      if ((tick = 1 - tick)) waves(now);
       if (visible) requestAnimationFrame(frame);
       else running = false;
     }
@@ -486,12 +506,12 @@ import { categories, paletteVars } from '../data/universe';
 
     function setActive(slug: string | null) {
       target = slug ? 0 : 1;
-      planets.forEach((p) => p.classList.toggle('active', p.dataset.cat === slug));
+      planets.forEach(({ el }) => el.classList.toggle('active', el.dataset.cat === slug));
       cards.forEach((c) => c.classList.toggle('active', c.dataset.cat === slug));
       stage!.classList.toggle('has-active', !!slug);
     }
 
-    for (const el of [...planets, ...cards]) {
+    for (const el of [...planets.map((p) => p.el), ...cards]) {
       el.addEventListener('pointerenter', () => setActive(el.dataset.cat ?? null));
       el.addEventListener('pointerleave', () => setActive(null));
       el.addEventListener('focus', () => setActive(el.dataset.cat ?? null));

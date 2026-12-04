@@ -16,6 +16,9 @@ const { idx } = Astro.props as { idx: number };
 const p = allProjects[idx];
 const c = p.category;
 const siblings = c.projects.filter((x) => x.slug !== p.slug);
+// coloanele grilei de funcții: 3 sau 4, cum rămân mai puține goluri pe ultimul rând
+const fn = p.features.length;
+const fCols = fn <= 4 ? Math.max(fn, 1) : fn % 3 === 0 ? 3 : fn % 4 === 0 || fn % 4 >= fn % 3 ? 4 : 3;
 
 const gallery = await Promise.all(
   (p.gallery ?? []).map(async (g) => ({
@@ -121,9 +124,9 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
       p.features.length > 0 && (
         <section class="container features">
           <h2 class="section-title reveal">Features</h2>
-          <div class="f-grid">
+          <div class="f-grid" style={`--cols:${fCols}`}>
             {p.features.map((f, k) => (
-              <article class="feature reveal" style={`animation-delay:${k * 70}ms`}>
+              <article class="feature spot reveal" style={`animation-delay:${k * 70}ms`}>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
               </article>
@@ -263,7 +266,7 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
           <h2 class="h">More in {c.name}</h2>
           <div class="m-grid">
             {siblings.map((s) => (
-              <a class="m-card" href={projectHref(c, s)}>
+              <a class="m-card spot" href={projectHref(c, s)}>
                 <span class={`status status--${s.status}`}>{statusLabel[s.status]}</span>
                 <strong>{s.name}</strong>
                 <small>{s.summary}</small>
@@ -279,7 +282,7 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
 
 <style>
   .p-hero {
-    padding: 140px 0 40px;
+    padding: 112px 0 30px;
   }
   .grid {
     display: grid;
@@ -406,9 +409,19 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
   }
   .f-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
     gap: 20px;
     margin-top: 40px;
+  }
+  @media (max-width: 1000px) {
+    .f-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    .f-grid {
+      grid-template-columns: 1fr;
+    }
   }
   .feature {
     position: relative;

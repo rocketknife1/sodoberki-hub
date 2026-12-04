@@ -8,10 +8,7 @@ export function getStaticPaths() {
 }
 
 const { c } = Astro.props as { c: Category };
-const n = categories.length;
-const i = categories.findIndex((x) => x.slug === c.slug);
 const live = c.projects.filter((p) => p.status === 'live').length;
-const pad = (k: number) => String(k).padStart(2, '0');
 ---
 
 <Base title={`${c.name} | SODOBERKI`} description={c.intro}>
@@ -19,7 +16,6 @@ const pad = (k: number) => String(k).padStart(2, '0');
     <div class="container grid">
       <div class="text">
         <a href="/#universe" class="back"><Icon name="arrow-left" size={16} /> Back to the Universe</a>
-        <p class="eyebrow">World {pad(i + 1)} of {pad(n)}</p>
         <h1>{c.name}</h1>
         <p class="intro">{c.intro}</p>
         <div class="meta">
@@ -48,7 +44,7 @@ const pad = (k: number) => String(k).padStart(2, '0');
     <div class="projects">
       {
         c.projects.map((p, k) => (
-          <a class="project reveal" href={projectHref(c, p)} style={`animation-delay:${k * 90}ms`}>
+          <a class="project spot reveal" href={projectHref(c, p)} style={`animation-delay:${k * 90}ms`}>
             <div class="top">
               <span class={`status status--${p.status}`}>{statusLabel[p.status]}</span>
             </div>
