@@ -1,0 +1,35 @@
+# Publică site-ul pe GitHub Pages (ramura gh-pages) după fiecare schimbare pe main:
+# salvările din editorul de pe pagină (?edit) și push-urile de pe PC.
+# Starea mentenanței de pe gh-pages (pornită din Organizator) se păstrează: vezi scripts/deploy.mjs.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# o singură publicare odată; cea nouă așteaptă (nu o oprește pe cea începută)
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Build and publish to gh-pages
+        run: |
+          git config user.name "Sodoberki"
+          git config user.email "291592928+rocketknife1@users.noreply.github.com"
+          node scripts/deploy.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
