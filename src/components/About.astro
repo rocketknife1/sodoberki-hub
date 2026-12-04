@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { categories, allProjects, projectHref, statusLabel } from '../data/universe';
+import { categories, allProjects, projectHref, statusLabel, url } from '../data/universe';
 const live = allProjects.filter((p) => p.status === 'live').length;
 ---
 
@@ -16,7 +16,7 @@ const live = allProjects.filter((p) => p.status === 'live').length;
       <div><dt>{allProjects.length}</dt><dd>Projects</dd></div>
       <div><dt>{live}</dt><dd>Live now</dd></div>
     </dl>
-    <a href="/community" class="btn btn--sm">Join the community <Icon name="arrow-right" size={16} /></a>
+    <a href={url('/community/')} class="btn btn--sm">Join the community <Icon name="arrow-right" size={16} /></a>
   </div>
 
   <div class="console-wrap reveal">

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { categories, paletteVars, projectHref, statusLabel, type Category } from '../data/universe';
+import { categories, paletteVars, projectHref, statusLabel, url, type Category } from '../data/universe';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.slug }, props: { c } }));
@@ -15,7 +15,7 @@ const live = c.projects.filter((p) => p.status === 'live').length;
   <section class="cat-hero" style={paletteVars(c)}>
     <div class="container grid">
       <div class="text">
-        <a href="/#universe" class="back"><Icon name="arrow-left" size={16} /> Back to the Universe</a>
+        <a href={url('/#universe')} class="back"><Icon name="arrow-left" size={16} /> Back to the Universe</a>
         <h1>{c.name}</h1>
         <p class="intro">{c.intro}</p>
         <div class="meta">

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { url } from '../data/universe';
 ---
 
 <Base title="Lost in space | SODOBERKI" description="This page drifted out of the universe.">
@@ -13,7 +14,7 @@ import Icon from '../components/Icon.astro';
     <p class="eyebrow">Error 404</p>
     <h1>Lost in space</h1>
     <p class="txt">This page drifted out of the universe. Let's get you back on course.</p>
-    <a href="/" class="btn">Back to the Universe <Icon name="arrow-right" size={17} /></a>
+    <a href={url()} class="btn">Back to the Universe <Icon name="arrow-right" size={17} /></a>
   </section>
 </Base>
 

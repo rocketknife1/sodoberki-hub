@@ -79,6 +79,8 @@ export interface Project {
   code?: CodeStats;
   /** detalii tehnice, câte o frază */
   tech?: string[];
+  /** ascuns de pe site (ex. site de client fără acordul lui încă) */
+  hidden?: boolean;
 }
 
 export interface Category {
@@ -97,7 +99,7 @@ export const statusLabel: Record<Status, string> = {
   personal: 'Personal',
 };
 
-export const categories: Category[] = [
+const allCategories: Category[] = [
   {
     slug: 'community',
     name: 'Community',
@@ -594,9 +596,15 @@ export const categories: Category[] = [
   },
 ];
 
+// doar ce se arată pe site (fără proiectele `hidden`)
+export const categories: Category[] = allCategories.map((c) => ({ ...c, projects: c.projects.filter((p) => !p.hidden) }));
+
 export const allProjects = categories.flatMap((c) => c.projects.map((p) => ({ ...p, category: c })));
 
-export const projectHref = (c: Category, p: Project) => `/${c.slug}/${p.slug}`;
+// toate linkurile interne trec pe aici, ca să meargă și din subfolderul de pe GitHub Pages (/sodoberki-hub/)
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const url = (path = '/') => BASE + path;
+export const projectHref = (c: Category, p: Project) => url(`/${c.slug}/${p.slug}/`);
 
 export const paletteVars = (c: Category) =>
   `--a:${c.palette.a};--b:${c.palette.b};--glow:${c.palette.glow}`;

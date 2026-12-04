@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Starfield from '../components/Starfield.astro';
 import Loader from '../components/Loader.astro';
+import { url } from '../data/universe';
 // fonturile cerute de la început, ca titlurile să nu-și schimbe fontul după încărcare
 import orbitronUrl from '@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url';
 import manropeUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
@@ -29,7 +30,7 @@ const {
     <meta name="theme-color" content="#050409" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="preload" href={orbitronUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>

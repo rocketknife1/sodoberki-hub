@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { categories, paletteVars } from '../data/universe';
+import { categories, paletteVars, url } from '../data/universe';
 ---
 
 <section class="universe" id="universe">
@@ -28,7 +28,7 @@ import { categories, paletteVars } from '../data/universe';
       categories.map((c, i) => (
         <a
           class="planet"
-          href={`/${c.slug}`}
+          href={url(`/${c.slug}/`)}
           data-cat={c.slug}
           style={`${paletteVars(c)};--md:${10 + i * 3}s`}
           aria-label={`${c.name}: ${c.short}`}
@@ -54,7 +54,7 @@ import { categories, paletteVars } from '../data/universe';
   <div class="container cards">
     {
       categories.map((c, i) => (
-        <a class="card spot reveal" href={`/${c.slug}`} data-cat={c.slug} style={`${paletteVars(c)};animation-delay:${i * 70}ms`}>
+        <a class="card spot reveal" href={url(`/${c.slug}/`)} data-cat={c.slug} style={`${paletteVars(c)};animation-delay:${i * 70}ms`}>
           <span class="ic">
             <Icon name={c.icon} size={30} />
           </span>

@@ -3,7 +3,7 @@ import { getImage, Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
-import { allProjects, paletteVars, projectHref, statusLabel } from '../../data/universe';
+import { allProjects, paletteVars, projectHref, statusLabel, url } from '../../data/universe';
 
 export function getStaticPaths() {
   return allProjects.map((p, idx) => ({
@@ -58,7 +58,7 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
     <section class="p-hero">
       <div class="container grid">
         <div class="text">
-          <a href={`/${c.slug}`} class="back"><Icon name="arrow-left" size={16} /> Back to {c.name}</a>
+          <a href={url(`/${c.slug}/`)} class="back"><Icon name="arrow-left" size={16} /> Back to {c.name}</a>
           <span class={`status status--${p.status}`}>{statusLabel[p.status]}</span>
           <h1>{p.name}</h1>
           <p class="tagline">{p.tagline}</p>
