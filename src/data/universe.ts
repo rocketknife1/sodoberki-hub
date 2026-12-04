@@ -231,7 +231,6 @@ const s = obj(data.site);
 export const site = {
   title: str(s.title, 'SODOBERKI'),
   description: str(s.description),
-  eyebrow: str(s.eyebrow),
   motto: str(s.motto),
   lead: str(s.lead),
   heroButton: str(s.heroButton, 'Enter the Universe'),

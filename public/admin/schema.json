@@ -37,7 +37,6 @@
             "type": "group",
             "menu": true,
             "fields": [
-              { "key": "eyebrow", "label": "Rândul mic de deasupra numelui", "type": "text" },
               { "key": "motto", "label": "Motto", "type": "text", "description": "Apare sub nume și în subsol." },
               { "key": "lead", "label": "Fraza de prezentare", "type": "longtext" },
               { "key": "heroButton", "label": "Butonul de sus", "type": "text" },
