@@ -1,22 +1,24 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { categories, paletteVars, social, url } from '../data/universe';
+import { useSite, switchHref } from '../data/universe';
+import { LANGS, LANG_NAMES } from '../data/ui';
+const { categories, paletteVars, social, url, t, lang } = useSite(Astro.url);
 
 // lumea curentă: pe pagina ei sau pe a unui proiect din ea
 // fără subfolderul de pe GitHub Pages (/sodoberki-hub)
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/^\/ro(?=\/|$)/, '').replace(/\/$/, '') || '/';
 const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(`/${c.slug}/`))?.slug;
 ---
 
 <header class="site-header">
   <div class="bar container">
-    <a href={url()} class="brand" aria-label="Sodoberki home">
+    <a href={url()} class="brand" aria-label={t.homeAria}>
       <Logo size={34} />
       <span>SODOBERKI</span>
     </a>
 
-    <nav class="nav" aria-label="Worlds">
+    <nav class="nav" aria-label={t.worlds}>
       {
         categories.map((c) => (
           <a href={url(`/${c.slug}/`)} class:list={['nav-link', { active: current === c.slug }]} style={paletteVars(c)}>
@@ -37,23 +39,38 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
           <p class="dc-head">Discord</p>
           <a class="dc-item" href={social.discordProfile} data-edit-href="social/discordProfile" target="_blank" rel="noopener">
             <span class="dc-ico me"><Logo size={22} /></span>
-            <span class="dc-txt"><b>Personal</b><small>@<span data-edit-live="social/discordUser">{social.discordUser}</span></small></span>
+            <span class="dc-txt"><b>{t.dcPersonal}</b><small>@<span data-edit-live="social/discordUser">{social.discordUser}</span></small></span>
             <span class="dc-go"><Icon name="arrow-right" size={16} /></span>
           </a>
           <a class="dc-item" href={social.discordInvite} data-edit-href="social/discordInvite" target="_blank" rel="noopener">
             <span class="dc-ico srv"><Icon name="discord" size={19} /></span>
-            <span class="dc-txt"><b>Community</b><small>Join the Sodoberki server</small></span>
+            <span class="dc-txt"><b>{t.dcCommunity}</b><small>{t.dcJoinLong}</small></span>
             <span class="dc-go"><Icon name="arrow-right" size={16} /></span>
           </a>
         </div>
       </div>
-      <a href={social.steam} data-edit-href="social/steam" class="social" aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={21} /></a>
-      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <a href={social.steam} data-edit-href="social/steam" class="social" aria-label={t.steamProfile} target="_blank" rel="noopener"><Icon name="steam" size={21} /></a>
+      <!-- limba: EN / RO, aceeași pagină în cealaltă limbă -->
+      <div class="lg">
+        <button type="button" class="lg-btn" aria-label={t.language} aria-expanded="false" aria-controls="lg-pop">
+          <Icon name="globe" size={17} /><span>{lang.toUpperCase()}</span>
+        </button>
+        <div class="lg-pop" id="lg-pop">
+          {
+            LANGS.map((l) => (
+              <a href={switchHref(Astro.url, l)} data-lang={l} hreflang={l} lang={l} class:list={{ on: l === lang }} aria-current={l === lang ? 'true' : undefined}>
+                <b>{l.toUpperCase()}</b> {LANG_NAMES[l]}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <button class="burger" aria-label={t.menu} aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 
-  <nav class="mnav" aria-label="Mobile">
-    <a href={url()} class:list={{ active: path === '/' }}>Home</a>
+  <nav class="mnav" aria-label={t.mobileNav}>
+    <a href={url()} class:list={{ active: path === '/' }}>{t.home}</a>
     {
       categories.map((c) => (
         <a href={url(`/${c.slug}/`)} class:list={{ active: current === c.slug }} style={paletteVars(c)}>
@@ -64,12 +81,12 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
     }
     <div class="m-social">
       <a class="m-dc" href={social.discordProfile} data-edit-href="social/discordProfile" target="_blank" rel="noopener">
-        <Icon name="discord" size={20} /><span><b>Personal</b><small>@<span data-edit-live="social/discordUser">{social.discordUser}</span></small></span>
+        <Icon name="discord" size={20} /><span><b>{t.dcPersonal}</b><small>@<span data-edit-live="social/discordUser">{social.discordUser}</span></small></span>
       </a>
       <a class="m-dc" href={social.discordInvite} data-edit-href="social/discordInvite" target="_blank" rel="noopener">
-        <Icon name="discord" size={20} /><span><b>Community</b><small>Join the server</small></span>
+        <Icon name="discord" size={20} /><span><b>{t.dcCommunity}</b><small>{t.dcJoin}</small></span>
       </a>
-      <a href={social.steam} data-edit-href="social/steam" aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={22} /></a>
+      <a href={social.steam} data-edit-href="social/steam" aria-label={t.steamProfile} target="_blank" rel="noopener"><Icon name="steam" size={22} /></a>
     </div>
   </nav>
 </header>
@@ -173,6 +190,81 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
     border: 0;
     background: none;
     cursor: pointer;
+  }
+
+  /* ---------- limba (EN / RO) ---------- */
+  .lg {
+    position: relative;
+  }
+  .lg-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    border-radius: 10px;
+    background: none;
+    color: #c9c3e6;
+    font: 600 12px/1 var(--font-display);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition:
+      color 0.25s,
+      background 0.25s;
+  }
+  .lg-btn:hover,
+  .lg.open .lg-btn {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.14);
+  }
+  .lg-pop {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    display: grid;
+    gap: 2px;
+    min-width: 168px;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    background: rgba(12, 10, 22, 0.97);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -6px;
+    transition:
+      opacity 0.2s,
+      translate 0.25s var(--ease),
+      visibility 0s 0.25s;
+  }
+  .lg.open .lg-pop {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    transition:
+      opacity 0.2s,
+      translate 0.25s var(--ease);
+  }
+  .lg-pop a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #cfc9e6;
+    font-size: 14px;
+  }
+  .lg-pop a b {
+    width: 22px;
+    color: #a78bfa;
+    font: 700 11px/1 var(--font-display);
+    letter-spacing: 0.06em;
+  }
+  .lg-pop a:hover,
+  .lg-pop a.on {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.14);
   }
 
   /* ---------- fereastra Discord ---------- */
@@ -441,4 +533,30 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
     }
   });
   dc.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDc(false)));
+  // limba: fereastra EN / RO; alegerea se ține minte (vezi scriptul din Base.astro)
+  const lg = header.querySelector<HTMLElement>('.lg')!;
+  const lgBtn = lg.querySelector<HTMLButtonElement>('.lg-btn')!;
+  const setLg = (open: boolean) => {
+    lg.classList.toggle('open', open);
+    lgBtn.setAttribute('aria-expanded', String(open));
+  };
+  lgBtn.addEventListener('click', () => setLg(!lg.classList.contains('open')));
+  document.addEventListener('click', (e) => {
+    if (!lg.contains(e.target as Node)) setLg(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lg.classList.contains('open')) setLg(false);
+  });
+  lg.querySelectorAll<HTMLAnchorElement>('a[data-lang]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      try {
+        localStorage.setItem('sb-lang', a.dataset.lang!);
+      } catch {}
+      // în editor (?edit) rămâi în editor și pe pagina în cealaltă limbă
+      if (location.search) {
+        e.preventDefault();
+        location.href = a.href + location.search;
+      }
+    }),
+  );
 </script>

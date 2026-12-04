@@ -334,6 +334,12 @@
             ]
           }
         ]
+      },
+      {
+        "path": "src/data/site.ro.json",
+        "url": "admin/content.ro.json",
+        "page": "ro/",
+        "sectionsFrom": "src/data/site.json"
       }
     ]
   }

@@ -1,20 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { url } from '../data/universe';
+import { useSite } from '../data/universe';
+const { url, t } = useSite(Astro.url);
 ---
 
-<Base title="Lost in space | SODOBERKI" description="This page drifted out of the universe.">
+<Base title={`${t.lostTitle} | SODOBERKI`} description={t.lostDesc}>
   <section class="lost">
     <div class="orb" aria-hidden="true">
       <span class="sphere" style="--a:#c4b5fd;--b:#312e81;--glow:rgba(139,92,246,.6);--ps:180px">
         <span class="surface"></span>
       </span>
     </div>
-    <p class="eyebrow">Error 404</p>
-    <h1>Lost in space</h1>
-    <p class="txt">This page drifted out of the universe. Let's get you back on course.</p>
-    <a href={url()} class="btn">Back to the Universe <Icon name="arrow-right" size={17} /></a>
+    <p class="eyebrow">{t.lostEyebrow}</p>
+    <h1>{t.lostTitle}</h1>
+    <p class="txt">{t.lostText}</p>
+    <a href={url()} class="btn">{t.backUniverse} <Icon name="arrow-right" size={17} /></a>
   </section>
 </Base>
 

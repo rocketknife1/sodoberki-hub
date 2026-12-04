@@ -1,10 +1,16 @@
 ---
 // Butonul „CV” din subsol: alegi limba (EN / RO), cere codul, decriptează public/cv/cv-<limbă>.bin în browser (formatul: scripts/encrypt-cv.mjs),
 // apoi arată CV-ul cu zoom și buton de descărcare. Pe site nu există nimic în clar: nici CV-ul, nici codul.
-import { url } from '../data/universe';
+import { url as asset, useSite } from '../data/universe';
+const { t, lang } = useSite(Astro.url);
 ---
 
-<button type="button" class="cv-btn" data-cv-open data-cv-src={url('/cv/cv-LANG.bin')}>
+<button type="button" class="cv-btn" data-cv-open data-cv-src={asset('/cv/cv-LANG.bin')}
+  data-t-unlocking={t.cvUnlocking}
+  data-t-wrong={t.cvWrong}
+  data-t-fail={t.cvFail}
+  data-t-download={t.download}
+>
   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"
     ><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg
   >
@@ -14,16 +20,16 @@ import { url } from '../data/universe';
 <dialog class="cv-lock" aria-labelledby="cv-lock-title">
   <form method="dialog" class="cv-lock-box">
     <h2 id="cv-lock-title">Curriculum vitae</h2>
-    <p>Choose a language and enter the access code.</p>
-    <div class="cv-langs" role="radiogroup" aria-label="Language">
-      <label><input type="radio" name="lang" value="en" checked /><span>English</span></label>
-      <label><input type="radio" name="lang" value="ro" /><span>Română</span></label>
+    <p>{t.cvIntro}</p>
+    <div class="cv-langs" role="radiogroup" aria-label={t.language}>
+      <label><input type="radio" name="lang" value="en" checked={lang === 'en'} /><span>English</span></label>
+      <label><input type="radio" name="lang" value="ro" checked={lang === 'ro'} /><span>Română</span></label>
     </div>
-    <input name="code" class="cv-code" inputmode="numeric" autocomplete="off" maxlength="32" aria-label="Access code" />
+    <input name="code" class="cv-code" inputmode="numeric" autocomplete="off" maxlength="32" aria-label={t.cvCode} />
     <p class="cv-msg" role="status" aria-live="polite"></p>
     <div class="cv-row">
-      <button type="button" class="cv-ghost" data-cv-cancel>Cancel</button>
-      <button type="submit" class="cv-main">Unlock</button>
+      <button type="button" class="cv-ghost" data-cv-cancel>{t.cvCancel}</button>
+      <button type="submit" class="cv-main">{t.cvUnlock}</button>
     </div>
   </form>
 </dialog>
@@ -32,11 +38,11 @@ import { url } from '../data/universe';
   <div class="cv-bar">
     <span class="cv-title">Curriculum vitae</span>
     <div class="cv-tools">
-      <button type="button" data-cv-zoom="-1" aria-label="Zoom out">−</button>
-      <button type="button" data-cv-zoom="0" class="cv-pct" aria-label="Fit to screen">100%</button>
-      <button type="button" data-cv-zoom="1" aria-label="Zoom in">+</button>
-      <a class="cv-dl" download="CV.pdf">Download</a>
-      <button type="button" data-cv-close aria-label="Close">✕</button>
+      <button type="button" data-cv-zoom="-1" aria-label={t.zoomOut}>−</button>
+      <button type="button" data-cv-zoom="0" class="cv-pct" aria-label={t.zoomFit}>100%</button>
+      <button type="button" data-cv-zoom="1" aria-label={t.zoomIn}>+</button>
+      <a class="cv-dl" download="CV.pdf">{t.download}</a>
+      <button type="button" data-cv-close aria-label={t.close}>✕</button>
     </div>
   </div>
   <div class="cv-scroll"><img alt="Curriculum vitae" /></div>
@@ -313,7 +319,7 @@ import { url } from '../data/universe';
       const lang = new FormData(form).get('lang') === 'ro' ? 'ro' : 'en';
       submit.disabled = true;
       msg.classList.remove('bad');
-      msg.textContent = 'Unlocking…';
+      msg.textContent = open.dataset.tUnlocking!;
       try {
         if (fails >= 3) await new Promise((r) => setTimeout(r, 1500 * (fails - 2)));
         const blob = (blobs[lang] ??= new Uint8Array(await (await fetch(open.dataset.cvSrc!.replace('LANG', lang))).arrayBuffer()));
@@ -332,7 +338,7 @@ import { url } from '../data/universe';
           plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, blob.subarray(32)));
         } catch {
           fails++;
-          msg.textContent = 'Wrong code.';
+          msg.textContent = open.dataset.tWrong!;
           msg.classList.add('bad');
           input.select();
           return;
@@ -342,13 +348,12 @@ import { url } from '../data/universe';
         img.src = urls.img = URL.createObjectURL(new Blob([plain.subarray(4, 4 + n)], { type: 'image/webp' }));
         dl.href = urls.pdf = URL.createObjectURL(new Blob([plain.subarray(4 + n)], { type: 'application/pdf' }));
         dl.download = `CV-${lang.toUpperCase()}.pdf`;
-        dl.textContent = lang === 'ro' ? 'Descarcă' : 'Download';
         await img.decode().catch(() => {});
         known = code;
         lock.close();
         showViewer();
       } catch {
-        msg.textContent = 'Could not load it. Check your connection and try again.';
+        msg.textContent = open.dataset.tFail!;
         msg.classList.add('bad');
       } finally {
         submit.disabled = false;

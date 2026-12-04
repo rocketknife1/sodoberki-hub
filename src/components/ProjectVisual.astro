@@ -3,13 +3,14 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import type { Project, Category } from '../data/universe';
+import { useSite, type Project, type Category } from '../data/universe';
 
 interface Props {
   p: Project;
   c: Category;
 }
 const { p, c } = Astro.props;
+const { t } = useSite(Astro.url);
 const shots = (p.gallery ?? []).slice(0, 3);
 // unde stă proiectul în site.json (pentru editorul de pe pagină, `?edit`)
 const P = p.path;
@@ -26,10 +27,10 @@ const P = p.path;
           <Logo size={44} />
         </div>
         <div class="inv-body">
-          <small>You've been invited to join</small>
+          <small>{t.invited}</small>
           <strong data-edit-live={`${P}/name`}>{p.name}</strong>
           <div class="online">
-            <span class="dot" /> Open to everyone
+            <span class="dot" /> {t.openToAll}
           </div>
           <ul class="channels" data-edit-list={`${P}/chips`} data-edit-noadd>
             {(p.chips ?? []).map((ch, i) => (
@@ -39,7 +40,7 @@ const P = p.path;
               </li>
             ))}
           </ul>
-          <span class="fake-btn">Join the server</span>
+          <span class="fake-btn">{t.dcJoin}</span>
         </div>
       </div>
     )
@@ -83,7 +84,7 @@ const P = p.path;
           </span>
           <div>
             <strong data-edit-live={`${P}/name`}>{p.name}</strong>
-            <small data-edit-live={`${P}/server/name`}>{p.server?.name ?? 'Sodoberki · Community server'}</small>
+            <small data-edit-live={`${P}/server/name`}>{p.server?.name ?? t.communityServer}</small>
           </div>
           <span class="status status--live">Live</span>
         </div>
@@ -93,10 +94,10 @@ const P = p.path;
           ))}
         </div>
         <div class="addr">
-          <small>Server address</small>
+          <small>{t.serverAddress}</small>
           <div class="addr-row">
-            <code data-edit-live={`${P}/server/address`}>{p.server?.address ?? 'Revealed at launch'}</code>
-            <span class="copy">Copy</span>
+            <code data-edit-live={`${P}/server/address`}>{p.server?.address ?? t.revealed}</code>
+            <span class="copy">{t.copy}</span>
           </div>
         </div>
         <div class="bars">
@@ -183,10 +184,10 @@ const P = p.path;
       <div class="panel jobs">
         <div class="j-head">
           <div>
-            <strong>Today's matches</strong>
-            <small>{(p.matches ?? []).filter((m) => m.fresh).length} new since the last run</small>
+            <strong>{t.todaysMatches}</strong>
+            <small>{t.newSince((p.matches ?? []).filter((m) => m.fresh).length)}</small>
           </div>
-          <span class="j-run">Search again</span>
+          <span class="j-run">{t.searchAgain}</span>
         </div>
         <ul class="j-list" data-edit-list={`${P}/matches`} data-edit-noadd>
           {(p.matches ?? []).map((m, i) => (
@@ -198,7 +199,7 @@ const P = p.path;
                 <strong data-edit-live={`${P}/matches/${i}/title`}>{m.title}</strong>
                 <small data-edit-live={`${P}/matches/${i}/meta`}>{m.meta}</small>
               </span>
-              {m.fresh && <em class="j-new">New</em>}
+              {m.fresh && <em class="j-new">{t.isNew}</em>}
             </li>
           ))}
         </ul>

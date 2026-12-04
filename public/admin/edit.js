@@ -374,8 +374,23 @@ const state = {
   deploy: { state: "idle" },
 };
 
-/** Fișierele de conținut ale editorului: „editor.files” (site-uri construite) sau „files” (site-uri simple). */
-const fileDefs = () => state.schema?.editor?.files ?? state.schema?.files ?? [];
+/**
+ * Fișierele de conținut ale editorului: „editor.files” (site-uri construite) sau „files” (site-uri simple).
+ * Site-uri în mai multe limbi: un fișier cu „page”: "ro/" e folosit doar pe paginile de sub <rădăcină>/ro/
+ * (în locul celor fără „page”), iar „sectionsFrom” îi dă câmpurile altui fișier (aceeași structură, alt text).
+ */
+let defsCache = null;
+const fileDefs = () => {
+  const all = state.schema?.editor?.files ?? state.schema?.files ?? [];
+  if (defsCache?.all === all) return defsCache.list;
+  const here = location.pathname.slice(SITE_ROOT.pathname.length);
+  const forPage = all.filter((f) => f.page && here.startsWith(f.page));
+  const list = (forPage.length ? forPage : all.filter((f) => !f.page)).map((f) =>
+    f.sectionsFrom && !f.sections ? { ...f, sections: all.find((g) => g.path === f.sectionsFrom)?.sections ?? [] } : f,
+  );
+  defsCache = { all, list };
+  return list;
+};
 const contentBranch = () => state.schema?.editor?.branch ?? null;
 const servedPath = (path) => fileDefs().find((f) => f.path === path)?.url ?? path;
 /** Mentenanța: „maintenance” e o cale sau { path, branch } (la site-urile publicate pe alt branch, ex. gh-pages). */

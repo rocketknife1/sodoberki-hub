@@ -1,7 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { categories, paletteVars, site, url } from '../data/universe';
+import { useSite } from '../data/universe';
+const { categories, paletteVars, site, url, t } = useSite(Astro.url);
 ---
 
 <section class="universe" id="universe">
@@ -69,7 +70,7 @@ import { categories, paletteVars, site, url } from '../data/universe';
           <h3 data-edit-live={`${c.path}/name`}>{c.name}</h3>
           <p data-edit-live={`${c.path}/short`}>{c.short}</p>
           <span class="go">
-            {c.projects.length} {c.projects.length === 1 ? 'project' : 'projects'} <Icon name="arrow-right" size={15} />
+            {t.projects(c.projects.length)} <Icon name="arrow-right" size={15} />
           </span>
         </a>
       ))

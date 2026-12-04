@@ -1,17 +1,18 @@
 ---
 import Icon from './Icon.astro';
-import { categories, allProjects, projectHref, site, statusLabel, url } from '../data/universe';
+import { useSite } from '../data/universe';
+const { categories, allProjects, projectHref, site, statusLabel, url, t } = useSite(Astro.url);
 const live = allProjects.filter((p) => p.status === 'live').length;
 ---
 
 <section class="about container" id="about">
   <div class="text reveal">
-    <h2>A digital <span>universe</span><br />built by Sodoberki</h2>
+    <h2>{t.aboutH[0]}<span>{t.aboutH[1]}</span>{t.aboutH[2]}<br />{t.aboutH[3]}</h2>
     <p data-edit="site/aboutText">{site.aboutText}</p>
     <dl class="stats">
-      <div><dt>{categories.length}</dt><dd>Worlds</dd></div>
-      <div><dt>{allProjects.length}</dt><dd>Projects</dd></div>
-      <div><dt>{live}</dt><dd>Live now</dd></div>
+      <div><dt>{categories.length}</dt><dd>{t.statWorlds}</dd></div>
+      <div><dt>{allProjects.length}</dt><dd>{t.statProjects}</dd></div>
+      <div><dt>{live}</dt><dd>{t.statLive}</dd></div>
     </dl>
     <a href={url('/community/')} class="btn btn--sm"><span data-edit="site/aboutButton">{site.aboutButton}</span> <Icon name="arrow-right" size={16} /></a>
   </div>
@@ -32,7 +33,7 @@ const live = allProjects.filter((p) => p.status === 'live').length;
           ))
         }
       </ul>
-      <p class="prompt">&gt; next project incoming<span class="caret"></span></p>
+      <p class="prompt">&gt; {t.prompt}<span class="caret"></span></p>
     </div>
   </div>
 </section>

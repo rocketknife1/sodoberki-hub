@@ -1,7 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site } from '../data/universe';
+import { useSite } from '../data/universe';
+const { site } = useSite(Astro.url);
 ---
 
 <section class="hero">

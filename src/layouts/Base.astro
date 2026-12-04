@@ -6,7 +6,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Starfield from '../components/Starfield.astro';
 import Loader from '../components/Loader.astro';
-import { site, url } from '../data/universe';
+import { url as asset, useSite, switchHref } from '../data/universe';
+import { LANGS } from '../data/ui';
 // fonturile cerute de la început, ca titlurile să nu-și schimbe fontul după încărcare
 import orbitronUrl from '@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url';
 import manropeUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
@@ -15,11 +16,13 @@ interface Props {
   title?: string;
   description?: string;
 }
+const { site, t, lang } = useSite(Astro.url);
 const { title = site.title, description = site.description } = Astro.props;
+const alt = Object.fromEntries(LANGS.map((l) => [l, switchHref(Astro.url, l)]));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,11 +30,21 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="theme-color" content="#050409" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta property="og:locale" content={t.ogLocale} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(alt[l], Astro.site).href} />)}
+    <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
     <link rel="preload" href={orbitronUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
-    <script is:inline src={url('/maintenance.js')}></script>
+    <script is:inline src={asset('/maintenance.js')}></script>
+    <!-- limba aleasă din meniu (EN / RO) se ține minte: o pagină în cealaltă limbă trimite la varianta aleasă -->
+    <script is:inline data-lang={lang} data-en={alt.en} data-ro={alt.ro}>
+      try {
+        var d = document.currentScript.dataset;
+        var want = localStorage.getItem('sb-lang');
+        if ((want === 'en' || want === 'ro') && want !== d.lang && !/[?&]edit(&|=|$)/.test(location.search)) location.replace(d[want] + location.search + location.hash);
+      } catch (e) {}
+    </script>
     <script is:inline>
       document.documentElement.classList.add('js');
       // ecranul de încărcare: doar la prima pagină dintr-o vizită
@@ -49,7 +62,7 @@ const { title = site.title, description = site.description } = Astro.props;
     </main>
     <Footer />
     <!-- editorul de pe pagină se încarcă doar cu ?edit în adresă (vizitatorii primesc doar rândul ăsta) -->
-    <script is:inline data-editor={url('/admin/edit.js')}>
+    <script is:inline data-editor={asset('/admin/edit.js')}>
       if (/[?&]edit(&|=|$)/.test(location.search)) import(document.currentScript.dataset.editor).then((m) => m.start());
     </script>
 

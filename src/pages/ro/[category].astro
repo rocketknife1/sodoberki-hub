@@ -1,0 +1,10 @@
+---
+import CategoryView from '../../views/CategoryView.astro';
+import { content } from '../../data/universe';
+
+export function getStaticPaths() {
+  return content('ro').categories.map((c) => ({ params: { category: c.slug }, props: { slug: c.slug } }));
+}
+---
+
+<CategoryView slug={Astro.props.slug} />

@@ -1,0 +1,306 @@
+---
+// Pagina unei lumi (folosită de pages/[category].astro și pages/ro/[category].astro); limba vine din adresă.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { useSite } from '../data/universe';
+
+interface Props {
+  slug: string;
+}
+const { categories, paletteVars, projectHref, statusLabel, url, t } = useSite(Astro.url);
+const c = categories.find((x) => x.slug === Astro.props.slug)!;
+const live = c.projects.filter((p) => p.status === 'live').length;
+---
+
+<Base title={`${c.name} | SODOBERKI`} description={c.intro}>
+  <section class="cat-hero" style={paletteVars(c)}>
+    <div class="container grid">
+      <div class="text">
+        <a href={url('/#universe')} class="back"><Icon name="arrow-left" size={16} /> {t.backUniverse}</a>
+        <h1 data-edit={`${c.path}/name`}>{c.name}</h1>
+        <p class="intro" data-edit={`${c.path}/intro`}>{c.intro}</p>
+        <div class="meta">
+          <span>{t.projects(c.projects.length)}</span>
+          {
+            live > 0 && (
+              <>
+                <span class="sep" />
+                <span>{t.liveCount(live)}</span>
+              </>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="big" aria-hidden="true" data-edit={c.path} data-edit-title={`Lumea ${c.name}`}>
+        <div class="halo"></div>
+        <div class="ring back"></div>
+        <span class="sphere"><span class="surface"></span><Icon name={c.icon} /></span>
+        <div class="ring front"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container list" style={paletteVars(c)}>
+    <div class="projects" data-edit-list={`${c.path}/projects`} data-edit-add-label="Proiect nou">
+      {
+        c.projects.map((p, k) => (
+          <a
+            class="project spot reveal"
+            href={projectHref(c, p)}
+            style={`animation-delay:${k * 90}ms`}
+            data-edit-item={p.path}
+            data-edit={p.path}
+            data-edit-title={`Proiectul ${p.name}`}
+          >
+            <div class="top">
+              <span class={`status status--${p.status}`}>{statusLabel[p.status]}</span>
+            </div>
+            <h3 data-edit-live={`${p.path}/name`}>{p.name}</h3>
+            <p data-edit-live={`${p.path}/summary`}>{p.summary}</p>
+            <ul class="tags" data-edit-list={`${p.path}/tags`} data-edit-noadd>
+              {p.tags.map((t, i) => (
+                <li data-edit-item={`${p.path}/tags/${i}`} data-edit-live={`${p.path}/tags/${i}`}>{t}</li>
+              ))}
+            </ul>
+            <span class="view">
+              {t.viewProject} <Icon name="arrow-right" size={15} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .cat-hero {
+    position: relative;
+    padding: 120px 0 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 26px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .back:hover {
+    color: #fff;
+  }
+  h1 {
+    margin: 14px 0 18px;
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5.6vw, 76px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 10%, color-mix(in srgb, var(--a) 70%, #fff) 60%, var(--b) 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .intro {
+    max-width: 520px;
+    margin: 0 0 26px;
+    color: #b8b3cd;
+    font-size: 18px;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: color-mix(in srgb, var(--a) 70%, #fff);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  /* ---------- planeta mare ---------- */
+  .big {
+    --ps: clamp(150px, 16vw, 220px);
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(var(--ps) * 1.5);
+    animation: float 9s ease-in-out infinite;
+  }
+  .big .sphere {
+    --ps: inherit;
+    position: relative;
+    z-index: 1;
+    animation: appear 1.4s var(--ease) both;
+  }
+  .halo {
+    position: absolute;
+    width: calc(var(--ps) * 2.2);
+    height: calc(var(--ps) * 2.2);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    opacity: 0.45;
+    filter: blur(20px);
+  }
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--ps) * 1.75);
+    height: calc(var(--ps) * 0.42);
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--a) 70%, transparent);
+    box-shadow:
+      0 0 20px var(--glow),
+      inset 0 0 16px var(--glow);
+    transform: translate(-50%, -50%) rotate(-14deg);
+  }
+  .ring.front {
+    z-index: 2;
+    clip-path: inset(50% 0 0 0);
+  }
+  @keyframes float {
+    50% {
+      translate: 0 -14px;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+
+  /* ---------- proiectele ---------- */
+  .list {
+    padding: 10px 0 70px;
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 26px 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    background: linear-gradient(180deg, rgba(26, 21, 46, 0.72), rgba(11, 10, 20, 0.88));
+    overflow: hidden;
+    transition:
+      transform 0.5s var(--ease),
+      border-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .project::before {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    opacity: 0.18;
+    transition: opacity 0.4s;
+  }
+  .project:only-child {
+    max-width: 560px;
+  }
+  .project:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--a) 50%, transparent);
+    box-shadow: 0 24px 50px -26px var(--glow);
+  }
+  .project:hover::before {
+    opacity: 0.4;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .project h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .project p {
+    flex: 1;
+    margin: 12px 0 18px;
+    color: #a7a2bd;
+    font-size: 15px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    background: rgba(139, 92, 246, 0.06);
+    color: #c4bedd;
+    font-size: 12.5px;
+  }
+  .view {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 22px;
+    color: color-mix(in srgb, var(--a) 70%, #fff);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .view :global(svg) {
+    transition: transform 0.3s var(--ease);
+  }
+  .project:hover .view :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 860px) {
+    .cat-hero {
+      padding-top: 96px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .big {
+      order: -1;
+      --ps: 120px;
+    }
+    .back {
+      margin-bottom: 16px;
+    }
+  }
+  @media (max-width: 560px) {
+    .projects {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

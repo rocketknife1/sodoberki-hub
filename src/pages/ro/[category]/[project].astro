@@ -1,0 +1,13 @@
+---
+import ProjectView from '../../../views/ProjectView.astro';
+import { content } from '../../../data/universe';
+
+export function getStaticPaths() {
+  return content('ro').allProjects.map((p) => ({
+    params: { category: p.category.slug, project: p.slug },
+    props: { cat: p.category.slug, slug: p.slug },
+  }));
+}
+---
+
+<ProjectView cat={Astro.props.cat} slug={Astro.props.slug} />

@@ -86,3 +86,11 @@ Tipuri de câmp: `text`, `longtext`, `link`, `number`, `money`, `bool`, `select`
 - La un site vândut: domeniu propriu (sau contul GitHub al clientului), nu un subfolder lângă alte site-uri.
 - Se folosește doar cheie „fine-grained”, limitată la repo-ul site-ului, cu `Contents: Read and write`.
   Cheile clasice dau acces la toate repo-urile contului și nu sunt propuse de editor.
+
+## Mai multe limbi
+
+- Fiecare limbă are fișierul ei de conținut, cu aceeași structură (`src/data/site.json` = engleză, `site.ro.json` = română).
+  Paginile în română sunt la `/ro/...`; textele fixe (butoane, titluri de secțiuni) sunt în `src/data/ui.ts`.
+- În `schema.json`, fișierul limbii a doua are `"page": "ro/"` (editorul îl folosește doar pe paginile de sub `/ro/`) și
+  `"sectionsFrom": "src/data/site.json"` (aceleași câmpuri). Pe `/ro/?edit` schimbi textul românesc, pe `/?edit` pe cel englezesc.
+- Un proiect sau o poză nouă se adaugă în fiecare limbă (sunt fișiere separate).

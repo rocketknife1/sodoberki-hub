@@ -7,6 +7,8 @@
 // primește o valoare implicită, ca un câmp gol să nu strice build-ul (și deci publicarea).
 import type { ImageMetadata } from 'astro';
 import raw from './site.json';
+import { UI, type Lang } from './ui';
+export type { Lang };
 
 // pozele: căile din JSON sunt relative la src/assets (ex. "projects/sodoquizz/1-acasa.png", "uploads/x.jpg")
 const assetFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,jpg,jpeg,webp,avif,gif}', { eager: true });
@@ -133,13 +135,14 @@ const color = (v: unknown, fallback: string) => (COLOR.test(str(v).trim()) ? str
 
 // toate linkurile interne trec pe aici, ca să meargă și din subfolderul de pe GitHub Pages (/sodoberki-hub/)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-export const url = (path = '/') => BASE + path;
+/** Link intern; cu `lang` = 'ro' duce la varianta în română (/ro/...). Fișierele (poze, scripturi) se iau fără limbă. */
+export const url = (path = '/', lang: Lang = 'en') => BASE + (lang === 'ro' ? '/ro' : '') + path;
 
 /** Link din conținut: doar https://, steam:// sau o cale internă (trecută prin url()); altfel nu duce nicăieri. */
-export function safeHref(v: unknown): string {
+export function safeHref(v: unknown, lang: Lang = 'en'): string {
   const h = str(v).trim();
   if (/^https:\/\/[^\s"'<>]+$/i.test(h) || /^steam:\/\/[^\s"'<>]+$/i.test(h)) return h;
-  if (/^\/(?!\/)[^\s"'<>]*$/.test(h)) return url(h);
+  if (/^\/(?!\/)[^\s"'<>]*$/.test(h)) return url(h, lang);
   return '#';
 }
 
@@ -154,7 +157,7 @@ function pic(v: unknown, n: number, where: string): Pic | null {
   return { src, path, alt: str(o.alt), n };
 }
 
-function project(v: unknown, path: string, used: Set<string>): Project {
+function project(v: unknown, path: string, used: Set<string>, lang: Lang): Project {
   const p = obj(v);
   const name = str(p.name, 'Untitled');
   const code = obj(p.code);
@@ -168,7 +171,7 @@ function project(v: unknown, path: string, used: Set<string>): Project {
     status: oneOf(p.status, ['live', 'beta', 'personal'] as const, 'beta'),
     kind: oneOf(p.kind, ['discord', 'bot', 'server', 'web', 'app', 'phone', 'jobs'] as const, 'web'),
     tags: strList(p.tags),
-    links: arr(p.links).map((l) => ({ label: str(obj(l).label, 'Open'), href: safeHref(obj(l).href) })),
+    links: arr(p.links).map((l) => ({ label: str(obj(l).label, 'Open'), href: safeHref(obj(l).href, lang) })),
     about: strList(p.about),
     features: arr(p.features).map((f) => ({ title: str(obj(f).title), text: str(obj(f).text) })),
     facts: arr(p.facts).map((f) => ({ label: str(obj(f).label), value: str(obj(f).value) })),
@@ -206,56 +209,99 @@ function project(v: unknown, path: string, used: Set<string>): Project {
   };
 }
 
-const data = obj(raw);
-const usedCats = new Set<string>();
-const allCategories: Category[] = arr(data.categories).map((v, ci) => {
-  const c = obj(v);
-  const path = `categories/${ci}`;
-  const name = str(c.name, 'World');
-  const used = new Set<string>();
-  const palette = obj(c.palette);
-  return {
-    slug: uniqueSlug(c.slug, name, usedCats),
-    name,
-    short: str(c.short),
-    intro: str(c.intro),
-    icon: oneOf(c.icon, ['community', 'gaming', 'development', 'games'] as const, 'development'),
-    palette: { a: color(palette.a, '#c4b5fd'), b: color(palette.b, '#6d28d9'), glow: color(palette.glow, 'rgba(168, 85, 247, 0.6)') },
-    projects: arr(c.projects).map((p, pi) => project(p, `${path}/projects/${pi}`, used)),
-    path,
+/* ---------------- conținutul, pe limbi ---------------- */
+
+// varianta în română e opțională: fără site.ro.json, paginile /ro/ arată textele în engleză
+const roFile = import.meta.glob('./site.ro.json', { eager: true, import: 'default' })['./site.ro.json'];
+const raws: Record<Lang, unknown> = { en: raw, ro: roFile ?? raw };
+
+function build(rawData: unknown, lang: Lang) {
+  const data = obj(rawData);
+  const usedCats = new Set<string>();
+  const allCategories: Category[] = arr(data.categories).map((v, ci) => {
+    const c = obj(v);
+    const path = `categories/${ci}`;
+    const name = str(c.name, 'World');
+    const used = new Set<string>();
+    const palette = obj(c.palette);
+    return {
+      slug: uniqueSlug(c.slug, name, usedCats),
+      name,
+      short: str(c.short),
+      intro: str(c.intro),
+      icon: oneOf(c.icon, ['community', 'gaming', 'development', 'games'] as const, 'development'),
+      palette: { a: color(palette.a, '#c4b5fd'), b: color(palette.b, '#6d28d9'), glow: color(palette.glow, 'rgba(168, 85, 247, 0.6)') },
+      projects: arr(c.projects).map((p, pi) => project(p, `${path}/projects/${pi}`, used, lang)),
+      path,
+    };
+  });
+
+  const s = obj(data.site);
+  /** Textele generale ale site-ului (hero, secțiuni, meta). */
+  const site = {
+    title: str(s.title, 'SODOBERKI'),
+    description: str(s.description),
+    motto: str(s.motto),
+    lead: str(s.lead),
+    heroButton: str(s.heroButton, 'Enter the Universe'),
+    universeTitle: str(s.universeTitle, 'Explore the Universe'),
+    universeSub: str(s.universeSub),
+    aboutText: str(s.aboutText),
+    aboutButton: str(s.aboutButton, 'Join the community'),
   };
-});
 
-const s = obj(data.site);
-/** Textele generale ale site-ului (hero, secțiuni, meta). */
-export const site = {
-  title: str(s.title, 'SODOBERKI'),
-  description: str(s.description),
-  motto: str(s.motto),
-  lead: str(s.lead),
-  heroButton: str(s.heroButton, 'Enter the Universe'),
-  universeTitle: str(s.universeTitle, 'Explore the Universe'),
-  universeSub: str(s.universeSub),
-  aboutText: str(s.aboutText),
-  aboutButton: str(s.aboutButton, 'Join the community'),
+  // Linkurile lui: Discord personal (profilul după ID; numele e @sodoberki), serverul (invitația permanentă din #rules,
+  // aceeași ca în SodoQuizz; dacă botul o reface cu alt cod, schimb-o și aici) și Steam.
+  const so = obj(data.social);
+  const social = {
+    discordUser: str(so.discordUser),
+    discordProfile: safeHref(so.discordProfile),
+    discordInvite: safeHref(so.discordInvite),
+    steam: safeHref(so.steam),
+  };
+
+  // doar ce se arată pe site (fără proiectele `hidden`)
+  const categories: Category[] = allCategories.map((c) => ({ ...c, projects: c.projects.filter((p) => !p.hidden) }));
+
+  const allProjects = categories.flatMap((c) => c.projects.map((p) => ({ ...p, category: c })));
+
+  const u = (path = '/') => url(path, lang);
+  return {
+    lang,
+    t: UI[lang],
+    site,
+    social,
+    categories,
+    allProjects,
+    url: u,
+    projectHref: (c: Category, p: Project) => u(`/${c.slug}/${p.slug}/`),
+    statusLabel,
+    paletteVars,
+  };
+}
+
+const built = new Map<Lang, ReturnType<typeof build>>();
+/** Tot conținutul site-ului într-o limbă (texte, lumi, proiecte, linkuri interne în limba aceea). */
+export function content(lang: Lang) {
+  let c = built.get(lang);
+  if (!c) built.set(lang, (c = build(raws[lang], lang)));
+  return c;
+}
+
+/** Limba paginii, după adresă: /ro/... = română. */
+export const langOf = (u: URL): Lang => {
+  const p = u.pathname.slice(BASE.length);
+  return p === '/ro' || p.startsWith('/ro/') ? 'ro' : 'en';
 };
+/** În componente: `const { site, categories, url, t } = useSite(Astro.url);` */
+export const useSite = (u: URL) => content(langOf(u));
 
-// Linkurile lui: Discord personal (profilul după ID; numele e @sodoberki), serverul (invitația permanentă din #rules,
-// aceeași ca în SodoQuizz; dacă botul o reface cu alt cod, schimb-o și aici) și Steam.
-const so = obj(data.social);
-export const social = {
-  discordUser: str(so.discordUser),
-  discordProfile: safeHref(so.discordProfile),
-  discordInvite: safeHref(so.discordInvite),
-  steam: safeHref(so.steam),
-};
-
-// doar ce se arată pe site (fără proiectele `hidden`)
-export const categories: Category[] = allCategories.map((c) => ({ ...c, projects: c.projects.filter((p) => !p.hidden) }));
-
-export const allProjects = categories.flatMap((c) => c.projects.map((p) => ({ ...p, category: c })));
-
-export const projectHref = (c: Category, p: Project) => url(`/${c.slug}/${p.slug}/`);
+/** Aceeași pagină, în cealaltă limbă. */
+export function switchHref(u: URL, to: Lang) {
+  let p = u.pathname.slice(BASE.length) || '/';
+  if (p === '/ro' || p.startsWith('/ro/')) p = p.slice(3) || '/';
+  return url(p, to) + u.hash;
+}
 
 export const paletteVars = (c: Category) =>
   `--a:${c.palette.a};--b:${c.palette.b};--glow:${c.palette.glow}`;
