@@ -78,3 +78,11 @@ Tipuri de câmp: `text`, `longtext`, `link`, `number`, `money`, `bool`, `select`
 **Site desenat în browser** (ca Bloom): `CONTENT = await (await import("admin/edit.js")).start()` înainte să desenezi, `rendered()` după; fișierul din schemă fără `url`. GitHub Pages publică direct din `main`, fără workflow.
 
 **Când vinzi site-ul:** *Settings → Transfer ownership*. Editorul își ia repo-ul din adresa `cont.github.io/repo/`; cu domeniu propriu, schimbi `repo` în schemă. Schimbi și `commitAs` (numele și emailul noreply ale cumpărătorului) și `name` / `accent`. Cumpărătorul își face cheia lui după pașii de mai sus.
+
+## Securitatea cheii
+
+- Toate site-urile unui cont de pe `*.github.io` au aceeași origine, deci aceeași memorie de browser: o cheie
+  ținută minte poate fi citită de scripturile oricăruia dintre ele. De aceea „Ține-mă minte” e debifat acolo.
+- La un site vândut: domeniu propriu (sau contul GitHub al clientului), nu un subfolder lângă alte site-uri.
+- Se folosește doar cheie „fine-grained”, limitată la repo-ul site-ului, cu `Contents: Read and write`.
+  Cheile clasice dau acces la toate repo-urile contului și nu sunt propuse de editor.

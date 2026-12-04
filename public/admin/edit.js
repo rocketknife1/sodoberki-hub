@@ -2336,10 +2336,11 @@ function askLogin(error) {
     const repoText = repo ? `${repo.owner}/${repo.name}` : "";
     const name = encodeURIComponent(`Editare ${schema.name}`.slice(0, 40));
     const fineGrained = `https://github.com/settings/personal-access-tokens/new?name=${name}&description=${encodeURIComponent("Cheia pentru editarea site-ului")}${repo ? `&target_name=${encodeURIComponent(repo.owner)}` : ""}&expires_in=none&contents=write`;
-    const classic = `https://github.com/settings/tokens/new?scopes=public_repo&description=${name}`;
     const tokenInput = el("input", { type: "password", autocomplete: "off", placeholder: "github_pat_… sau ghp_…", "aria-label": "Cheia de acces" });
     const repoInput = el("input", { type: "text", value: repoText, placeholder: "cont/nume-repo" });
-    const remember = el("input", { type: "checkbox", class: "switch", checked: true });
+    // pe *.github.io toate site-urile contului împart memoria browserului: cheia se ține minte doar dacă omul o cere
+    const sharedOrigin = location.hostname.endsWith(".github.io");
+    const remember = el("input", { type: "checkbox", class: "switch", checked: !sharedOrigin });
     let answered = false;
     const form = el(
       "form",
@@ -2372,12 +2373,12 @@ function askLogin(error) {
       ),
       el("label", { class: "field" }, el("span", { class: "field-label", text: "Cheia de acces" }), tokenInput),
       el("label", { class: "field field-switch" }, el("span", { class: "field-label", text: "Ține-mă minte pe acest dispozitiv" }), remember),
+      sharedOrigin ? el("p", { class: "field-help", text: "Bifează doar pe dispozitivul tău. Nebifat, cheia se uită când închizi fila." }) : null,
       el(
         "details",
         { class: "advanced" },
         el("summary", { text: "Altă situație" }),
         el("label", { class: "field" }, el("span", { class: "field-label", text: "Repo-ul site-ului" }), el("span", { class: "field-help", text: "Se completează singur; schimbă doar dacă site-ul e în alt cont." }), repoInput),
-        el("p", { class: "field-help" }, "Ești doar colaborator la repo? Folosește o ", el("a", { href: classic, target: "_blank", rel: "noopener", text: "cheie clasică cu „public_repo”" }), "."),
       ),
       el("button", { type: "submit", class: "btn btn-primary btn-wide" }, "Intră"),
       el("p", { class: "fine" }, "Cheia rămâne doar în browserul tău și merge doar la GitHub. ", el("a", { href: "?edit&demo", text: "Vreau doar să încerc (demo)" })),
