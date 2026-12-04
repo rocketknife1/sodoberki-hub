@@ -1,5 +1,7 @@
 # SODOBERKI
 
+## 🚀 [Open the live site](https://rocketknife1.github.io/sodoberki-hub/)
+
 **Beyond the ordinary.** The home of the Sodoberki universe: community, game servers, web development and games, all in one place.
 
 Every world is a planet: **Community**, **Gaming**, **Development** and **Games**. Each project gets its own page with what it does, screenshots and a look under the hood (lines of code, languages, tests).
