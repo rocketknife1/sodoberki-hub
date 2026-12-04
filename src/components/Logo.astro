@@ -1,0 +1,234 @@
+---
+// Logo-ul S, ca literă 3D: fața din față + fețele laterale, calculate din contur (extrudare corectă).
+// Fețele sunt umbrite după orientare: dreapta prinde lumina, dedesubturile prind violetul planetei, stânga-jos e în umbră.
+// `animated`: conturul se trasează cu neon, fața se aprinde, litera iese în 3D, apoi o sclipire trece peste ea la 7 s.
+// Fără `animated` (meniu, subsol), sclipirea trece o dată când e mouse-ul pe linkul din jurul lui.
+interface Props {
+  size?: number;
+  glow?: boolean;
+  animated?: boolean;
+}
+const { size = 40, glow = false, animated = false } = Astro.props;
+const id = 's' + Math.random().toString(36).slice(2, 8);
+
+type Pt = [number, number];
+type Tone = 'r' | 'dr' | 'd' | 'dl';
+
+// conturul liniei S (axa M76 18 H36 L24 30 V38 L36 50 H64 L76 62 V70 L64 82 H24, grosime 12, colțuri drepte)
+const s = 6 * Math.SQRT2;
+const P: Pt[] = [
+  [76, 12], [42 - s, 12], [18, 36 - s], [18, 32 + s], [42 - s, 56], [70 - s, 56], [70, 56 + s], [70, 76 - s],
+  [70 - s, 76], [24, 76], [24, 88], [58 + s, 88], [82, 64 + s], [82, 68 - s], [58 + s, 44], [30 + s, 44],
+  [30, 44 - s], [30, 24 + s], [30 + s, 24], [76, 24],
+];
+const DEPTH: Pt = [3, 5.8]; // direcția extrudării: jos-dreapta
+const pt = ([x, y]: Pt) => `${+x.toFixed(2)} ${+y.toFixed(2)}`;
+const back = ([x, y]: Pt): Pt => [x + DEPTH[0], y + DEPTH[1]];
+const outline = 'M' + P.map(pt).join('L') + 'Z';
+
+// fețele laterale vizibile: muchiile al căror exterior e întors spre direcția extrudării.
+// Fiecare are o formă „plată” (adâncime 0) și una întreagă: animația trece de la una la alta.
+const faces: Record<Tone, { flat: string; full: string }[]> = { r: [], dr: [], d: [], dl: [] };
+P.forEach((a, i) => {
+  const b = P[(i + 1) % P.length];
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const nx = -(b[1] - a[1]) / len;
+  const ny = (b[0] - a[0]) / len;
+  if (nx * DEPTH[0] + ny * DEPTH[1] <= 0.01) return;
+  const tone: Tone = ny > 0.9 ? 'd' : nx > 0.9 ? 'r' : nx > 0 ? 'dr' : 'dl';
+  faces[tone].push({
+    flat: `M${pt(a)}L${pt(b)}L${pt(b)}L${pt(a)}Z`,
+    full: `M${pt(a)}L${pt(b)}L${pt(back(b))}L${pt(back(a))}Z`,
+  });
+});
+const merge = (list: { flat: string; full: string }[]) => ({
+  flat: list.map((f) => f.flat).join(''),
+  full: list.map((f) => f.full).join(''),
+});
+const sides = (Object.keys(faces) as Tone[]).filter((t) => faces[t].length).map((tone) => ({ tone, ...merge(faces[tone]) }));
+const allSides = merge(Object.values(faces).flat());
+// stratul de dedesubt: fața + toate lateralele, într-o singură formă (ascunde firele dintre fețe)
+const under = { flat: outline + allSides.flat, full: outline + allSides.full };
+const vars = (f: { flat: string; full: string }) => `--d0: path('${f.flat}'); --d1: path('${f.full}')`;
+
+const TONES: Record<Tone, [string, string]> = {
+  r: ['#7a5be8', '#3e58c9'],
+  dr: ['#5638c2', '#2f45a8'],
+  d: ['#34208a', '#4a35b8'],
+  dl: ['#22155c', '#1d2766'],
+};
+---
+
+<svg
+  class:list={['logo', { 'is-animated': animated }]}
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={`${id}-face`} x1="20" y1="10" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3ecff"></stop>
+      <stop offset="0.26" stop-color="#c7b3fd"></stop>
+      <stop offset="0.52" stop-color="#9677fb"></stop>
+      <stop offset="0.78" stop-color="#6d4cef"></stop>
+      <stop offset="1" stop-color="#4f70f5"></stop>
+    </linearGradient>
+    {
+      (Object.keys(TONES) as Tone[]).map((t) => (
+        <linearGradient id={`${id}-${t}`} x1="0" y1="10" x2="0" y2="95" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color={TONES[t][0]} />
+          <stop offset="1" stop-color={TONES[t][1]} />
+        </linearGradient>
+      ))
+    }
+    <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.65"></stop>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+    </linearGradient>
+    <!-- măștile: fața întreagă, muchia luminată (sus-stânga) și muchia umbrită (jos-dreapta) -->
+    <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <path d={outline} fill="#fff"></path>
+    </mask>
+    <mask id={`${id}-hi`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <path d={outline} fill="#fff"></path>
+      <path d={outline} fill="#000" transform="translate(0.9 0.9)"></path>
+    </mask>
+    <mask id={`${id}-lo`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <path d={outline} fill="#fff"></path>
+      <path d={outline} fill="#000" transform="translate(-0.9 -0.9)"></path>
+    </mask>
+    <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation={glow ? 6 : 2.5}></feGaussianBlur>
+    </filter>
+    <filter id={`${id}-neon`} x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.1"></feGaussianBlur>
+    </filter>
+  </defs>
+
+  <g class="solid">
+    {glow && <path d={outline} fill="#7c3aed" opacity="0.6" transform="translate(1.5 3)" filter={`url(#${id}-glow)`} />}
+    <path class="ext" d={under.full} style={vars(under)} fill="#140b38" stroke="#140b38" stroke-width="0.4" stroke-linejoin="round"></path>
+    {sides.map((f) => <path class="ext" d={f.full} style={vars(f)} fill={`url(#${id}-${f.tone})`} />)}
+    <path d={outline} fill={`url(#${id}-face)`}></path>
+    <rect width="100" height="100" fill="#fff" opacity="0.75" mask={`url(#${id}-hi)`}></rect>
+    <rect width="100" height="100" fill="#1b0f4d" opacity="0.4" mask={`url(#${id}-lo)`}></rect>
+    <g mask={`url(#${id}-m)`}>
+      <g transform="rotate(22 50 50)">
+        <rect class="sheen" x="-34" y="-30" width="16" height="160" fill={`url(#${id}-sheen)`}></rect>
+      </g>
+    </g>
+  </g>
+  <!-- conturul de neon: la intrare se trasează, apoi rămâne o muchie fină -->
+  <path class="tr tr-glow" d={outline} pathLength="100" stroke="#c4b5fd" stroke-width="2.2" filter={`url(#${id}-neon)`}></path>
+  <path class="tr tr-line" d={outline} pathLength="100" stroke="#f5f0ff" stroke-width="0.6"></path>
+</svg>
+
+<style>
+  .logo {
+    overflow: visible;
+  }
+  .tr-glow {
+    opacity: 0;
+  }
+  .tr-line {
+    opacity: 0.2;
+  }
+
+  /* ---------- intrarea: contur → față → 3D ---------- */
+  .is-animated .tr {
+    stroke-dasharray: 100 100;
+  }
+  .is-animated .tr-glow {
+    animation:
+      logo-trace 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both,
+      logo-out 0.8s ease 1.9s both;
+  }
+  .is-animated .tr-line {
+    animation:
+      logo-trace 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both,
+      logo-settle 0.8s ease 1.9s both;
+  }
+  .is-animated .solid {
+    opacity: 0;
+    animation: logo-fade 0.8s ease 1s forwards;
+  }
+  .is-animated .ext {
+    animation: logo-extrude 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 1.5s both;
+  }
+  .is-animated .sheen {
+    animation: logo-sheen 7s cubic-bezier(0.45, 0, 0.25, 1) 3s infinite;
+  }
+  :global(a:hover) > .logo .sheen,
+  :global(a:focus-visible) > .logo .sheen {
+    animation: logo-sheen-once 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  @keyframes logo-trace {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes logo-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes logo-settle {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.2;
+    }
+  }
+  @keyframes logo-fade {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes logo-extrude {
+    from {
+      d: var(--d0);
+    }
+    to {
+      d: var(--d1);
+    }
+  }
+  @keyframes logo-sheen {
+    0% {
+      transform: translateX(0);
+    }
+    26%,
+    100% {
+      transform: translateX(150px);
+    }
+  }
+  @keyframes logo-sheen-once {
+    to {
+      transform: translateX(150px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-animated .tr-glow,
+    .is-animated .tr-line,
+    .is-animated .solid,
+    .is-animated .ext,
+    .is-animated .sheen,
+    :global(a:hover) > .logo .sheen {
+      animation: none;
+    }
+    .is-animated .solid {
+      opacity: 1;
+    }
+  }
+</style>

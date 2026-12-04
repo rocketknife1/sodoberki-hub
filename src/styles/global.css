@@ -1,0 +1,320 @@
+:root {
+  --bg: #050409;
+  --graphite: #12111b;
+  --text: #ece9f7;
+  --muted: #9a96b0;
+  --violet: #8b5cf6;
+  --violet-hi: #a78bfa;
+  --blue: #3b82f6;
+  --font-display: 'Orbitron Variable', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope Variable', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --maxw: 1240px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* secțiunile cu ancoră nu intră sub meniul fix */
+section[id] {
+  scroll-margin-top: 70px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background:
+    radial-gradient(1100px 620px at 85% -10%, rgba(91, 33, 182, 0.22), transparent 60%),
+    radial-gradient(900px 600px at -10% 55%, rgba(37, 99, 235, 0.08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet-hi);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.container {
+  width: min(var(--maxw), 100% - 48px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- butoane ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.55);
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0.03));
+  color: #fff;
+  font: 600 15px/1.2 var(--font-body);
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 92, 246, 0.08),
+    0 10px 34px -14px rgba(139, 92, 246, 0.8);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.35s;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 199, 255, 0.9);
+  box-shadow:
+    inset 0 0 0 1px rgba(167, 139, 250, 0.25),
+    0 16px 44px -14px rgba(139, 92, 246, 1);
+}
+.btn:hover::after {
+  transform: translateX(120%);
+}
+.btn--sm {
+  padding: 9px 18px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+/* ---------- titlu de secțiune cu linii ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 1.3vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: #ddd6fe;
+  text-align: center;
+}
+.section-title::before,
+.section-title::after {
+  content: '';
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.75));
+}
+.section-title::after {
+  transform: scaleX(-1);
+}
+
+/* ---------- planeta (folosită pe orbită și pe paginile de categorie) ---------- */
+.sphere {
+  --ps: 96px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ps);
+  height: var(--ps);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.08) 16%, transparent 32%),
+    radial-gradient(circle at 72% 80%, color-mix(in srgb, var(--b) 60%, #000) 0, transparent 55%),
+    radial-gradient(circle at 42% 40%, var(--a) 0, var(--b) 56%, #07040f 100%);
+  box-shadow:
+    0 0 34px -6px var(--glow),
+    0 0 90px -20px var(--glow);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.sphere .surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 100%;
+  background-image: linear-gradient(
+    100deg,
+    transparent 0 16%,
+    rgba(255, 255, 255, 0.16) 16% 22%,
+    transparent 22% 44%,
+    rgba(0, 0, 0, 0.22) 44% 58%,
+    transparent 58% 72%,
+    rgba(255, 255, 255, 0.09) 72% 79%,
+    transparent 79%
+  );
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  mix-blend-mode: soft-light;
+  animation: surface 28s linear infinite;
+}
+.sphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    inset -0.13em -0.17em 0.3em rgba(3, 1, 10, 0.78),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 1.1em 1px color-mix(in srgb, var(--a) 60%, transparent);
+  /* umbrele de mai sus sunt în em, deci cresc odată cu planeta */
+  font-size: calc(var(--ps) * 0.9);
+}
+.sphere .icon {
+  position: relative;
+  z-index: 2;
+  width: 34%;
+  height: 34%;
+  color: #fff;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 14px var(--glow));
+}
+
+@keyframes surface {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- stare proiect ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.status--live {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.07);
+}
+.status--live::before {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+.status--beta {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.3);
+  background: rgba(96, 165, 250, 0.07);
+}
+.status--personal {
+  color: #c4b5fd;
+  border-color: rgba(196, 181, 253, 0.3);
+  background: rgba(196, 181, 253, 0.07);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- apariție la scroll ---------- */
+/* cu animation + translate, ca să nu se bată cu transform/transition-urile de hover */
+html.js .reveal {
+  opacity: 0;
+}
+html.js .reveal.in {
+  animation: reveal-in 0.9s var(--ease) both;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

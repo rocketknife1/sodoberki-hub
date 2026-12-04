@@ -1,0 +1,173 @@
+---
+// Ecranul de încărcare: doar la prima pagină dintr-o vizită (sessionStorage), cât se încarcă imaginile și fonturile.
+// Stă minim ~1,2 s (să nu clipească) și maxim 7 s (net foarte slab: intră oricum). Cât e pe ecran, animațiile
+// paginii stau pe loc (`html.is-loading`), ca intrarea S-ului din hero să pornească după el, nu în spatele lui.
+// Clasa `is-loading` o pune scriptul din <head> (Base.astro); fără JS nu apare deloc.
+---
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-core">
+    <!-- planeta cu o lună pe orbită: jumătatea de sus a orbitei trece prin spate, cea de jos prin față -->
+    <svg class="ld-sys" viewBox="0 0 200 120" fill="none">
+      <defs>
+        <radialGradient id="ld-pl" cx="0.36" cy="0.3" r="0.8">
+          <stop offset="0" stop-color="#e9d5ff"></stop>
+          <stop offset="0.35" stop-color="#8b5cf6"></stop>
+          <stop offset="0.75" stop-color="#3b1d8f"></stop>
+          <stop offset="1" stop-color="#140b38"></stop>
+        </radialGradient>
+        <linearGradient id="ld-ring" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#c4b5fd" stop-opacity="0.25"></stop>
+          <stop offset="0.5" stop-color="#e9d5ff" stop-opacity="0.95"></stop>
+          <stop offset="1" stop-color="#60a5fa" stop-opacity="0.5"></stop>
+        </linearGradient>
+        <filter id="ld-blur" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="2.4"></feGaussianBlur>
+        </filter>
+        <filter id="ld-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="9"></feGaussianBlur>
+        </filter>
+        <clipPath id="ld-far"><rect x="-50" y="-50" width="300" height="110"></rect></clipPath>
+        <clipPath id="ld-near"><rect x="-50" y="60" width="300" height="110"></rect></clipPath>
+        <g id="ld-orbit">
+          <ellipse cx="100" cy="60" rx="64" ry="17" stroke="url(#ld-ring)" stroke-width="1.2"></ellipse>
+          <g>
+            <circle r="6" fill="#a78bfa" filter="url(#ld-blur)"></circle>
+            <circle r="2.4" fill="#fff"></circle>
+            <animateMotion dur="2.4s" repeatCount="indefinite" path="M36,60 a64,17 0 1,0 128,0 a64,17 0 1,0 -128,0"></animateMotion>
+          </g>
+        </g>
+      </defs>
+      <circle cx="100" cy="60" r="26" fill="#7c3aed" opacity="0.55" filter="url(#ld-glow)"></circle>
+      <g transform="rotate(-16 100 60)"><use href="#ld-orbit" clip-path="url(#ld-far)"></use></g>
+      <circle cx="100" cy="60" r="22" fill="url(#ld-pl)"></circle>
+      <g transform="rotate(-16 100 60)"><use href="#ld-orbit" clip-path="url(#ld-near)"></use></g>
+    </svg>
+    <p class="ld-word">SODOBERKI</p>
+    <div class="ld-bar"><span></span></div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const el = document.getElementById('loader');
+    if (!el) return;
+    if (!root.classList.contains('is-loading')) {
+      el.remove();
+      return;
+    }
+    const bar = el.querySelector('.ld-bar span');
+    const t0 = performance.now();
+    const MIN = 1200;
+    const MAX = 7000;
+    let shown = 0;
+    const set = (p) => {
+      shown = Math.max(shown, p);
+      bar.style.transform = `scaleX(${shown})`;
+    };
+    // progresul: cât din imaginile de pe ecran s-au încărcat, cu un minim care crește lin în timp
+    const tick = () => {
+      const imgs = [...document.images].filter((i) => i.loading !== 'lazy');
+      const ratio = imgs.length ? imgs.filter((i) => i.complete).length / imgs.length : 0;
+      const time = 1 - Math.exp(-(performance.now() - t0) / 900);
+      set(Math.min(0.92, Math.max(ratio * 0.9, time * 0.85)));
+    };
+    const iv = setInterval(tick, 100);
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearInterval(iv);
+      set(1);
+      const wait = Math.max(0, MIN - (performance.now() - t0)) + 250;
+      setTimeout(() => {
+        el.classList.add('out');
+        root.classList.remove('is-loading');
+        try {
+          sessionStorage.setItem('sb-intro', '1');
+        } catch {}
+        setTimeout(() => el.remove(), 800);
+      }, wait);
+    };
+    // „load” = imagini, fonturi și scripturi gata; dacă netul e foarte slab, intrăm oricum după MAX
+    if (document.readyState === 'complete') finish();
+    else addEventListener('load', () => document.fonts.ready.then(finish), { once: true });
+    setTimeout(finish, MAX);
+  })();
+</script>
+
+<style is:global>
+  .loader {
+    display: none;
+  }
+  html.is-loading .loader,
+  .loader.out {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(ellipse 50% 40% at 50% 46%, rgba(124, 58, 237, 0.16), transparent 70%),
+      #050409;
+  }
+  .loader.out {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.6s ease,
+      visibility 0s 0.6s;
+  }
+  /* cât se încarcă: pagina stă pe loc (animațiile pornesc după), fără scroll */
+  html.is-loading body {
+    overflow: hidden;
+  }
+  html.is-loading body > :not(.loader),
+  html.is-loading body > :not(.loader) *,
+  html.is-loading body > :not(.loader) *::before,
+  html.is-loading body > :not(.loader) *::after {
+    animation-play-state: paused !important;
+  }
+
+  .ld-core {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    transition:
+      transform 0.7s cubic-bezier(0.6, 0, 0.3, 1),
+      filter 0.7s;
+  }
+  .loader.out .ld-core {
+    transform: scale(1.3);
+    filter: blur(4px);
+  }
+  .ld-sys {
+    width: 220px;
+    height: auto;
+    overflow: visible;
+  }
+  .ld-word {
+    margin: 0;
+    padding-left: 0.55em;
+    color: #ece8fb;
+    font: 600 14px var(--font-display);
+    letter-spacing: 0.55em;
+  }
+  .ld-bar {
+    width: 150px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(167, 139, 250, 0.16);
+    overflow: hidden;
+  }
+  .ld-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #c4b5fd, #8b5cf6, #3b82f6);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.9);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease-out;
+  }
+</style>

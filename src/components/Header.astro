@@ -1,0 +1,443 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { categories, paletteVars, social } from '../data/universe';
+
+// lumea curentă: pe pagina ei sau pe a unui proiect din ea
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(`/${c.slug}/`))?.slug;
+---
+
+<header class="site-header">
+  <div class="bar container">
+    <a href="/" class="brand" aria-label="Sodoberki home">
+      <Logo size={34} />
+      <span>SODOBERKI</span>
+    </a>
+
+    <nav class="nav" aria-label="Worlds">
+      {
+        categories.map((c) => (
+          <a href={`/${c.slug}`} class:list={['nav-link', { active: current === c.slug }]} style={paletteVars(c)}>
+            <span class="dot" />
+            {c.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="actions">
+      <!-- Discord: fereastră mică cu profilul lui și serverul -->
+      <div class="dc">
+        <button type="button" class="social dc-btn" aria-label="Discord" aria-expanded="false" aria-controls="dc-pop">
+          <Icon name="discord" size={21} />
+        </button>
+        <div class="dc-pop" id="dc-pop">
+          <p class="dc-head">Discord</p>
+          <a class="dc-item" href={social.discordProfile} target="_blank" rel="noopener">
+            <span class="dc-ico me"><Logo size={22} /></span>
+            <span class="dc-txt"><b>Personal</b><small>@{social.discordUser}</small></span>
+            <span class="dc-go"><Icon name="arrow-right" size={16} /></span>
+          </a>
+          <a class="dc-item" href={social.discordInvite} target="_blank" rel="noopener">
+            <span class="dc-ico srv"><Icon name="discord" size={19} /></span>
+            <span class="dc-txt"><b>Community</b><small>Join the Sodoberki server</small></span>
+            <span class="dc-go"><Icon name="arrow-right" size={16} /></span>
+          </a>
+        </div>
+      </div>
+      <a href={social.steam} class="social" aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={21} /></a>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+
+  <nav class="mnav" aria-label="Mobile">
+    <a href="/" class:list={{ active: path === '/' }}>Home</a>
+    {
+      categories.map((c) => (
+        <a href={`/${c.slug}`} class:list={{ active: current === c.slug }} style={paletteVars(c)}>
+          <span class="dot" />
+          {c.name}
+        </a>
+      ))
+    }
+    <div class="m-social">
+      <a class="m-dc" href={social.discordProfile} target="_blank" rel="noopener">
+        <Icon name="discord" size={20} /><span><b>Personal</b><small>@{social.discordUser}</small></span>
+      </a>
+      <a class="m-dc" href={social.discordInvite} target="_blank" rel="noopener">
+        <Icon name="discord" size={20} /><span><b>Community</b><small>Join the server</small></span>
+      </a>
+      <a href={social.steam} aria-label="Steam profile" target="_blank" rel="noopener"><Icon name="steam" size={22} /></a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition:
+      background 0.4s,
+      border-color 0.4s,
+      backdrop-filter 0.4s;
+  }
+  .site-header.scrolled {
+    background: rgba(6, 5, 12, 0.72);
+    backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom-color: rgba(167, 139, 250, 0.12);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    color: #bdb8d3;
+    font: 500 15px var(--font-body);
+    transition: color 0.25s;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    color: #fff;
+  }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: -15px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--a), var(--b));
+    box-shadow: 0 0 12px var(--glow);
+  }
+  .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--a), var(--b) 75%);
+    box-shadow: 0 0 10px var(--glow);
+    transition: transform 0.25s var(--ease);
+  }
+  .nav-link:hover .dot {
+    transform: scale(1.35);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .social {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #c9c3e6;
+    transition:
+      color 0.25s,
+      background 0.25s;
+  }
+  .social:hover {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.12);
+  }
+  button.social {
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* ---------- fereastra Discord ---------- */
+  .dc {
+    position: relative;
+  }
+  .dc.open .dc-btn {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.16);
+  }
+  .dc-pop {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -8px;
+    width: 286px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    background: rgba(12, 10, 22, 0.97);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(124, 58, 237, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -6px;
+    scale: 0.98;
+    transform-origin: top right;
+    transition:
+      opacity 0.2s,
+      translate 0.28s var(--ease),
+      scale 0.28s var(--ease),
+      visibility 0s 0.28s;
+  }
+  .dc.open .dc-pop {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    scale: 1;
+    transition:
+      opacity 0.2s,
+      translate 0.28s var(--ease),
+      scale 0.28s var(--ease);
+  }
+  .dc-head {
+    margin: 4px 10px 6px;
+    color: #8f88ad;
+    font: 600 11px var(--font-display);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .dc-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 11px;
+    transition: background 0.2s;
+  }
+  .dc-item:hover,
+  .dc-item:focus-visible {
+    background: rgba(139, 92, 246, 0.12);
+  }
+  .dc-ico {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .dc-ico.me {
+    background: radial-gradient(circle at 35% 30%, #2a1a5e, #0f0a24);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+  }
+  .dc-ico.srv {
+    background: linear-gradient(135deg, #6d5cf6, #4752c4);
+    color: #fff;
+  }
+  .dc-txt {
+    display: grid;
+    gap: 2px;
+    line-height: 1.2;
+  }
+  .dc-txt b {
+    color: #f1eefb;
+    font: 600 15px var(--font-body);
+  }
+  .dc-txt small {
+    color: #9b95b8;
+    font-size: 13px;
+  }
+  .dc-go {
+    color: #8f88ad;
+    transition:
+      color 0.2s,
+      translate 0.25s var(--ease);
+  }
+  .dc-item:hover .dc-go {
+    color: #e9e4fb;
+    translate: 3px 0;
+  }
+
+  /* ---------- meniul de telefon ---------- */
+  .burger {
+    display: none;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.08);
+    cursor: pointer;
+  }
+  .burger span {
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 2px;
+    border-radius: 2px;
+    background: #e9e4fb;
+    transition:
+      transform 0.35s var(--ease),
+      top 0.35s var(--ease);
+  }
+  .burger span:first-child {
+    top: 15px;
+  }
+  .burger span:last-child {
+    top: 24px;
+  }
+  .menu-open .burger span:first-child {
+    top: 19.5px;
+    transform: rotate(45deg);
+  }
+  .menu-open .burger span:last-child {
+    top: 19.5px;
+    transform: rotate(-45deg);
+  }
+  .mnav {
+    position: fixed;
+    inset: 76px 0 auto;
+    display: grid;
+    gap: 4px;
+    padding: 16px 24px 28px;
+    background: rgba(6, 5, 12, 0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.3s,
+      transform 0.35s var(--ease);
+  }
+  .menu-open .mnav {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  .mnav > a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 6px;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+    color: #cfc9e8;
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .mnav > a.active {
+    color: #fff;
+  }
+  .mnav .dot {
+    width: 14px;
+    height: 14px;
+  }
+  .m-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+  }
+  .m-social a {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.1);
+    color: #d9d3f2;
+  }
+  .m-social .m-dc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+  }
+  .m-dc span {
+    display: grid;
+    line-height: 1.15;
+    text-align: left;
+  }
+  .m-dc b {
+    font: 600 14px var(--font-body);
+    color: #f1eefb;
+  }
+  .m-dc small {
+    font-size: 12px;
+    color: #9b95b8;
+  }
+  .menu-open {
+    background: rgba(6, 5, 12, 0.96);
+  }
+
+  @media (max-width: 960px) {
+    .nav,
+    .dc,
+    .social {
+      display: none;
+    }
+    .burger {
+      display: block;
+    }
+  }
+  @media (min-width: 961px) {
+    .mnav {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('.site-header')!;
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // meniul de telefon
+  const burger = header.querySelector<HTMLButtonElement>('.burger')!;
+  const setMenu = (open: boolean) => {
+    header.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  };
+  burger.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  header.querySelectorAll('.mnav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  // fereastra Discord: se deschide la click, se închide la click în afară sau cu Esc
+  const dc = header.querySelector<HTMLElement>('.dc')!;
+  const dcBtn = dc.querySelector<HTMLButtonElement>('.dc-btn')!;
+  const setDc = (open: boolean) => {
+    dc.classList.toggle('open', open);
+    dcBtn.setAttribute('aria-expanded', String(open));
+  };
+  dcBtn.addEventListener('click', () => setDc(!dc.classList.contains('open')));
+  document.addEventListener('click', (e) => {
+    if (!dc.contains(e.target as Node)) setDc(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dc.classList.contains('open')) {
+      setDc(false);
+      dcBtn.focus();
+    }
+  });
+  dc.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDc(false)));
+</script>
