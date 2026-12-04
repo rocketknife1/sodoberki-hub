@@ -1,10 +1,10 @@
 ---
-// Butonul „CV” din subsol: cere codul, decriptează public/cv/cv.bin în browser (formatul: scripts/encrypt-cv.mjs),
+// Butonul „CV” din subsol: alegi limba (EN / RO), cere codul, decriptează public/cv/cv-<limbă>.bin în browser (formatul: scripts/encrypt-cv.mjs),
 // apoi arată CV-ul cu zoom și buton de descărcare. Pe site nu există nimic în clar: nici CV-ul, nici codul.
 import { url } from '../data/universe';
 ---
 
-<button type="button" class="cv-btn" data-cv-open data-cv-src={url('/cv/cv.bin')}>
+<button type="button" class="cv-btn" data-cv-open data-cv-src={url('/cv/cv-LANG.bin')}>
   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"
     ><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg
   >
@@ -14,8 +14,12 @@ import { url } from '../data/universe';
 <dialog class="cv-lock" aria-labelledby="cv-lock-title">
   <form method="dialog" class="cv-lock-box">
     <h2 id="cv-lock-title">Curriculum vitae</h2>
-    <p>Enter the access code to view it.</p>
-    <input name="code" inputmode="numeric" autocomplete="off" maxlength="32" aria-label="Access code" />
+    <p>Choose a language and enter the access code.</p>
+    <div class="cv-langs" role="radiogroup" aria-label="Language">
+      <label><input type="radio" name="lang" value="en" checked /><span>English</span></label>
+      <label><input type="radio" name="lang" value="ro" /><span>Română</span></label>
+    </div>
+    <input name="code" class="cv-code" inputmode="numeric" autocomplete="off" maxlength="32" aria-label="Access code" />
     <p class="cv-msg" role="status" aria-live="polite"></p>
     <div class="cv-row">
       <button type="button" class="cv-ghost" data-cv-cancel>Cancel</button>
@@ -100,7 +104,36 @@ import { url } from '../data/universe';
     color: #a9a4c0;
     font-size: 14px;
   }
-  .cv-lock input {
+  .cv-langs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .cv-langs input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cv-langs span {
+    display: block;
+    padding: 10px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 10px;
+    color: #bdb8d3;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+  }
+  .cv-langs input:checked + span {
+    border-color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.2);
+    color: #fff;
+  }
+  .cv-langs input:focus-visible + span {
+    outline: 2px solid #8b5cf6;
+  }
+  .cv-lock .cv-code {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -236,15 +269,16 @@ import { url } from '../data/universe';
 
   if (open && lock && view) {
     const form = lock.querySelector('form')!;
-    const input = lock.querySelector<HTMLInputElement>('input')!;
+    const input = lock.querySelector<HTMLInputElement>('.cv-code')!;
     const msg = lock.querySelector<HTMLElement>('.cv-msg')!;
     const submit = lock.querySelector<HTMLButtonElement>('.cv-main')!;
     const img = view.querySelector('img')!;
     const scroll = view.querySelector<HTMLElement>('.cv-scroll')!;
     const pct = view.querySelector<HTMLElement>('.cv-pct')!;
     const dl = view.querySelector<HTMLAnchorElement>('.cv-dl')!;
-    let blob: Uint8Array | null = null;
-    let unlocked = false;
+    const blobs: Record<string, Uint8Array> = {};
+    const urls: Record<string, string> = {};
+    let known = ''; // codul bun, ținut doar în memorie cât e deschisă pagina
     let fails = 0;
     let zoom = 1;
 
@@ -263,10 +297,9 @@ import { url } from '../data/universe';
     };
 
     open.addEventListener('click', () => {
-      if (unlocked) return showViewer();
       msg.textContent = '';
       msg.classList.remove('bad');
-      input.value = '';
+      input.value = known;
       lock.showModal();
       input.focus();
     });
@@ -277,12 +310,13 @@ import { url } from '../data/universe';
       e.preventDefault();
       const code = input.value.trim();
       if (!code) return;
+      const lang = new FormData(form).get('lang') === 'ro' ? 'ro' : 'en';
       submit.disabled = true;
       msg.classList.remove('bad');
       msg.textContent = 'Unlocking…';
       try {
         if (fails >= 3) await new Promise((r) => setTimeout(r, 1500 * (fails - 2)));
-        blob ??= new Uint8Array(await (await fetch(open.dataset.cvSrc!)).arrayBuffer());
+        const blob = (blobs[lang] ??= new Uint8Array(await (await fetch(open.dataset.cvSrc!.replace('LANG', lang))).arrayBuffer()));
         const salt = blob.subarray(4, 20);
         const iv = blob.subarray(20, 32);
         const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
@@ -304,10 +338,13 @@ import { url } from '../data/universe';
           return;
         }
         const n = new DataView(plain.buffer).getUint32(0);
-        img.src = URL.createObjectURL(new Blob([plain.subarray(4, 4 + n)], { type: 'image/webp' }));
-        dl.href = URL.createObjectURL(new Blob([plain.subarray(4 + n)], { type: 'application/pdf' }));
+        for (const u of Object.values(urls)) URL.revokeObjectURL(u);
+        img.src = urls.img = URL.createObjectURL(new Blob([plain.subarray(4, 4 + n)], { type: 'image/webp' }));
+        dl.href = urls.pdf = URL.createObjectURL(new Blob([plain.subarray(4 + n)], { type: 'application/pdf' }));
+        dl.download = `CV-${lang.toUpperCase()}.pdf`;
+        dl.textContent = lang === 'ro' ? 'Descarcă' : 'Download';
         await img.decode().catch(() => {});
-        unlocked = true;
+        known = code;
         lock.close();
         showViewer();
       } catch {

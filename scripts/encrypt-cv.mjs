@@ -1,5 +1,5 @@
-// Criptează CV-ul pentru butonul „CV” din subsol: pe site (și în repo-ul public) ajunge doar public/cv/cv.bin.
-// Folosire:  node scripts/encrypt-cv.mjs <cv.pdf> <cv.webp> <cod>
+// Criptează CV-ul pentru butonul „CV” din subsol: pe site (și în repo-ul public) ajung doar public/cv/cv-*.bin.
+// Folosire:  node scripts/encrypt-cv.mjs <cv.pdf> <cv.webp> <cod> <en|ro>   → public/cv/cv-<limbă>.bin
 //   cv.pdf  = fișierul descărcat după cod; cv.webp = imaginea afișată (o pagină, randată la ~300 dpi).
 // Nu urca niciodată PDF-ul sau imaginea în clar în repo; codul nu se scrie în niciun fișier.
 // Formatul (citit de src/components/CvVault.astro): "SBCV" + sare(16) + iv(12) + AES-GCM(u32 lungime imagine + imagine + pdf),
@@ -8,9 +8,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { webcrypto as wc } from 'node:crypto';
 
 const ITER = 1_000_000;
-const [pdfPath, imgPath, code] = process.argv.slice(2);
-if (!pdfPath || !imgPath || !code) {
-  console.error('node scripts/encrypt-cv.mjs <cv.pdf> <cv.webp> <cod>');
+const [pdfPath, imgPath, code, lang] = process.argv.slice(2);
+if (!pdfPath || !imgPath || !code || !/^[a-z]{2}$/.test(lang ?? '')) {
+  console.error('node scripts/encrypt-cv.mjs <cv.pdf> <cv.webp> <cod> <en|ro>');
   process.exit(1);
 }
 const pdf = readFileSync(pdfPath);
@@ -32,5 +32,5 @@ out.set(salt, 4);
 out.set(iv, 20);
 out.set(enc, 32);
 mkdirSync('public/cv', { recursive: true });
-writeFileSync('public/cv/cv.bin', out);
-console.log(`public/cv/cv.bin: ${out.length} octeți (imagine ${img.length}, pdf ${pdf.length})`);
+writeFileSync(`public/cv/cv-${lang}.bin`, out);
+console.log(`public/cv/cv-${lang}.bin: ${out.length} octeți (imagine ${img.length}, pdf ${pdf.length})`);
