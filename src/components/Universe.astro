@@ -121,6 +121,12 @@ import { categories, paletteVars, url } from '../data/universe';
     width: var(--core);
     height: var(--core);
     transform: translate(-50%, -50%);
+    /* strălucirea și inelul miezului stau peste planetele din spate: să nu le „fure” clicurile.
+       Doar sfera propriu-zisă oprește clicul (o planetă ascunsă de ea nu se deschide din greșeală). */
+    pointer-events: none;
+  }
+  .core-sphere {
+    pointer-events: auto;
   }
   .core::before {
     content: '';
