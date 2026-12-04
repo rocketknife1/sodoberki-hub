@@ -1,0 +1,345 @@
+---
+// Butonul „CV” din subsol: cere codul, decriptează public/cv/cv.bin în browser (formatul: scripts/encrypt-cv.mjs),
+// apoi arată CV-ul cu zoom și buton de descărcare. Pe site nu există nimic în clar: nici CV-ul, nici codul.
+import { url } from '../data/universe';
+---
+
+<button type="button" class="cv-btn" data-cv-open data-cv-src={url('/cv/cv.bin')}>
+  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"
+    ><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg
+  >
+  <span>CV</span>
+</button>
+
+<dialog class="cv-lock" aria-labelledby="cv-lock-title">
+  <form method="dialog" class="cv-lock-box">
+    <h2 id="cv-lock-title">Curriculum vitae</h2>
+    <p>Enter the access code to view it.</p>
+    <input name="code" inputmode="numeric" autocomplete="off" maxlength="32" aria-label="Access code" />
+    <p class="cv-msg" role="status" aria-live="polite"></p>
+    <div class="cv-row">
+      <button type="button" class="cv-ghost" data-cv-cancel>Cancel</button>
+      <button type="submit" class="cv-main">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="cv-view" aria-label="Curriculum vitae">
+  <div class="cv-bar">
+    <span class="cv-title">Curriculum vitae</span>
+    <div class="cv-tools">
+      <button type="button" data-cv-zoom="-1" aria-label="Zoom out">−</button>
+      <button type="button" data-cv-zoom="0" class="cv-pct" aria-label="Fit to screen">100%</button>
+      <button type="button" data-cv-zoom="1" aria-label="Zoom in">+</button>
+      <a class="cv-dl" download="CV.pdf">Download</a>
+      <button type="button" data-cv-close aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="cv-scroll"><img alt="Curriculum vitae" /></div>
+</dialog>
+
+<style>
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.08);
+    color: #ddd6fe;
+    font: 600 13px/1 var(--font-body, inherit);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .cv-btn:hover {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(167, 139, 250, 0.55);
+  }
+  .cv-btn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  dialog {
+    border: 0;
+    padding: 0;
+    color: #ece8fb;
+  }
+  dialog::backdrop {
+    background: rgba(5, 4, 12, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .cv-lock {
+    width: min(360px, calc(100vw - 32px));
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 18px;
+    background: #110e1f;
+    box-shadow: 0 30px 80px -20px rgba(91, 33, 182, 0.6);
+  }
+  .cv-lock-box {
+    box-sizing: border-box;
+    display: grid;
+    gap: 12px;
+    padding: 26px;
+  }
+  .cv-lock h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .cv-lock p {
+    margin: 0;
+    color: #a9a4c0;
+    font-size: 14px;
+  }
+  .cv-lock input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 12px;
+    background: #0a0814;
+    color: #fff;
+    font: 600 20px/1 var(--font-display);
+    letter-spacing: 0.4em;
+    text-align: center;
+  }
+  .cv-lock input:focus {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 1px;
+  }
+  .cv-lock .cv-msg {
+    min-height: 1.3em;
+    font-size: 13px;
+  }
+  .cv-lock .cv-msg.bad {
+    color: #fca5a5;
+  }
+  .cv-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+  .cv-row button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font: 600 14px/1 inherit;
+    cursor: pointer;
+  }
+  .cv-ghost {
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    background: transparent;
+    color: #ddd6fe;
+  }
+  .cv-main {
+    border: 0;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #fff;
+  }
+  .cv-main:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .cv-view {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    background: #0b0916;
+  }
+  .cv-view[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .cv-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+    background: #110e1f;
+  }
+  .cv-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .cv-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cv-tools button,
+  .cv-dl {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.08);
+    color: #ece8fb;
+    font: 600 15px/36px inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+  .cv-tools .cv-pct {
+    min-width: 64px;
+    font-size: 13px;
+  }
+  .cv-dl {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    text-decoration: none;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    border-color: transparent;
+    font-size: 14px;
+  }
+  .cv-scroll {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .cv-scroll img {
+    display: block;
+    margin: 0 auto;
+    max-width: none;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
+    cursor: zoom-in;
+  }
+  .cv-scroll img.big {
+    cursor: zoom-out;
+  }
+</style>
+
+<script>
+  const ITER = 1_000_000; // la fel ca în scripts/encrypt-cv.mjs
+  const open = document.querySelector<HTMLButtonElement>('[data-cv-open]');
+  const lock = document.querySelector<HTMLDialogElement>('.cv-lock');
+  const view = document.querySelector<HTMLDialogElement>('.cv-view');
+
+  if (open && lock && view) {
+    const form = lock.querySelector('form')!;
+    const input = lock.querySelector<HTMLInputElement>('input')!;
+    const msg = lock.querySelector<HTMLElement>('.cv-msg')!;
+    const submit = lock.querySelector<HTMLButtonElement>('.cv-main')!;
+    const img = view.querySelector('img')!;
+    const scroll = view.querySelector<HTMLElement>('.cv-scroll')!;
+    const pct = view.querySelector<HTMLElement>('.cv-pct')!;
+    const dl = view.querySelector<HTMLAnchorElement>('.cv-dl')!;
+    let blob: Uint8Array | null = null;
+    let unlocked = false;
+    let fails = 0;
+    let zoom = 1;
+
+    const fitWidth = () => Math.min(scroll.clientWidth - 32, 900);
+    const setZoom = (z: number, keepCenter = true) => {
+      const cx = (scroll.scrollLeft + scroll.clientWidth / 2) / scroll.scrollWidth;
+      const cy = (scroll.scrollTop + scroll.clientHeight / 2) / scroll.scrollHeight;
+      zoom = Math.min(4, Math.max(0.5, z));
+      img.style.width = `${Math.round(fitWidth() * zoom)}px`;
+      img.classList.toggle('big', zoom > 1);
+      pct.textContent = `${Math.round(zoom * 100)}%`;
+      if (keepCenter) {
+        scroll.scrollLeft = cx * scroll.scrollWidth - scroll.clientWidth / 2;
+        scroll.scrollTop = cy * scroll.scrollHeight - scroll.clientHeight / 2;
+      }
+    };
+
+    open.addEventListener('click', () => {
+      if (unlocked) return showViewer();
+      msg.textContent = '';
+      msg.classList.remove('bad');
+      input.value = '';
+      lock.showModal();
+      input.focus();
+    });
+    lock.querySelector('[data-cv-cancel]')!.addEventListener('click', () => lock.close());
+    lock.addEventListener('click', (e) => e.target === lock && lock.close());
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = input.value.trim();
+      if (!code) return;
+      submit.disabled = true;
+      msg.classList.remove('bad');
+      msg.textContent = 'Unlocking…';
+      try {
+        if (fails >= 3) await new Promise((r) => setTimeout(r, 1500 * (fails - 2)));
+        blob ??= new Uint8Array(await (await fetch(open.dataset.cvSrc!)).arrayBuffer());
+        const salt = blob.subarray(4, 20);
+        const iv = blob.subarray(20, 32);
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: ITER, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt'],
+        );
+        let plain: Uint8Array;
+        try {
+          plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, blob.subarray(32)));
+        } catch {
+          fails++;
+          msg.textContent = 'Wrong code.';
+          msg.classList.add('bad');
+          input.select();
+          return;
+        }
+        const n = new DataView(plain.buffer).getUint32(0);
+        img.src = URL.createObjectURL(new Blob([plain.subarray(4, 4 + n)], { type: 'image/webp' }));
+        dl.href = URL.createObjectURL(new Blob([plain.subarray(4 + n)], { type: 'application/pdf' }));
+        await img.decode().catch(() => {});
+        unlocked = true;
+        lock.close();
+        showViewer();
+      } catch {
+        msg.textContent = 'Could not load it. Check your connection and try again.';
+        msg.classList.add('bad');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    function showViewer() {
+      view!.showModal();
+      scroll.scrollTo(0, 0);
+      setZoom(1, false);
+    }
+    view.querySelector('[data-cv-close]')!.addEventListener('click', () => view.close());
+    view.querySelectorAll<HTMLButtonElement>('[data-cv-zoom]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const d = Number(b.dataset.cvZoom);
+        setZoom(d === 0 ? 1 : zoom * (d > 0 ? 1.25 : 0.8));
+      }),
+    );
+    img.addEventListener('dblclick', () => setZoom(zoom > 1 ? 1 : 2));
+    scroll.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        setZoom(zoom * (e.deltaY < 0 ? 1.12 : 0.89));
+      },
+      { passive: false },
+    );
+    addEventListener('resize', () => view.open && setZoom(zoom));
+  }
+</script>

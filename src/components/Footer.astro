@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import CvVault from './CvVault.astro';
 import { categories, site, url } from '../data/universe';
 const year = new Date().getFullYear();
 ---
@@ -11,6 +12,7 @@ const year = new Date().getFullYear();
     <nav aria-label="Worlds">
       {categories.map((c) => <a href={url(`/${c.slug}/`)} data-edit-live={`${c.path}/name`}>{c.name}</a>)}
     </nav>
+    <CvVault />
     <p class="copy">© {year} Sodoberki</p>
   </div>
 </footer>
