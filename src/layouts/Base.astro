@@ -34,6 +34,7 @@ const {
     <link rel="preload" href={orbitronUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
+    <script is:inline src={url('/maintenance.js')}></script>
     <script is:inline>
       document.documentElement.classList.add('js');
       // ecranul de încărcare: doar la prima pagină dintr-o vizită
