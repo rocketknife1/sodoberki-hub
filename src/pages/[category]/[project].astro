@@ -23,9 +23,13 @@ const fCols = fn <= 4 ? Math.max(fn, 1) : fn % 3 === 0 ? 3 : fn % 4 === 0 || fn 
 const gallery = await Promise.all(
   (p.gallery ?? []).map(async (g) => ({
     alt: g.alt,
-    thumb: await getImage({ src: g.src, width: 420, format: 'webp', quality: 80 }),
-    full: await getImage({ src: g.src, width: 1080, format: 'webp', quality: 85 }),
+    thumb: await getImage({ src: g.src, width: p.kind === 'jobs' ? 1280 : 420, format: 'webp', quality: 82 }),
+    full: await getImage({ src: g.src, width: p.kind === 'jobs' ? 1920 : 1080, format: 'webp', quality: 85 }),
   })),
+);
+
+const steps = await Promise.all(
+  (p.steps ?? []).map(async (s) => ({ ...s, pic: await getImage({ src: s.img, width: 1120, format: 'webp', quality: 88 }) })),
 );
 
 const facts = [{ label: 'Status', value: statusLabel[p.status] }, ...p.facts];
@@ -121,6 +125,43 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
     </section>
 
     {
+      steps.length > 0 && (
+        <section class="container how" data-steps>
+          <h2 class="section-title reveal">How it works</h2>
+          <div class="how-grid reveal">
+            <ol class="how-list">
+              {steps.map((s, k) => (
+                <li>
+                  <button type="button" class:list={['how-step', { on: k === 0 }]} data-step={k} aria-pressed={k === 0 ? 'true' : 'false'}>
+                    <span class="how-n">{k + 1}</span>
+                    <span class="how-txt">
+                      <b>{s.title}</b>
+                      <small>{s.text}</small>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <figure class="how-screen">
+              {steps.map((s, k) => (
+                <img
+                  class:list={['how-img', { on: k === 0 }]}
+                  src={s.pic.src}
+                  alt={s.alt}
+                  width={s.pic.attributes.width}
+                  height={s.pic.attributes.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+              <span class="how-bar"><i /></span>
+            </figure>
+          </div>
+        </section>
+      )
+    }
+
+    {
       p.features.length > 0 && (
         <section class="container features">
           <h2 class="section-title reveal">Features</h2>
@@ -192,7 +233,7 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
           <div class="container">
             <h2 class="section-title reveal">Screenshots</h2>
           </div>
-          <div class="g-track reveal">
+          <div class:list={['g-track reveal', { wide: p.kind === 'jobs' }]}>
             {gallery.map((g) => (
               <a href={g.full.src} target="_blank" rel="noopener" class="g-item">
                 <img src={g.thumb.src} alt={g.alt} width={g.thumb.attributes.width} height={g.thumb.attributes.height} loading="lazy" decoding="async" />
@@ -493,6 +534,140 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
   .g-item img {
     width: 230px;
     height: auto;
+  }
+  /* capturi late (raport pe ecran), nu de telefon */
+  .g-track.wide .g-item img {
+    width: min(640px, 82vw);
+  }
+
+  /* how it works: pașii + captura pasului ales */
+  .how {
+    padding: 30px 0 50px;
+  }
+  .how-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) 1.6fr;
+    gap: 34px;
+    align-items: center;
+    margin-top: 36px;
+  }
+  .how-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .how-step {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    align-items: start;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+  .how-step:hover {
+    background: rgba(139, 92, 246, 0.06);
+  }
+  .how-step.on {
+    border-color: color-mix(in srgb, var(--a) 40%, transparent);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--a) 12%, transparent), rgba(18, 15, 32, 0.4));
+  }
+  .how-n {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    color: #c9c3e6;
+    font: 600 14px var(--font-display);
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .how-step.on .how-n {
+    border-color: transparent;
+    background: linear-gradient(145deg, var(--a), var(--b));
+    color: #fff;
+    box-shadow: 0 8px 22px -8px var(--glow);
+  }
+  .how-txt {
+    display: grid;
+    gap: 3px;
+  }
+  .how-txt b {
+    font: 600 15px var(--font-body);
+    color: #f1eefb;
+  }
+  .how-txt small {
+    color: #a7a2bd;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .how-screen {
+    position: relative;
+    display: grid;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    background: #0c0c0c;
+    box-shadow:
+      0 30px 70px -30px rgba(0, 0, 0, 0.9),
+      0 0 60px -20px var(--glow);
+  }
+  .how-img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .how-img.on {
+    opacity: 1;
+  }
+  .how-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(167, 139, 250, 0.12);
+  }
+  .how-bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--a), var(--b));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .how-screen.run .how-bar i {
+    animation: how-run var(--how-t, 5s) linear forwards;
+  }
+  @keyframes how-run {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @media (max-width: 900px) {
+    .how-grid {
+      grid-template-columns: 1fr;
+    }
+    .how-screen {
+      order: -1;
+    }
   }
 
   /* adresa serverului */
@@ -801,6 +976,62 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
 </style>
 
 <script>
+  // „How it works”: pașii se schimbă singuri (5 s), clic pe un pas îl alege; stă pe loc la hover și când nu se vede
+  for (const sec of document.querySelectorAll<HTMLElement>('[data-steps]')) {
+    const btns = [...sec.querySelectorAll<HTMLButtonElement>('.how-step')];
+    const imgs = [...sec.querySelectorAll<HTMLImageElement>('.how-img')];
+    const screen = sec.querySelector<HTMLElement>('.how-screen')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = 5000;
+    let cur = 0;
+    let timer = 0;
+    let visible = false;
+    let hover = false;
+    // prima dată se încarcă toate capturile, ca schimbarea să fie instantă
+    imgs.forEach((i) => (i.loading = 'eager'));
+    const show = (k: number) => {
+      cur = (k + btns.length) % btns.length;
+      btns.forEach((b, j) => {
+        b.classList.toggle('on', j === cur);
+        b.setAttribute('aria-pressed', String(j === cur));
+      });
+      imgs.forEach((im, j) => im.classList.toggle('on', j === cur));
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      screen.classList.remove('run');
+    };
+    const play = () => {
+      stop();
+      if (reduce || !visible || hover) return;
+      void screen.offsetWidth; // repornește bara de progres
+      screen.style.setProperty('--how-t', `${T}ms`);
+      screen.classList.add('run');
+      timer = window.setTimeout(() => {
+        show(cur + 1);
+        play();
+      }, T);
+    };
+    btns.forEach((b, k) =>
+      b.addEventListener('click', () => {
+        show(k);
+        play();
+      }),
+    );
+    sec.addEventListener('pointerenter', () => {
+      hover = true;
+      stop();
+    });
+    sec.addEventListener('pointerleave', () => {
+      hover = false;
+      play();
+    });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      visible ? play() : stop();
+    }, { threshold: 0.3 }).observe(sec);
+  }
+
   // butonul „Copy” de lângă adresa serverului
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     b.addEventListener('click', async () => {

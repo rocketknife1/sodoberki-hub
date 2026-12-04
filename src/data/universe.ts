@@ -10,6 +10,14 @@ import q6 from '../assets/projects/sodoquizz/6-higher-lower.png';
 import q7 from '../assets/projects/sodoquizz/7-multiplayer.png';
 import q8 from '../assets/projects/sodoquizz/8-pariu.png';
 import qBanner from '../assets/projects/sodoquizz/banner.png';
+// Sodo Jobs: terminalul real (text tradus, sursele numite generic) și raportul cu date inventate
+import j1 from '../assets/projects/jobs/1-collect.png';
+import j2 from '../assets/projects/jobs/2-triage.png';
+import j3 from '../assets/projects/jobs/3-details.png';
+import j4 from '../assets/projects/jobs/4-analysis.png';
+import r1 from '../assets/projects/jobs/5-report.png';
+import r2 from '../assets/projects/jobs/6-columns.png';
+import r3 from '../assets/projects/jobs/7-remote.png';
 
 // Linkurile lui: Discord personal (profilul după ID; numele e @sodoberki), serverul (invitația permanentă din #rules,
 // aceeași ca în SodoQuizz; dacă botul o reface cu alt cod, schimb-o și aici) și Steam.
@@ -79,6 +87,8 @@ export interface Project {
   code?: CodeStats;
   /** detalii tehnice, câte o frază */
   tech?: string[];
+  /** „How it works”: pașii, fiecare cu captura lui (ex. terminalul în timp ce rulează) */
+  steps?: { title: string; text: string; img: ImageMetadata; alt: string }[];
   /** ascuns de pe site (ex. site de client fără acordul lui încă) */
   hidden?: boolean;
 }
@@ -479,33 +489,52 @@ const allCategories: Category[] = [
         name: 'Sodo Jobs',
         kind: 'jobs',
         status: 'personal',
-        summary: 'A personal tool that gathers new job ads and ranks them with AI against a profile.',
-        tagline: 'Job hunting without twenty open tabs: new ads gathered, sorted and explained.',
+        summary: 'One double-click gathers job ads, throws out the junk and scams, and ranks the rest with AI.',
+        tagline: 'Job hunting without twenty open tabs: thousands of ads gathered, filtered, scored and explained.',
         tags: ['Python', 'AI', 'Own tool'],
         links: [],
         about: [
-          'Sodo Jobs collects fresh job ads from several Romanian job boards and public-sector listings in a single run. It removes duplicates and marks what is new since the last search.',
-          'An AI model first skims the titles, then reads the full text of the promising ads. It scores each one against a personal profile, explains why it fits, and puts everything on one clean local page.',
+          'Looking for a job means the same sites every day, the same ads repeated, and offers that are too good to be true. Sodo Jobs does that reading for you. One double-click collects fresh ads from several job boards and public-sector listings, often more than a thousand in a single run.',
+          'It then connects to an AI model through an API. A quick first pass over the titles drops what is clearly not worth it: scam-looking offers, commission-only and pyramid schemes, video chat, work abroad, languages you do not speak and roles you cannot qualify for.',
+          'Every ad that survives is opened and read in full. The AI compares it with your profile, gives it a score from 0 to 100, puts it in one of three columns and tells you in plain words what fits, what the catch is and what to do next.',
         ],
         features: [
-          { title: 'Many sources', text: 'Several job sites and public-sector posts, in one run.' },
-          { title: 'Duplicate filter', text: 'The same ad on two sites shows up only once.' },
-          { title: 'Two-step AI ranking', text: 'A quick look at the titles first, a deep read only for the ads that pass.' },
-          { title: 'Fit score & reason', text: 'Each job gets a score and a short note on why it fits.' },
+          { title: 'Many sources, one run', text: 'Several job boards and public-sector posts, read at the same time.' },
+          { title: 'Cuts the scams', text: 'Offers that look like scams, commission-only or pyramid schemes are filtered out before you see them.' },
+          { title: 'No duplicates', text: 'The same ad on two sites shows up only once, and old ads are not read twice.' },
+          { title: 'Two-step AI ranking', text: 'A fast look at every title, then a deep read of only the ads that pass.' },
+          { title: 'Score from 0 to 100', text: 'Sorted into Great fit, Possible and Worth a look.' },
+          { title: 'Pros, catches, next step', text: 'Each card says why it fits, what could be a problem and what to ask or prepare.' },
+          { title: 'Honest salary', text: 'Pay is shown only as the ad states it, and estimates are marked. Nothing is made up.' },
+          { title: 'Weekly advice', text: 'Three notes on top: your best chance now, what keeps showing up and what to do this week.' },
+          { title: 'Your areas', text: 'Filter by home town, nearby, big cities or remote.' },
+          { title: 'Save, hide, search', text: 'Star the good ones, hide the rest and search by any word.' },
           { title: "What's new", text: 'Ads that appeared since the last search are marked.' },
-          { title: 'Local report', text: 'One page with light and dark mode. Nothing is hosted online.' },
+          { title: 'Stays on your PC', text: 'One local page with light and dark mode. Nothing is hosted online.' },
         ],
         facts: [
           { label: 'Type', value: 'Personal job-search assistant' },
           { label: 'Stack', value: 'Python, BeautifulSoup' },
-          { label: 'AI', value: 'Claude, in two steps' },
+          { label: 'AI', value: 'AI model over an API, two steps' },
           { label: 'Output', value: 'One local HTML page' },
         ],
         matches: [
-          { title: 'Frontend Developer', meta: 'Remote', score: 94, fresh: true },
-          { title: 'IT Support Technician', meta: 'Cluj-Napoca', score: 86, fresh: true },
-          { title: 'Junior QA Tester', meta: 'Bucharest · hybrid', score: 78 },
-          { title: 'Data Entry Operator', meta: 'Timișoara', score: 64 },
+          { title: 'Junior Web Developer', meta: 'Nearby city', score: 94, fresh: true },
+          { title: 'IT Support Specialist', meta: 'Remote', score: 88, fresh: true },
+          { title: 'Computer Shop Technician', meta: 'My town', score: 81 },
+          { title: 'Content Editor', meta: 'Nearby city', score: 61 },
+        ],
+        steps: [
+          { title: 'Collect', text: 'One double-click reads all the sources and counts what is new.', img: j1, alt: 'Terminal: ads collected from five sources' },
+          { title: 'Quick sort', text: 'The AI skims every title and drops the junk and the scams.', img: j2, alt: 'Terminal: quick triage on titles, in batches' },
+          { title: 'Open the good ones', text: 'The full description of each remaining ad is downloaded.', img: j3, alt: 'Terminal: downloading ad details' },
+          { title: 'Deep read', text: 'Each ad is compared with your profile, scored and explained.', img: j4, alt: 'Terminal: detailed analysis, in batches' },
+          { title: 'Your report', text: 'One clean page opens by itself, best matches first.', img: r1, alt: 'Report: totals and the three notes of the week' },
+        ],
+        gallery: [
+          { src: r2, alt: 'Three columns: Great fit, Possible, Worth a look' },
+          { src: r3, alt: 'Filtered to remote jobs only' },
+          { src: r1, alt: 'Totals and advice at the top of the report' },
         ],
         code: {
           lines: 1041,
@@ -518,9 +547,9 @@ const allCategories: Category[] = [
         },
         tech: [
           'Python with BeautifulSoup reads the job sites, with short pauses and retries.',
-          'Two AI passes through the Claude Code CLI: a quick title triage, then a deep read in batches.',
+          'Two AI passes over an API: a quick title triage, then a deep read in batches, several in parallel.',
           'Answers come back as strict JSON, checked against a schema.',
-          'A site that fails keeps its previous results, so one outage never empties the page.',
+          'A site that fails keeps its previous results, and a failed batch is simply retried next time.',
           'Everything stays on the PC: one JSON file and one HTML page.',
         ],
       },
