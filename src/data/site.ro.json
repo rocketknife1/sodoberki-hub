@@ -281,8 +281,8 @@
           "name": "Counter-Strike 1.6",
           "kind": "server",
           "status": "live",
-          "summary": "Clasicul, ținut în viață: skin-uri, revive, runde cu bulgări și ranguri, pe 32 de sloturi.",
-          "tagline": "Clasicul, cu un twist: skin-uri, revive, runde cu bulgări și un sistem de ranguri.",
+          "summary": "Clasicul, ținut în viață: GunGame, skin-uri, revive, runde cu bulgări și ranguri, pe 32 de sloturi.",
+          "tagline": "Clasicul, cu un twist: GunGame, skin-uri, revive, runde cu bulgări, ranguri și provocări zilnice.",
           "tags": [
             "CS 1.6",
             "Revive",
@@ -296,11 +296,11 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27015",
-            "name": "SKINS + REVIVE + SNOWBALLS | RANK"
+            "name": "GUNGAME | SKINS | REVIVE | SNOWBALL | RANK"
           },
           "about": [
             "Un server de Counter-Strike 1.6 cu 32 de sloturi, pentru cei care încă iubesc originalul. Runde relaxate, fără presiune și câteva extra care îl țin proaspăt.",
-            "Rulează pe aproximativ 58 de scripturi proprii: îți readuci colegii în viață, deblochezi skin-uri, urci în ranguri sau treci la runde cu bulgări. Jucătorii votează următoarea hartă, dintre cele clasice sau favoritele comunității."
+            "Rulează pe aproximativ 58 de scripturi proprii: îți readuci colegii în viață, deblochezi skin-uri, urci în ranguri, faci provocările zilnice sau treci la GunGame și la runde cu bulgări. Jucătorii votează următoarea hartă, dintre cele clasice sau favoritele comunității."
           ],
           "features": [
             {
@@ -318,6 +318,14 @@
             {
               "title": "Runde cu bulgări",
               "text": "Un mod haotic, doar cu bulgări de zăpadă, pentru o pauză de la obișnuit."
+            },
+            {
+              "title": "GunGame",
+              "text": "Fiecare kill te trece la arma următoare. Câștigi când termini cu cuțitul."
+            },
+            {
+              "title": "Provocări zilnice",
+              "text": "Trei ținte noi în fiecare zi, cu puncte de rang în plus."
             },
             {
               "title": "Votul hărții",
@@ -371,8 +379,8 @@
           "name": "Counter-Strike 2",
           "kind": "server",
           "status": "live",
-          "summary": "Trei moduri pe un singur server: Echipă vs Echipă, 1v1 Arena și Bătaie cu bulgări.",
-          "tagline": "Trei moduri pe un singur server: Echipă vs Echipă, 1v1 Arena și Bătaie cu bulgări.",
+          "summary": "Patru moduri pe un singur server: Echipă vs Echipă, GunGame, 1v1 Arena și Bătaie cu bulgări.",
+          "tagline": "Patru moduri pe un singur server: Echipă vs Echipă, GunGame, 1v1 Arena și Bătaie cu bulgări.",
           "tags": [
             "CS2",
             "1v1 Arena",
@@ -386,10 +394,10 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27020",
-            "name": "REVIVE | RANK | 3 GAMEMODES | SNOWBALL"
+            "name": "GUNGAME | REVIVE | RANK | SNOWBALL | 1v1"
           },
           "about": [
-            "Serverul nostru de CS2 trece între trei moduri de joc, alese prin votul jucătorilor. Joci meciuri pe echipe, urci în clasamentul 1v1 Arena sau pur și simplu arunci cu bulgări.",
+            "Serverul nostru de CS2 trece între patru moduri de joc, alese prin votul jucătorilor. Joci meciuri pe echipe, treci prin toate armele în GunGame, urci în clasamentul 1v1 Arena sau pur și simplu arunci cu bulgări.",
             "În spate stă pluginul nostru cu 26 de module: ranguri, magazin, revive, dueluri, votul hărții și meniuri în română sau engleză, alese automat în funcție de țară."
           ],
           "features": [
@@ -408,6 +416,14 @@
             {
               "title": "Ranguri și magazin",
               "text": "Avansezi cu fiecare meci și cheltuiești ce câștigi."
+            },
+            {
+              "title": "GunGame",
+              "text": "Modul Arms Race: fiecare kill îți dă arma următoare."
+            },
+            {
+              "title": "Provocări zilnice",
+              "text": "Trei ținte noi în fiecare zi, cu puncte de rang în plus."
             },
             {
               "title": "Voturi și dueluri",
@@ -429,7 +445,7 @@
             },
             {
               "label": "Moduri",
-              "value": "3"
+              "value": "4"
             },
             {
               "label": "Plugin",

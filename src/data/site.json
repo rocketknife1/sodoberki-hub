@@ -281,8 +281,8 @@
           "name": "Counter-Strike 1.6",
           "kind": "server",
           "status": "live",
-          "summary": "The classic, kept alive: skins, revive, snowball rounds and ranks on 32 slots.",
-          "tagline": "The classic, with a twist: skins, revive, snowball rounds and a rank system.",
+          "summary": "The classic, kept alive: GunGame, skins, revive, snowball rounds and ranks on 32 slots.",
+          "tagline": "The classic, with a twist: GunGame, skins, revive, snowball rounds, ranks and daily challenges.",
           "tags": [
             "CS 1.6",
             "Revive",
@@ -296,11 +296,11 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27015",
-            "name": "SKINS + REVIVE + SNOWBALLS | RANK"
+            "name": "GUNGAME | SKINS | REVIVE | SNOWBALL | RANK"
           },
           "about": [
             "A 32-slot Counter-Strike 1.6 server for people who still love the original. Casual rounds, no pressure, and a few extras that keep it fresh.",
-            "It runs on around 58 custom scripts: revive your teammates, unlock skins, climb the ranks or switch to snowball rounds. Players vote on the next map, from the classic set or community favourites."
+            "It runs on around 58 custom scripts: revive your teammates, unlock skins, climb the ranks, finish the daily challenges, or switch to GunGame and snowball rounds. Players vote on the next map, from the classic set or community favourites."
           ],
           "features": [
             {
@@ -318,6 +318,14 @@
             {
               "title": "Snowball rounds",
               "text": "A chaotic, snowball-only mode for a break from the usual."
+            },
+            {
+              "title": "GunGame",
+              "text": "Every kill moves you to the next weapon. Finish with the knife to win."
+            },
+            {
+              "title": "Daily challenges",
+              "text": "Three new goals every day, with bonus rank points."
             },
             {
               "title": "Map vote",
@@ -371,8 +379,8 @@
           "name": "Counter-Strike 2",
           "kind": "server",
           "status": "live",
-          "summary": "Three modes on one server: Team vs Team, 1v1 Arena and Snowball Fight.",
-          "tagline": "Three modes on one server: Team vs Team, 1v1 Arena and Snowball Fight.",
+          "summary": "Four modes on one server: Team vs Team, GunGame, 1v1 Arena and Snowball Fight.",
+          "tagline": "Four modes on one server: Team vs Team, GunGame, 1v1 Arena and Snowball Fight.",
           "tags": [
             "CS2",
             "1v1 Arena",
@@ -386,10 +394,10 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27020",
-            "name": "REVIVE | RANK | 3 GAMEMODES | SNOWBALL"
+            "name": "GUNGAME | REVIVE | RANK | SNOWBALL | 1v1"
           },
           "about": [
-            "Our CS2 server switches between three game modes, chosen by a player vote. Play team matches, climb the 1v1 Arena ladder, or just throw snowballs.",
+            "Our CS2 server switches between four game modes, chosen by a player vote. Play team matches, race through the weapons in GunGame, climb the 1v1 Arena ladder, or just throw snowballs.",
             "Under the hood is our own plugin with 26 modules: ranks, a store, revive, duels, map votes, and menus in Romanian or English, picked automatically by country."
           ],
           "features": [
@@ -408,6 +416,14 @@
             {
               "title": "Ranks & store",
               "text": "Progress with every match and spend what you earn."
+            },
+            {
+              "title": "GunGame",
+              "text": "The Arms Race mode: every kill gives you the next weapon."
+            },
+            {
+              "title": "Daily challenges",
+              "text": "Three new goals every day, with bonus rank points."
             },
             {
               "title": "Votes & duels",
@@ -429,7 +445,7 @@
             },
             {
               "label": "Modes",
-              "value": "3"
+              "value": "4"
             },
             {
               "label": "Plugin",
