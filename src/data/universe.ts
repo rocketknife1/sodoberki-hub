@@ -258,6 +258,7 @@ function build(rawData: unknown, lang: Lang) {
     discordProfile: safeHref(so.discordProfile),
     discordInvite: safeHref(so.discordInvite),
     steam: safeHref(so.steam),
+    instagram: safeHref(so.instagram),
   };
 
   // doar ce se arată pe site (fără proiectele `hidden`)

@@ -11,7 +11,7 @@ Proprietarul deschide site-ul real cu `?edit` la capătul adresei. Lângă tot c
 - **Texte, poze, linkuri:** lupa de lângă ele. Linkurile primesc doar `https://`, `steam://` sau o cale din site (`/community/`); altceva e refuzat și pe pagină nu ajunge.
 - **Liste** (lumi, proiecte, butoane, funcții, rânduri din „pe scurt”, pași, capturi, comenzi, detalii tehnice, etichete): la capătul fiecărei liste e un card **„+ …”**. Elementul nou apare chiar acolo (copie a primului element, cu textele lui) și se deschide pe loc.
 - **Ordinea:** lupa elementului → „← Mută” / „Mută →”. **Copie**, **Șterge**, iar la proiecte **Ascunde** (îl vezi estompat, vizitatorii deloc).
-- **Meniul (☰):** „Texte generale”, „Linkuri (Discord, Steam)”, „Lumi și proiecte” (tot conținutul, inclusiv proiectele ascunse), ascunde lupele, Istoric (readuci orice salvare), Mentenanță, ajutor, ieșire.
+- **Meniul (☰):** „Texte generale”, „Linkuri (Discord, Steam, Instagram)”, „Lumi și proiecte” (tot conținutul, inclusiv proiectele ascunse), ascunde lupele, Istoric (readuci orice salvare), Mentenanță, ajutor, ieșire.
 - Ce n-ai salvat te urmează când treci pe altă pagină a site-ului (linkurile păstrează `?edit`) și nu se pierde la reîncărcare (stă în sesiunea browserului până la „Salvează” sau „Renunță”).
 - **Ce nu are unde să se vadă pe pagina curentă** (o lume nouă, un proiect nou, starea „Live/Beta”, ilustrația, cifrele calculate, planetele) apare după publicare. Fereastra o spune când e cazul. Paginile noi (lume / proiect nou) există abia după publicare; clic pe cardul unui element nou nu duce nicăieri până atunci.
 

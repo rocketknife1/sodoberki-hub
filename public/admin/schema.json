@@ -50,14 +50,15 @@
           },
           {
             "key": "social",
-            "label": "Linkuri (Discord, Steam)",
+            "label": "Linkuri (Discord, Steam, Instagram)",
             "type": "group",
             "menu": true,
             "fields": [
               { "key": "discordUser", "label": "Numele de pe Discord (fără @)", "type": "text" },
               { "key": "discordProfile", "label": "Profilul Discord", "type": "link" },
               { "key": "discordInvite", "label": "Invitația pe serverul Discord", "type": "link" },
-              { "key": "steam", "label": "Profilul Steam", "type": "link" }
+              { "key": "steam", "label": "Profilul Steam", "type": "link" },
+              { "key": "instagram", "label": "Profilul Instagram", "type": "link" }
             ]
           },
           {

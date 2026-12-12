@@ -50,6 +50,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
         </div>
       </div>
       <a href={social.steam} data-edit-href="social/steam" class="social" aria-label={t.steamProfile} target="_blank" rel="noopener"><Icon name="steam" size={21} /></a>
+      <a href={social.instagram} data-edit-href="social/instagram" class="social" aria-label={t.instagramProfile} target="_blank" rel="noopener"><Icon name="instagram" size={21} /></a>
       <!-- limba: EN / RO, aceeași pagină în cealaltă limbă -->
       <div class="lg">
         <button type="button" class="lg-btn" aria-label={t.language} aria-expanded="false" aria-controls="lg-pop">
@@ -87,6 +88,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
         <Icon name="discord" size={20} /><span><b>{t.dcCommunity}</b><small>{t.dcJoin}</small></span>
       </a>
       <a href={social.steam} data-edit-href="social/steam" aria-label={t.steamProfile} target="_blank" rel="noopener"><Icon name="steam" size={22} /></a>
+      <a href={social.instagram} data-edit-href="social/instagram" aria-label={t.instagramProfile} target="_blank" rel="noopener"><Icon name="instagram" size={22} /></a>
     </div>
   </nav>
 </header>
@@ -467,6 +469,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
   }
   .m-social .m-dc {
     display: flex;
+    flex: 1 1 40%;
     align-items: center;
     gap: 10px;
     padding: 0 14px;
