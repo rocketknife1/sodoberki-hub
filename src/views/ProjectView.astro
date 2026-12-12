@@ -18,11 +18,14 @@ const siblings = c.projects.filter((x) => x.slug !== p.slug);
 const fn = p.features.length;
 const fCols = fn <= 4 ? Math.max(fn, 1) : fn % 3 === 0 ? 3 : fn % 4 === 0 || fn % 4 >= fn % 3 ? 4 : 3;
 
+// capturi late (raportul de joburi, jocurile de pe servere), nu de telefon
+const wide = p.kind === 'jobs' || p.kind === 'server';
 const gallery = await Promise.all(
   (p.gallery ?? []).map(async (g) => ({
+    n: g.n,
     alt: g.alt,
-    thumb: await getImage({ src: g.src, width: p.kind === 'jobs' ? 1280 : 420, format: 'webp', quality: 82 }),
-    full: await getImage({ src: g.src, width: p.kind === 'jobs' ? 1920 : 1080, format: 'webp', quality: 85 }),
+    thumb: await getImage({ src: g.src, width: Math.min(g.src.width, wide ? 1280 : 420), format: 'webp', quality: 82 }),
+    full: await getImage({ src: g.src, width: Math.min(g.src.width, wide ? 1920 : 1080), format: 'webp', quality: 85 }),
   })),
 );
 
@@ -259,7 +262,7 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
           <div class="container">
             <h2 class="section-title reveal">{t.screenshots}</h2>
           </div>
-          <div class:list={['g-track reveal', { wide: p.kind === 'jobs' }]} data-edit-list={`${P}/gallery`} data-edit-add-label="Captură">
+          <div class:list={['g-track reveal', { wide, game: p.kind === 'server' }]} data-edit-list={`${P}/gallery`} data-edit-add-label="Captură">
             {gallery.map((g) => (
               <a
                 href={g.full.src}
@@ -280,6 +283,7 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
                   data-edit-src={`${P}/gallery/${g.n}/src`}
                   data-edit-alt={`${P}/gallery/${g.n}/alt`}
                 />
+                {p.kind === 'server' && <span class="g-cap" data-edit-live={`${P}/gallery/${g.n}/alt`}>{g.alt}</span>}
               </a>
             ))}
           </div>
@@ -581,6 +585,24 @@ const staffCmds = (p.commands ?? []).filter((k) => k.staff);
   /* capturi late (raport pe ecran), nu de telefon */
   .g-track.wide .g-item img {
     width: min(640px, 82vw);
+  }
+  /* capturi din joc: formate diferite, aceeași înălțime, cu explicația dedesubt */
+  .g-track.game .g-item {
+    display: flex;
+    flex-direction: column;
+    background: rgba(18, 15, 32, 0.75);
+  }
+  .g-track.game .g-item img {
+    width: auto;
+    height: min(400px, 46vw);
+  }
+  .g-cap {
+    width: 0;
+    min-width: 100%;
+    padding: 13px 18px 15px;
+    color: #cfc9e6;
+    font-size: 14.5px;
+    line-height: 1.45;
   }
 
   /* how it works: pașii + captura pasului ales */

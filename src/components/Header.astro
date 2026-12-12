@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import mini from '../assets/graffiti/mini.webp?url';
 import { useSite, switchHref } from '../data/universe';
 import { LANGS, LANG_NAMES } from '../data/ui';
 const { categories, paletteVars, social, url, t, lang } = useSite(Astro.url);
@@ -15,7 +16,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
   <div class="bar container">
     <a href={url()} class="brand" aria-label={t.homeAria}>
       <Logo size={34} />
-      <span>SODOBERKI</span>
+      <img class="tag" src={mini} width="604" height="136" alt="" draggable="false" />
     </a>
 
     <nav class="nav" aria-label={t.worlds}>
@@ -117,11 +118,16 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    gap: 8px;
+  }
+  /* numele în graffiti, aceleași lame ca în hero (scripts/graffiti) */
+  .tag {
+    width: auto;
+    height: clamp(26px, 8.6vw, 40px);
+    transition: filter 0.3s;
+  }
+  .brand:hover .tag {
+    filter: brightness(1.12) drop-shadow(0 0 9px rgba(139, 92, 246, 0.75));
   }
   .nav {
     display: flex;

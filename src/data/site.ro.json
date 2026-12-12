@@ -281,8 +281,8 @@
           "name": "Counter-Strike 1.6",
           "kind": "server",
           "status": "live",
-          "summary": "Clasicul, ținut în viață: GunGame, skin-uri, revive, runde cu bulgări și ranguri, pe 32 de sloturi.",
-          "tagline": "Clasicul, cu un twist: GunGame, skin-uri, revive, runde cu bulgări, ranguri și provocări zilnice.",
+          "summary": "3 moduri de joc (Normal, Bulgări, GunGame), revive, ranguri, provocări zilnice, pachet custom de skin-uri. Discord: discord.gg/6bhpm85v48",
+          "tagline": "3 moduri de joc (Normal, Bulgări, GunGame), revive, ranguri, provocări zilnice, pachet custom de skin-uri. Discord: discord.gg/6bhpm85v48",
           "tags": [
             "CS 1.6",
             "Revive",
@@ -296,40 +296,66 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27015",
-            "name": "GUNGAME | SKINS | REVIVE | SNOWBALL | RANK"
+            "name": "3 GAMEMODES | REVIVE | RANKS | QUESTS | CUSTOM PACK"
           },
           "about": [
             "Un server de Counter-Strike 1.6 cu 32 de sloturi, pentru cei care încă iubesc originalul. Runde relaxate, fără presiune și câteva extra care îl țin proaspăt.",
-            "Rulează pe aproximativ 58 de scripturi proprii: îți readuci colegii în viață, deblochezi skin-uri, urci în ranguri, faci provocările zilnice sau treci la GunGame și la runde cu bulgări. Jucătorii votează următoarea hartă, dintre cele clasice sau favoritele comunității."
+            "Rulează pe 38 de scripturi proprii. Îți readuci colegii în viață, culegi monede de pe hartă, închei runda cu un duel, urci 18 ranguri și faci trei provocări zilnice. Ai săritură dublă, parașută și un pachet de sunete custom, pe care le poți opri. Modul de joc și harta următoare se aleg prin vot."
           ],
           "features": [
             {
+              "title": "Trei moduri de joc",
+              "text": "Runde normale, GunGame cu 14 arme sau bătaie cu bulgări. Jucătorii votează."
+            },
+            {
+              "title": "Modele de jucători",
+              "text": "Patru înfățișări pentru fiecare echipă: Doctor, Scream, Lady și Alkash. După fiecare moarte primești alta."
+            },
+            {
+              "title": "Skin-uri, cuțite, grenade",
+              "text": "30 de skin-uri de arme, două cuțite și grenade în formă de doze de suc și de sticlă de țuică."
+            },
+            {
+              "title": "Monede pe hartă",
+              "text": "Cea aurie e un molotov gratuit pentru primul care ajunge la ea. Cea albastră îi dă fiecărui jucător vestă și cască."
+            },
+            {
               "title": "Revive",
-              "text": "Readu un coechipier căzut înapoi în rundă."
+              "text": "Ții apăsat E lângă un coechipier căzut și îl aduci înapoi în rundă."
             },
             {
-              "title": "Ranguri",
-              "text": "Un rang care crește cu fiecare rundă jucată."
+              "title": "Duel 1 la 1",
+              "text": "Când rămân doar doi jucători, trei lovituri de cuțit în perete cheamă la duel: cuțite, Deagle, AWP sau grenade."
             },
             {
-              "title": "Skin-uri",
-              "text": "Skin-uri de arme într-un joc care nu le-a avut niciodată."
-            },
-            {
-              "title": "Runde cu bulgări",
-              "text": "Un mod haotic, doar cu bulgări de zăpadă, pentru o pauză de la obișnuit."
-            },
-            {
-              "title": "GunGame",
-              "text": "Fiecare kill te trece la arma următoare. Câștigi când termini cu cuțitul."
-            },
-            {
-              "title": "Provocări zilnice",
-              "text": "Trei ținte noi în fiecare zi, cu puncte de rang în plus."
+              "title": "Ranguri și provocări",
+              "text": "18 ranguri, de la Silver I la Global Elite, și trei provocări noi în fiecare zi, pentru puncte în plus."
             },
             {
               "title": "Votul hărții",
               "text": "Hărți clasice sau favorite ale comunității, precum fy_snow și hărțile de aim: jucătorii decid."
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/cs16/1-player-models.webp",
+              "alt": "Modele custom de jucători, pentru ambele echipe: Doctor, Scream, Lady și Alkash"
+            },
+            {
+              "src": "projects/cs16/2-weapon-skins.webp",
+              "alt": "Toate cele 30 de skin-uri de arme"
+            },
+            {
+              "src": "projects/cs16/3-knives-grenades.webp",
+              "alt": "Două cuțite și trei grenade custom"
+            },
+            {
+              "src": "projects/cs16/4-gold-coin.webp",
+              "alt": "Moneda aurie: un molotov gratuit pentru primul care ajunge la ea"
+            },
+            {
+              "src": "projects/cs16/5-blue-coin.webp",
+              "alt": "Moneda albastră: vestă și cască pentru fiecare jucător care o ia"
             }
           ],
           "facts": [
@@ -347,29 +373,30 @@
             },
             {
               "label": "Scripturi proprii",
-              "value": "~58"
+              "value": "38"
             }
           ],
           "chips": [
             "Clasic",
+            "GunGame",
             "Revive",
             "Rank",
             "Skin-uri",
             "Bulgări"
           ],
           "code": {
-            "lines": 39524,
-            "files": 82,
+            "lines": 44136,
+            "files": 89,
             "langs": [
               {
                 "name": "Pawn",
-                "lines": 39524
+                "lines": 44136
               }
             ]
           },
           "tech": [
             "Un server HLDS clasic cu Metamod și AMX Mod X; pluginurile sunt scrise în Pawn.",
-            "82 de surse de pluginuri: setul standard AMX Mod X plus scripturi ale comunității și proprii.",
+            "89 de surse de pluginuri: setul standard AMX Mod X plus scripturi ale comunității și proprii.",
             "Un nume DNS dinamic, ca adresa să rămână aceeași când se schimbă IP-ul.",
             "Pornit și întreținut cu scripturi PowerShell proprii."
           ]
@@ -379,8 +406,8 @@
           "name": "Counter-Strike 2",
           "kind": "server",
           "status": "live",
-          "summary": "Patru moduri pe un singur server: Echipă vs Echipă, GunGame, 1v1 Arena și Bătaie cu bulgări.",
-          "tagline": "Patru moduri pe un singur server: Echipă vs Echipă, GunGame, 1v1 Arena și Bătaie cu bulgări.",
+          "summary": "4 moduri de joc (Echipă, Arena 1v1, Bulgări, GunGame), revive, ranguri, provocări zilnice. Discord: discord.gg/6bhpm85v48",
+          "tagline": "4 moduri de joc (Echipă, Arena 1v1, Bulgări, GunGame), revive, ranguri, provocări zilnice. Discord: discord.gg/6bhpm85v48",
           "tags": [
             "CS2",
             "1v1 Arena",
@@ -394,11 +421,11 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27020",
-            "name": "GUNGAME | REVIVE | RANK | SNOWBALL | 1v1"
+            "name": "4 GAMEMODES | ARENA 1v1 | RANKS | REVIVE | QUESTS"
           },
           "about": [
             "Serverul nostru de CS2 trece între patru moduri de joc, alese prin votul jucătorilor. Joci meciuri pe echipe, treci prin toate armele în GunGame, urci în clasamentul 1v1 Arena sau pur și simplu arunci cu bulgări.",
-            "În spate stă pluginul nostru cu 26 de module: ranguri, magazin, revive, dueluri, votul hărții și meniuri în română sau engleză, alese automat în funcție de țară."
+            "În spate stă pluginul nostru cu 38 de module: ranguri, provocări zilnice, revive, dueluri, votul hărții și meniuri în română sau engleză, alese automat în funcție de țară."
           ],
           "features": [
             {
@@ -407,19 +434,19 @@
             },
             {
               "title": "Echipă vs Echipă",
-              "text": "Meciuri în stil competitiv pe Dust2, Mirage, Inferno, Nuke și Ancient."
+              "text": "Meciuri în stil competitiv pe opt hărți, de la Dust2 și Mirage la Anubis și Train."
             },
             {
               "title": "Bătaie cu bulgări",
               "text": "Doar bulgări de zăpadă. Haos total."
             },
             {
-              "title": "Ranguri și magazin",
-              "text": "Avansezi cu fiecare meci și cheltuiești ce câștigi."
+              "title": "Ranguri",
+              "text": "Fiecare kill contează, de la Silver I până la Global Elite."
             },
             {
               "title": "GunGame",
-              "text": "Modul Arms Race: fiecare kill îți dă arma următoare."
+              "text": "14 arme la rând, de la Glock la cuțit. Câștigă primul care le termină."
             },
             {
               "title": "Provocări zilnice",
@@ -455,22 +482,23 @@
           "chips": [
             "Echipă vs Echipă",
             "1v1 Arena",
+            "GunGame",
             "Bătaie cu bulgări",
             "Rank"
           ],
           "code": {
-            "lines": 8311,
-            "files": 26,
+            "lines": 10739,
+            "files": 38,
             "langs": [
               {
                 "name": "C#",
-                "lines": 8311
+                "lines": 10739
               }
             ]
           },
           "tech": [
-            "Pluginul nostru CounterStrikeSharp în C# pe .NET 10, împărțit în 26 de module.",
-            "Modurile, rangurile, magazinul, revive, duelurile și voturile sunt toate în același plugin.",
+            "Pluginul nostru CounterStrikeSharp în C# pe .NET 10, împărțit în 38 de module.",
+            "Modurile, rangurile, provocările zilnice, revive, duelurile și voturile sunt toate în același plugin.",
             "Meniuri în română sau engleză, alese automat după țara jucătorului.",
             "Același nume DNS dinamic ca la serverul CS 1.6, pe portul 27020."
           ]

@@ -281,8 +281,8 @@
           "name": "Counter-Strike 1.6",
           "kind": "server",
           "status": "live",
-          "summary": "The classic, kept alive: GunGame, skins, revive, snowball rounds and ranks on 32 slots.",
-          "tagline": "The classic, with a twist: GunGame, skins, revive, snowball rounds, ranks and daily challenges.",
+          "summary": "3 game modes (Normal, Snowball, GunGame), revive, ranks, daily quests, custom skins pack. Discord: discord.gg/6bhpm85v48",
+          "tagline": "3 game modes (Normal, Snowball, GunGame), revive, ranks, daily quests, custom skins pack. Discord: discord.gg/6bhpm85v48",
           "tags": [
             "CS 1.6",
             "Revive",
@@ -296,40 +296,66 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27015",
-            "name": "GUNGAME | SKINS | REVIVE | SNOWBALL | RANK"
+            "name": "3 GAMEMODES | REVIVE | RANKS | QUESTS | CUSTOM PACK"
           },
           "about": [
             "A 32-slot Counter-Strike 1.6 server for people who still love the original. Casual rounds, no pressure, and a few extras that keep it fresh.",
-            "It runs on around 58 custom scripts: revive your teammates, unlock skins, climb the ranks, finish the daily challenges, or switch to GunGame and snowball rounds. Players vote on the next map, from the classic set or community favourites."
+            "It runs on 38 scripts of our own. Revive your teammates, pick up coins from the map, settle the round in a duel, climb 18 ranks and finish three daily challenges. There is a double jump, a parachute and a pack of custom sounds you can turn off. Players vote on the game mode and on the next map."
           ],
           "features": [
             {
+              "title": "Three game modes",
+              "text": "Normal rounds, GunGame through 14 weapons, or a snowball fight. The players vote."
+            },
+            {
+              "title": "Player models",
+              "text": "Four looks for each team: Doctor, Scream, Lady and Alkash. You get a different one after every death."
+            },
+            {
+              "title": "Skins, knives, grenades",
+              "text": "30 weapon skins, two knives, and grenades that look like soda cans and a bottle of plum brandy."
+            },
+            {
+              "title": "Coins on the map",
+              "text": "The gold one is a free molotov for whoever gets there first. The blue one gives every player armor and a helmet."
+            },
+            {
               "title": "Revive",
-              "text": "Bring a fallen teammate back into the round."
+              "text": "Hold E next to a fallen teammate to bring them back into the round."
             },
             {
-              "title": "Ranks",
-              "text": "A rank that grows with every round you play."
+              "title": "1v1 duel",
+              "text": "When two players are left, three knife hits on a wall call a duel: knives, Deagle, AWP or grenades."
             },
             {
-              "title": "Skins",
-              "text": "Weapon skins in a game that never had them."
-            },
-            {
-              "title": "Snowball rounds",
-              "text": "A chaotic, snowball-only mode for a break from the usual."
-            },
-            {
-              "title": "GunGame",
-              "text": "Every kill moves you to the next weapon. Finish with the knife to win."
-            },
-            {
-              "title": "Daily challenges",
-              "text": "Three new goals every day, with bonus rank points."
+              "title": "Ranks & daily challenges",
+              "text": "18 ranks, from Silver I to Global Elite, and three new challenges every day for bonus points."
             },
             {
               "title": "Map vote",
               "text": "Classic maps or community favourites like fy_snow and aim maps: the players decide."
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/cs16/1-player-models.webp",
+              "alt": "Custom player models, for both teams: Doctor, Scream, Lady and Alkash"
+            },
+            {
+              "src": "projects/cs16/2-weapon-skins.webp",
+              "alt": "All 30 weapon skins"
+            },
+            {
+              "src": "projects/cs16/3-knives-grenades.webp",
+              "alt": "Two knives and three custom grenades"
+            },
+            {
+              "src": "projects/cs16/4-gold-coin.webp",
+              "alt": "The gold coin: a free molotov for the first player to reach it"
+            },
+            {
+              "src": "projects/cs16/5-blue-coin.webp",
+              "alt": "The blue coin: armor and a helmet for every player who picks it up"
             }
           ],
           "facts": [
@@ -347,29 +373,30 @@
             },
             {
               "label": "Custom scripts",
-              "value": "~58"
+              "value": "38"
             }
           ],
           "chips": [
             "Classic",
+            "GunGame",
             "Revive",
             "Rank",
             "Skins",
             "Snowball"
           ],
           "code": {
-            "lines": 39524,
-            "files": 82,
+            "lines": 44136,
+            "files": 89,
             "langs": [
               {
                 "name": "Pawn",
-                "lines": 39524
+                "lines": 44136
               }
             ]
           },
           "tech": [
             "A classic HLDS server with Metamod and AMX Mod X; plugins are written in Pawn.",
-            "82 plugin sources: the standard AMX Mod X set plus community and custom scripts.",
+            "89 plugin sources: the standard AMX Mod X set plus community scripts and our own.",
             "A dynamic DNS name, so the address stays the same when the IP changes.",
             "Started and looked after with our own PowerShell scripts."
           ]
@@ -379,8 +406,8 @@
           "name": "Counter-Strike 2",
           "kind": "server",
           "status": "live",
-          "summary": "Four modes on one server: Team vs Team, GunGame, 1v1 Arena and Snowball Fight.",
-          "tagline": "Four modes on one server: Team vs Team, GunGame, 1v1 Arena and Snowball Fight.",
+          "summary": "4 game modes (Team, Arena 1v1, Snowball, GunGame), revive, ranks, daily quests. Discord: discord.gg/6bhpm85v48",
+          "tagline": "4 game modes (Team, Arena 1v1, Snowball, GunGame), revive, ranks, daily quests. Discord: discord.gg/6bhpm85v48",
           "tags": [
             "CS2",
             "1v1 Arena",
@@ -394,11 +421,11 @@
           ],
           "server": {
             "address": "sodoberki.go.ro:27020",
-            "name": "GUNGAME | REVIVE | RANK | SNOWBALL | 1v1"
+            "name": "4 GAMEMODES | ARENA 1v1 | RANKS | REVIVE | QUESTS"
           },
           "about": [
             "Our CS2 server switches between four game modes, chosen by a player vote. Play team matches, race through the weapons in GunGame, climb the 1v1 Arena ladder, or just throw snowballs.",
-            "Under the hood is our own plugin with 26 modules: ranks, a store, revive, duels, map votes, and menus in Romanian or English, picked automatically by country."
+            "Under the hood is our own plugin with 38 modules: ranks, daily challenges, revive, duels, map votes, and menus in Romanian or English, picked automatically by country."
           ],
           "features": [
             {
@@ -407,19 +434,19 @@
             },
             {
               "title": "Team vs Team",
-              "text": "Competitive-style matches on Dust2, Mirage, Inferno, Nuke and Ancient."
+              "text": "Competitive-style matches on eight maps, from Dust2 and Mirage to Anubis and Train."
             },
             {
               "title": "Snowball Fight",
               "text": "Snowballs only. Pure chaos."
             },
             {
-              "title": "Ranks & store",
-              "text": "Progress with every match and spend what you earn."
+              "title": "Ranks",
+              "text": "Every kill counts, from Silver I all the way to Global Elite."
             },
             {
               "title": "GunGame",
-              "text": "The Arms Race mode: every kill gives you the next weapon."
+              "text": "14 weapons in a row, from the Glock to the knife. First to finish them all wins."
             },
             {
               "title": "Daily challenges",
@@ -455,22 +482,23 @@
           "chips": [
             "Team vs Team",
             "1v1 Arena",
+            "GunGame",
             "Snowball Fight",
             "Rank"
           ],
           "code": {
-            "lines": 8311,
-            "files": 26,
+            "lines": 10739,
+            "files": 38,
             "langs": [
               {
                 "name": "C#",
-                "lines": 8311
+                "lines": 10739
               }
             ]
           },
           "tech": [
-            "Our own CounterStrikeSharp plugin in C# on .NET 10, split into 26 modules.",
-            "Modes, ranks, store, revive, duels and votes all live in the same plugin.",
+            "Our own CounterStrikeSharp plugin in C# on .NET 10, split into 38 modules.",
+            "Modes, ranks, daily challenges, revive, duels and votes all live in the same plugin.",
             "Menus in Romanian or English, chosen automatically from the player's country.",
             "The same dynamic DNS name as the CS 1.6 server, on port 27020."
           ]

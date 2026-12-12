@@ -28,3 +28,4 @@ pnpm-debug.log*
 
 # note private pentru Claude (au date personale) - nu se urcă
 CLAUDE.md
+__pycache__/
