@@ -70,7 +70,7 @@ const { categories, paletteVars, site, url, t } = useSite(Astro.url);
           <h3 data-edit-live={`${c.path}/name`}>{c.name}</h3>
           <p data-edit-live={`${c.path}/short`}>{c.short}</p>
           <span class="go">
-            {t.projects(c.projects.length)} <Icon name="arrow-right" size={15} />
+            {c.soon ? t.soon : t.projects(c.projects.length)} <Icon name="arrow-right" size={15} />
           </span>
         </a>
       ))

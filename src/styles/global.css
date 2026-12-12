@@ -280,6 +280,14 @@ h3 {
   border-color: rgba(196, 181, 253, 0.3);
   background: rgba(196, 181, 253, 0.07);
 }
+.status--soon {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.07);
+}
+.status--soon::before {
+  animation: pulse 2.2s ease-in-out infinite;
+}
 @keyframes pulse {
   50% {
     opacity: 0.35;

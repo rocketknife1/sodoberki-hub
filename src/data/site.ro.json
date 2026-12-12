@@ -512,6 +512,7 @@
       "short": "Site-uri, aplicații și unelte făcute la comandă.",
       "intro": "Site-uri, aplicații și unelte construite de la zero, pentru proiectele noastre și pentru oameni și firme care au vrut mai mult decât un șablon.",
       "icon": "development",
+      "soon": true,
       "palette": {
         "a": "#a5f3fc",
         "b": "#1d4ed8",

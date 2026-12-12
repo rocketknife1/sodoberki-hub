@@ -83,6 +83,7 @@
               { "key": "slug", "label": "Adresa paginii", "type": "slug", "from": "name", "description": "Se completează singură. Dacă o schimbi, linkurile vechi spre lumea asta nu mai merg." },
               { "key": "short", "label": "Descriere scurtă (pe card)", "type": "text" },
               { "key": "intro", "label": "Prezentare (pe pagina lumii)", "type": "longtext" },
+              { "key": "soon", "label": "În construcție (ascunde proiectele)", "type": "bool" },
               {
                 "key": "icon",
                 "label": "Iconița planetei",

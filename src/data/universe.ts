@@ -92,6 +92,8 @@ export interface Category {
   intro: string;
   icon: IconName;
   palette: { a: string; b: string; glow: string };
+  /** „în construcție”: lumea rămâne pe site, dar fără proiecte (nici pagini, nici în liste sau la numărători) */
+  soon: boolean;
   projects: Project[];
   /** unde stă în site.json, pentru editor (ex. "categories/2") */
   path: string;
@@ -231,6 +233,7 @@ function build(rawData: unknown, lang: Lang) {
       intro: str(c.intro),
       icon: oneOf(c.icon, ['community', 'gaming', 'development', 'games'] as const, 'development'),
       palette: { a: color(palette.a, '#c4b5fd'), b: color(palette.b, '#6d28d9'), glow: color(palette.glow, 'rgba(168, 85, 247, 0.6)') },
+      soon: c.soon === true,
       projects: arr(c.projects).map((p, pi) => project(p, `${path}/projects/${pi}`, used, lang)),
       path,
     };
@@ -261,8 +264,8 @@ function build(rawData: unknown, lang: Lang) {
     instagram: safeHref(so.instagram),
   };
 
-  // doar ce se arată pe site (fără proiectele `hidden`)
-  const categories: Category[] = allCategories.map((c) => ({ ...c, projects: c.projects.filter((p) => !p.hidden) }));
+  // doar ce se arată pe site (fără proiectele `hidden` și fără cele din lumile `soon`)
+  const categories: Category[] = allCategories.map((c) => ({ ...c, projects: c.soon ? [] : c.projects.filter((p) => !p.hidden) }));
 
   const allProjects = categories.flatMap((c) => c.projects.map((p) => ({ ...p, category: c })));
 

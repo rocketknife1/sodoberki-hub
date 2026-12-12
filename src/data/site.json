@@ -512,6 +512,7 @@
       "short": "Websites, apps and custom tools.",
       "intro": "Websites, apps and tools built from the ground up, for our own projects and for people and businesses who wanted more than a template.",
       "icon": "development",
+      "soon": true,
       "palette": {
         "a": "#a5f3fc",
         "b": "#1d4ed8",
