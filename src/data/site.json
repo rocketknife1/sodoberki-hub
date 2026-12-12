@@ -8,7 +8,7 @@
     "universeTitle": "Explore the Universe",
     "universeSub": "Four worlds, one identity. Pick a planet.",
     "aboutText": "From game servers to websites and mobile games, every project lives under one name. New ones join the universe as they launch.",
-    "aboutButton": "Join the community"
+    "aboutButton": "Join the community?"
   },
   "social": {
     "discordUser": "sodoberki",
@@ -1216,6 +1216,19 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "new-world",
+      "name": "New world",
+      "short": "",
+      "intro": "",
+      "icon": "development",
+      "palette": {
+        "a": "#c4b5fd",
+        "b": "#6d28d9",
+        "glow": "rgba(168, 85, 247, 0.6)"
+      },
+      "projects": []
     }
   ]
 }
