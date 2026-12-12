@@ -15,8 +15,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
 <header class="site-header">
   <div class="bar container">
     <a href={url()} class="brand" aria-label={t.homeAria}>
-      <Logo size={34} />
-      <img class="tag" src={mini} width="604" height="136" alt="" draggable="false" />
+      <img class="tag" src={mini} width="640" height="140" alt="" draggable="false" />
     </a>
 
     <nav class="nav" aria-label={t.worlds}>
@@ -120,7 +119,7 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
     align-items: center;
     gap: 8px;
   }
-  /* numele în graffiti, aceleași lame ca în hero (scripts/graffiti) */
+  /* numele în graffiti, aceleași litere ca în hero (scripts/graffiti) */
   .tag {
     width: auto;
     height: clamp(26px, 8.6vw, 40px);

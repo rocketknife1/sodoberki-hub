@@ -9,7 +9,7 @@ Every world is a planet: **Community**, **Gaming**, **Development** and **Games*
 ## Stack
 
 - [Astro](https://astro.build), fully static
-- Plain CSS, SVG and canvas, plus one small WebGL shader for the graffiti wordmark. No UI framework, no 3D library
+- Plain CSS, SVG and canvas. No UI framework, no 3D library
 - Self-hosted fonts: Orbitron, Manrope and Sedgwick Ave Display
 - Respects `prefers-reduced-motion`
 
@@ -29,8 +29,8 @@ npm run preview  # serve the build
 | `src/data/site.json` | All content: worlds, projects, texts, links |
 | `src/data/universe.ts` | Reads and checks the content for the pages |
 | `src/components/Hero.astro` | Entrance: wordmark and the 3D S |
-| `src/components/Graffiti.astro` | The graffiti wordmark: metal letters lit live, following the mouse or the tilt of the phone |
-| `scripts/graffiti/` | Draws the lettering from scratch in Python: blades, relief map, 3D block, spray |
+| `src/components/Graffiti.astro` | The graffiti wordmark: an image with a soft light on the letters that follows the mouse or the tilt of the phone |
+| `scripts/graffiti/` | Builds the wordmark in Python from the Sedgwick Ave Display font: outline, gradient, highlights, light mask |
 | `src/components/Universe.astro` | The solar system and the world cards |
 | `src/components/Logo.astro` | The S logo, extruded in SVG |
 | `src/pages/[category].astro` | A world page |
