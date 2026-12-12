@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "name": "SODOBERKI",
+  "liveUrl": "https://rocketknife1.github.io/sodoberki-hub/",
+  "files": [
+    {
+      "path": "maintenance.json",
+      "sections": []
+    }
+  ],
+  "repo": "rocketknife1/sodoberki-hub",
+  "accent": "#8b5cf6",
+  "commitAs": {
+    "name": "Sodoberki",
+    "email": "291592928+rocketknife1@users.noreply.github.com"
+  },
+  "maintenance": {
+    "path": "maintenance.json",
+    "branch": "gh-pages"
+  },
+  "editCss": "admin/site-edit.css",
+  "images": {
+    "root": "src/assets",
+    "uploads": "uploads",
+    "thumbs": "admin/images.json"
+  },
+  "editor": {
+    "branch": "main",
+    "files": [
+      {
+        "path": "src/data/site.json",
+        "url": "admin/content.json",
+        "sections": [
+          {
+            "key": "site",
+            "label": "Texte generale",
+            "type": "group",
+            "menu": true,
+            "fields": [
+              { "key": "motto", "label": "Motto", "type": "text", "description": "Apare sub nume și în subsol." },
+              { "key": "lead", "label": "Fraza de prezentare", "type": "longtext" },
+              { "key": "heroButton", "label": "Butonul de sus", "type": "text" },
+              { "key": "universeTitle", "label": "Titlul secțiunii cu planete", "type": "text" },
+              { "key": "universeSub", "label": "Subtitlul secțiunii cu planete", "type": "text" },
+              { "key": "aboutText", "label": "Textul de prezentare (jos)", "type": "longtext" },
+              { "key": "aboutButton", "label": "Butonul de prezentare (jos)", "type": "text" },
+              { "key": "title", "label": "Titlul site-ului (în tab și în Google)", "type": "text", "required": true },
+              { "key": "description", "label": "Descrierea pentru Google și linkuri trimise", "type": "longtext" }
+            ]
+          },
+          {
+            "key": "social",
+            "label": "Linkuri (Discord, Steam, Instagram)",
+            "type": "group",
+            "menu": true,
+            "fields": [
+              { "key": "discordUser", "label": "Numele de pe Discord (fără @)", "type": "text" },
+              { "key": "discordProfile", "label": "Profilul Discord", "type": "link" },
+              { "key": "discordInvite", "label": "Invitația pe serverul Discord", "type": "link" },
+              { "key": "steam", "label": "Profilul Steam", "type": "link" },
+              { "key": "instagram", "label": "Profilul Instagram", "type": "link" }
+            ]
+          },
+          {
+            "key": "categories",
+            "label": "Lumi și proiecte",
+            "type": "list",
+            "menu": true,
+            "itemTitle": "name",
+            "itemSubtitle": "short",
+            "addLabel": "+ Lume nouă",
+            "newItem": {
+              "slug": "",
+              "name": "New world",
+              "short": "",
+              "intro": "",
+              "icon": "development",
+              "palette": { "a": "#c4b5fd", "b": "#6d28d9", "glow": "rgba(168, 85, 247, 0.6)" },
+              "projects": []
+            },
+            "fields": [
+              { "key": "name", "label": "Numele lumii", "type": "text", "required": true },
+              { "key": "slug", "label": "Adresa paginii", "type": "slug", "from": "name", "description": "Se completează singură. Dacă o schimbi, linkurile vechi spre lumea asta nu mai merg." },
+              { "key": "short", "label": "Descriere scurtă (pe card)", "type": "text" },
+              { "key": "intro", "label": "Prezentare (pe pagina lumii)", "type": "longtext" },
+              { "key": "soon", "label": "În construcție (ascunde proiectele)", "type": "bool" },
+              {
+                "key": "icon",
+                "label": "Iconița planetei",
+                "type": "select",
+                "options": [
+                  { "value": "community", "label": "Comunitate" },
+                  { "value": "gaming", "label": "Gaming" },
+                  { "value": "development", "label": "Dezvoltare" },
+                  { "value": "games", "label": "Jocuri" }
+                ]
+              },
+              {
+                "key": "palette",
+                "label": "Culorile planetei",
+                "type": "group",
+                "fields": [
+                  { "key": "a", "label": "Culoarea deschisă", "type": "color" },
+                  { "key": "b", "label": "Culoarea închisă", "type": "color" },
+                  { "key": "glow", "label": "Strălucirea", "type": "color", "description": "Ex. rgba(168, 85, 247, 0.6)" }
+                ]
+              },
+              {
+                "key": "projects",
+                "label": "Proiecte",
+                "type": "list",
+                "itemTitle": "name",
+                "itemSubtitle": "summary",
+                "addLabel": "+ Proiect nou",
+                "newItem": {
+                  "slug": "",
+                  "name": "New project",
+                  "kind": "web",
+                  "status": "beta",
+                  "summary": "",
+                  "tagline": "",
+                  "tags": [],
+                  "links": [],
+                  "about": [],
+                  "features": [],
+                  "facts": []
+                },
+                "fields": [
+                  { "key": "name", "label": "Numele proiectului", "type": "text", "required": true },
+                  { "key": "slug", "label": "Adresa paginii", "type": "slug", "from": "name", "description": "Se completează singură. Dacă o schimbi, linkurile vechi spre proiect nu mai merg." },
+                  {
+                    "key": "status",
+                    "label": "Stare",
+                    "type": "select",
+                    "display": "chips",
+                    "options": [
+                      { "value": "live", "label": "Live" },
+                      { "value": "beta", "label": "Beta" },
+                      { "value": "personal", "label": "Personal" }
+                    ]
+                  },
+                  { "key": "hidden", "label": "Ascuns", "type": "bool" },
+                  { "key": "summary", "label": "O frază (pe carduri)", "type": "longtext" },
+                  { "key": "tagline", "label": "Subtitlul paginii", "type": "longtext" },
+                  {
+                    "key": "kind",
+                    "label": "Ilustrația din dreapta",
+                    "type": "select",
+                    "options": [
+                      { "value": "web", "label": "Browser (site)" },
+                      { "value": "app", "label": "Capturi în evantai (aplicație)" },
+                      { "value": "phone", "label": "Telefon cu prezentare" },
+                      { "value": "discord", "label": "Invitație Discord" },
+                      { "value": "bot", "label": "Chat cu botul" },
+                      { "value": "server", "label": "Panou de server" },
+                      { "value": "jobs", "label": "Listă de potriviri" }
+                    ]
+                  },
+                  { "key": "url", "label": "Ce scrie în bara browserului", "type": "text", "showIf": { "key": "kind", "equals": "web" } },
+                  { "key": "tags", "label": "Etichete", "type": "stringList" },
+                  {
+                    "key": "links",
+                    "label": "Butoane",
+                    "type": "list",
+                    "itemTitle": "label",
+                    "itemSubtitle": "href",
+                    "addLabel": "+ Buton",
+                    "newItem": { "label": "Open", "href": "https://" },
+                    "fields": [
+                      { "key": "label", "label": "Textul butonului", "type": "text", "required": true },
+                      { "key": "href", "label": "Link", "type": "link", "required": true }
+                    ]
+                  },
+                  {
+                    "key": "server",
+                    "label": "Serverul de joc",
+                    "type": "group",
+                    "optional": true,
+                    "showIf": { "key": "kind", "equals": "server" },
+                    "newItem": { "address": "", "name": "" },
+                    "fields": [
+                      { "key": "address", "label": "Adresa (IP:port)", "type": "text" },
+                      { "key": "name", "label": "Numele serverului", "type": "text" }
+                    ]
+                  },
+                  { "key": "about", "label": "Prezentare (paragrafe)", "type": "stringList", "multiline": true },
+                  {
+                    "key": "facts",
+                    "label": "Pe scurt (casetă)",
+                    "type": "list",
+                    "itemTitle": "label",
+                    "itemSubtitle": "value",
+                    "addLabel": "+ Rând",
+                    "newItem": { "label": "", "value": "" },
+                    "fields": [
+                      { "key": "label", "label": "Ce", "type": "text" },
+                      { "key": "value", "label": "Valoare", "type": "text" }
+                    ]
+                  },
+                  {
+                    "key": "features",
+                    "label": "Funcții",
+                    "type": "list",
+                    "itemTitle": "title",
+                    "itemSubtitle": "text",
+                    "addLabel": "+ Funcție",
+                    "newItem": { "title": "New feature", "text": "" },
+                    "fields": [
+                      { "key": "title", "label": "Titlu", "type": "text", "required": true },
+                      { "key": "text", "label": "Text", "type": "longtext" }
+                    ]
+                  },
+                  {
+                    "key": "steps",
+                    "label": "Cum funcționează (pași)",
+                    "type": "list",
+                    "itemTitle": "title",
+                    "itemSubtitle": "text",
+                    "itemImage": "img",
+                    "addLabel": "+ Pas",
+                    "newItem": { "title": "", "text": "", "img": "", "alt": "" },
+                    "fields": [
+                      { "key": "title", "label": "Titlu", "type": "text", "required": true },
+                      { "key": "text", "label": "Text", "type": "longtext" },
+                      { "key": "img", "label": "Captura", "type": "image", "required": true },
+                      { "key": "alt", "label": "Ce se vede în captură", "type": "text" }
+                    ]
+                  },
+                  {
+                    "key": "gallery",
+                    "label": "Capturi",
+                    "type": "list",
+                    "itemTitle": "alt",
+                    "itemImage": "src",
+                    "addLabel": "+ Captură",
+                    "newItem": { "src": "", "alt": "" },
+                    "fields": [
+                      { "key": "src", "label": "Poza", "type": "image", "required": true },
+                      { "key": "alt", "label": "Ce se vede în ea", "type": "text" }
+                    ]
+                  },
+                  {
+                    "key": "banner",
+                    "label": "Imagine lată",
+                    "type": "group",
+                    "optional": true,
+                    "newItem": { "src": "", "alt": "" },
+                    "fields": [
+                      { "key": "src", "label": "Poza", "type": "image", "required": true },
+                      { "key": "alt", "label": "Ce se vede în ea", "type": "text" }
+                    ]
+                  },
+                  { "key": "chips", "label": "Canale / moduri (în ilustrație)", "type": "stringList", "showIf": { "key": "kind", "in": ["discord", "server"] } },
+                  {
+                    "key": "chat",
+                    "label": "Conversația din ilustrație",
+                    "type": "list",
+                    "showIf": { "key": "kind", "equals": "bot" },
+                    "itemTitle": "cmd",
+                    "newItem": { "cmd": "!", "reply": "" },
+                    "fields": [
+                      { "key": "cmd", "label": "Comanda", "type": "text" },
+                      { "key": "reply", "label": "Răspunsul botului", "type": "longtext" }
+                    ]
+                  },
+                  {
+                    "key": "commands",
+                    "label": "Comenzi",
+                    "type": "list",
+                    "showIf": { "key": "kind", "equals": "bot" },
+                    "itemTitle": "cmd",
+                    "itemSubtitle": "text",
+                    "addLabel": "+ Comandă",
+                    "newItem": { "cmd": "!", "text": "" },
+                    "fields": [
+                      { "key": "cmd", "label": "Comanda", "type": "text", "required": true },
+                      { "key": "text", "label": "Ce face", "type": "longtext" },
+                      { "key": "staff", "label": "Doar pentru staff", "type": "bool" }
+                    ]
+                  },
+                  { "key": "panels", "label": "Butoane și panouri", "type": "stringList", "showIf": { "key": "kind", "equals": "bot" } },
+                  {
+                    "key": "matches",
+                    "label": "Potrivirile din ilustrație",
+                    "type": "list",
+                    "showIf": { "key": "kind", "equals": "jobs" },
+                    "itemTitle": "title",
+                    "itemSubtitle": "meta",
+                    "newItem": { "title": "", "meta": "", "score": 80 },
+                    "fields": [
+                      { "key": "title", "label": "Postul", "type": "text" },
+                      { "key": "meta", "label": "Unde", "type": "text" },
+                      { "key": "score", "label": "Scor (0-100)", "type": "number" },
+                      { "key": "fresh", "label": "Nou", "type": "bool" }
+                    ]
+                  },
+                  {
+                    "key": "code",
+                    "label": "Codul (cifre)",
+                    "type": "group",
+                    "optional": true,
+                    "newItem": { "lines": 0, "files": 0, "langs": [] },
+                    "fields": [
+                      { "key": "lines", "label": "Linii de cod", "type": "number" },
+                      { "key": "files", "label": "Fișiere", "type": "number" },
+                      { "key": "tests", "label": "Teste automate", "type": "number" },
+                      {
+                        "key": "size",
+                        "label": "Mărime",
+                        "type": "group",
+                        "optional": true,
+                        "newItem": { "value": "", "label": "" },
+                        "fields": [
+                          { "key": "value", "label": "Cât (ex. 60 KB)", "type": "text" },
+                          { "key": "label", "label": "Ce (ex. of code in total)", "type": "text" }
+                        ]
+                      },
+                      {
+                        "key": "langs",
+                        "label": "Limbaje",
+                        "type": "list",
+                        "itemTitle": "name",
+                        "itemSubtitle": "lines",
+                        "addLabel": "+ Limbaj",
+                        "newItem": { "name": "", "lines": 0 },
+                        "fields": [
+                          { "key": "name", "label": "Limbajul", "type": "text" },
+                          { "key": "lines", "label": "Linii", "type": "number" }
+                        ]
+                      }
+                    ]
+                  },
+                  { "key": "tech", "label": "Detalii tehnice", "type": "stringList", "multiline": true }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "src/data/site.ro.json",
+        "url": "admin/content.ro.json",
+        "page": "ro/",
+        "sectionsFrom": "src/data/site.json"
+      }
+    ]
+  }
+}

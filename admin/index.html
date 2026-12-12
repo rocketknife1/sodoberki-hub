@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editează site-ul</title>
+  <!-- Editarea se face direct pe site (?edit); adresa /admin/ duce acolo. -->
+  <script>location.replace("../?edit" + (new URLSearchParams(location.search).has("demo") ? "&demo" : ""));</script>
+</head>
+<body>
+  <p><a href="../?edit">Editează site-ul</a></p>
+</body>
+</html>

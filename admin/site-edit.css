@@ -1,0 +1,18 @@
+/* Reguli ale site-ului doar pentru editare (le încarcă editorul, din „editCss” din schema.json).
+   Vizitatorii nu descarcă fișierul ăsta. */
+
+/* elementele care apar la scroll (.reveal) se văd de la început: cele adăugate în editor nu mai trec prin animație */
+html.js .reveal:not(.in) {
+  opacity: 1;
+}
+/* cardul „+ Adaugă” dintr-o grilă ocupă o celulă, ca un element obișnuit */
+.f-grid > .se-add-card,
+.projects > .se-add-card,
+.cards > .se-add-card {
+  min-height: 120px;
+}
+/* în lista de etichete și în rândul de butoane, „+” stă pe același rând */
+.ctas > .se-add-card > button,
+.ctas > button.se-add-card {
+  min-height: 48px;
+}

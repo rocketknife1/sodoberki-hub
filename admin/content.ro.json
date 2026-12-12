@@ -1,0 +1,1221 @@
+{
+  "site": {
+    "title": "SODOBERKI | Dincolo de obișnuit",
+    "description": "Sodoberki este un univers digital: comunitate, servere de jocuri, dezvoltare web și jocuri, toate într-un singur loc.",
+    "motto": "Dincolo de obișnuit.",
+    "lead": "Gaming, dezvoltare, comunități și multe altele, toate într-un singur loc.",
+    "heroButton": "Intră în univers",
+    "universeTitle": "Explorează universul",
+    "universeSub": "Patru lumi, o singură identitate. Alege o planetă.",
+    "aboutText": "De la servere de jocuri la site-uri și jocuri mobile, fiecare proiect trăiește sub același nume. Cele noi se alătură universului pe măsură ce apar.",
+    "aboutButton": "Intră în comunitate"
+  },
+  "social": {
+    "discordUser": "sodoberki",
+    "discordProfile": "https://discord.com/users/1210954500433645689",
+    "discordInvite": "https://discord.gg/6bhpm85v48",
+    "steam": "https://steamcommunity.com/profiles/76561198079233297",
+    "instagram": "https://www.instagram.com/sodoberki/"
+  },
+  "categories": [
+    {
+      "slug": "community",
+      "name": "Comunitate",
+      "short": "Serverul nostru de Discord și botul făcut special pentru el.",
+      "intro": "Locul unde se întâlnește universul. Un server de Discord pentru jucători, prieteni și toți cei care construiesc sau joacă ceva aici, condus de un bot făcut în casă.",
+      "icon": "community",
+      "palette": {
+        "a": "#d8b4fe",
+        "b": "#6d28d9",
+        "glow": "rgba(168, 85, 247, 0.75)"
+      },
+      "projects": [
+        {
+          "slug": "discord",
+          "name": "Sodoberki Discord",
+          "kind": "discord",
+          "status": "live",
+          "summary": "Seri de joc, jocuri gratuite, muzică și oameni cu care să joci.",
+          "tagline": "Baza universului: seri de joc, jocuri gratuite, muzică și oameni cu care să joci.",
+          "tags": [
+            "Discord",
+            "Comunitate"
+          ],
+          "links": [
+            {
+              "label": "Intră pe server",
+              "href": "https://discord.gg/6bhpm85v48"
+            }
+          ],
+          "about": [
+            "Serverul de Discord este locul unde se leagă tot ce ține de universul Sodoberki. Noutățile, serile de joc și proiectele noi apar aici primele.",
+            "Membrii noi primesc un scurt bun venit și regulile, apoi un server prin care te orientezi ușor. Aproape totul merge cu butoane, deci ai aproape nimic de învățat."
+          ],
+          "features": [
+            {
+              "title": "Bun venit și reguli",
+              "text": "Un card de bun venit pentru fiecare membru nou și o scurtă verificare a regulilor înainte să intre."
+            },
+            {
+              "title": "Flux de jocuri gratuite",
+              "text": "Jocuri pe care le poți păstra gratis de la Epic, Steam, GOG și altele, plus cele mai mari reduceri de pe Steam."
+            },
+            {
+              "title": "Caut jucători",
+              "text": "Anunți când vrei să joci și îți găsești echipa, pentru CS sau orice alt joc."
+            },
+            {
+              "title": "Camera ta vocală",
+              "text": "Creezi o cameră, apoi o încui, o ascunzi sau inviți prieteni."
+            },
+            {
+              "title": "Muzică și radio",
+              "text": "Un radio non-stop și o coadă de melodii în canalul de muzică."
+            },
+            {
+              "title": "Tombole",
+              "text": "Tombole cu timp limitat, cu câștigători aleși automat și posibilitatea de a trage din nou."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Platformă",
+              "value": "Discord"
+            },
+            {
+              "label": "Acces",
+              "value": "Gratuit, deschis tuturor"
+            },
+            {
+              "label": "Rulează pe",
+              "value": "GG Pisi, botul nostru"
+            }
+          ],
+          "chips": [
+            "welcome",
+            "free-games",
+            "looking-for-players",
+            "giveaways",
+            "music"
+          ],
+          "tech": [
+            "Întreaga structură (canale, roluri, permisiuni și reguli) este construită de GG Pisi dintr-o rețetă în cod și se repară cu o singură comandă.",
+            "Funcțiile Community din Discord sunt active: verificarea regulilor, întrebările de primire și AutoMod.",
+            "Roluri pentru jocuri și un rol pentru jocurile gratuite, ca notificările să ajungă doar la cei care le vor.",
+            "Pozele din firele de amintiri sunt salvate de bot și restaurate dacă sunt șterse."
+          ]
+        },
+        {
+          "slug": "gg-pisi",
+          "name": "GG Pisi",
+          "kind": "bot",
+          "status": "live",
+          "summary": "Botul nostru făcut special: configurarea serverului, carduri de bun venit, muzică, camere vocale, jocuri gratuite și moderare.",
+          "tagline": "Un bot de Discord scris de la zero pentru serverul nostru.",
+          "tags": [
+            "Bot",
+            "Python",
+            "discord.py"
+          ],
+          "links": [],
+          "about": [
+            "GG Pisi este un bot de Discord scris de la zero pentru serverul Sodoberki. Construiește întregul server dintr-o singură rețetă, deci canalele, rolurile și regulile rămân mereu în ordine.",
+            "Membrii noi primesc un card de bun venit, un ecran cu regulile și selectoare simple de roluri. Staff-ul primește butoane de raportare și un meniu de moderare cu limite încorporate împotriva abuzurilor.",
+            "Pe canalele vocale, pune muzică și un radio non-stop, iar oricine poate deschide o cameră privată cu comenzi de încuiere, ascundere și invitare. Prietenii pot posta un anunț „caut jucători” și se pot alătura dintr-un clic.",
+            "Mai postează zilnic jocuri gratuite, organizează tombole și aduce înapoi pozele șterse din firele de amintiri. Aproape totul merge cu butoane și formulare scurte, deci ai foarte puțin de scris."
+          ],
+          "features": [
+            {
+              "title": "Configurare dintr-o comandă",
+              "text": "Construiește și repară canalele, rolurile, permisiunile și regulile dintr-o singură rețetă."
+            },
+            {
+              "title": "Carduri de bun venit",
+              "text": "Fiecare membru nou primește un card-imagine numerotat, în ordinea intrării."
+            },
+            {
+              "title": "Muzică și radio",
+              "text": "O coadă de melodii de pe YouTube cu panou de control, plus un radio non-stop cu redare aleatorie."
+            },
+            {
+              "title": "Camere vocale private",
+              "text": "Îți faci camera ta: o încui, o ascunzi, dai afară sau inviți prin mesaj privat."
+            },
+            {
+              "title": "Flux de jocuri gratuite",
+              "text": "Jocuri gratuite de pe Epic, Steam și GOG în fiecare zi; ofertele expirate sunt șterse."
+            },
+            {
+              "title": "Caut jucători",
+              "text": "Alegi jocurile, anunți oamenii potriviți și te alături cu „Sunt și eu”."
+            },
+            {
+              "title": "Tombole",
+              "text": "Extrageri cu timp sau cu țintă, retrageri și un rol temporar pentru câștigător."
+            },
+            {
+              "title": "Rapoarte și moderare",
+              "text": "Un formular de raportare pentru staff, banuri temporare și limite împotriva abuzurilor din partea staff-ului."
+            },
+            {
+              "title": "Amintiri foto",
+              "text": "Păstrează copii ale pozelor distribuite și le restaurează pe cele șterse."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Tip",
+              "value": "Bot Discord"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "Python 3.13, discord.py 2.7"
+            },
+            {
+              "label": "Comenzi",
+              "value": "14, plus panouri cu butoane"
+            },
+            {
+              "label": "Găzduire",
+              "value": "Pe serverul propriu"
+            }
+          ],
+          "chat": [
+            {
+              "cmd": "!play lofi radio",
+              "reply": "Modul radio este pornit pe canalul tău vocal. Folosește !queue ca să vezi ce urmează."
+            },
+            {
+              "cmd": "!help",
+              "reply": "Muzică, tombole, căutare de jucători și rapoarte: totul este la un buton distanță."
+            }
+          ],
+          "commands": [
+            {
+              "cmd": "!play <song>",
+              "text": "Pune o melodie de pe YouTube. Nu ești încă pe canalul vocal? Te așteaptă 5 minute."
+            },
+            {
+              "cmd": "!skip",
+              "text": "Trece la melodia următoare."
+            },
+            {
+              "cmd": "!pause",
+              "text": "Pune pe pauză sau reia muzica."
+            },
+            {
+              "cmd": "!queue",
+              "text": "Arată ce melodie urmează."
+            },
+            {
+              "cmd": "!stop",
+              "text": "Oprește muzica."
+            },
+            {
+              "cmd": "!afk",
+              "text": "Setează o poreclă AFK pentru până la 24 de ore, apoi o scoate singur."
+            },
+            {
+              "cmd": "!help",
+              "text": "Afișează doar comenzile pe care le poți folosi."
+            },
+            {
+              "cmd": "!admin",
+              "text": "Meniu de moderare: timeout, avertisment, scoatere de pe canalul vocal, curățare, banuri temporare.",
+              "staff": true
+            },
+            {
+              "cmd": "!giveaway",
+              "text": "Pornește o tombolă dintr-un formular scurt.",
+              "staff": true
+            },
+            {
+              "cmd": "!ann",
+              "text": "Postează un anunț cu titlu, text, imagine și mențiuni.",
+              "staff": true
+            }
+          ],
+          "panels": [
+            "Raportează pe cineva",
+            "Raportează o problemă",
+            "Găsește jucători",
+            "Alege-ți rolurile",
+            "Cere o tombolă",
+            "Panou de muzică",
+            "Controale pentru camera vocală"
+          ],
+          "code": {
+            "lines": 16690,
+            "files": 13,
+            "tests": 408,
+            "langs": [
+              {
+                "name": "Python",
+                "lines": 16690
+              }
+            ]
+          },
+          "tech": [
+            "Un singur proces Python cu discord.py: butoane, meniuri și formulare pop-up în loc de comenzi slash.",
+            "Muzică prin yt-dlp și FFmpeg, cu suport pentru voce criptată.",
+            "Jocuri gratuite din fluxuri publice (Epic, Steam, CheapShark, GamerPower), verificate la fiecare 30 de minute.",
+            "Stocare locală în JSON: tombolele, camerele și formularele completate pe jumătate supraviețuiesc unei reporniri.",
+            "Aproximativ 10.000 de linii pentru bot și 6.200 de linii de teste care rulează pe un server simulat."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gaming",
+      "name": "Gaming",
+      "short": "Servere CS 1.6 și CS2. Joacă, concurează, bucură-te.",
+      "intro": "Servere de Counter-Strike conduse de comunitate, cu pluginuri proprii. Alegi un server, apeși pe conectare și ești înăuntru.",
+      "icon": "gaming",
+      "palette": {
+        "a": "#fda4af",
+        "b": "#7e22ce",
+        "glow": "rgba(244, 63, 94, 0.6)"
+      },
+      "projects": [
+        {
+          "slug": "cs16",
+          "name": "Counter-Strike 1.6",
+          "kind": "server",
+          "status": "live",
+          "summary": "3 moduri de joc (Normal, Bulgări, GunGame), revive, ranguri, provocări zilnice, pachet custom de skin-uri. Discord: discord.gg/6bhpm85v48",
+          "tagline": "3 moduri de joc (Normal, Bulgări, GunGame), revive, ranguri, provocări zilnice, pachet custom de skin-uri. Discord: discord.gg/6bhpm85v48",
+          "tags": [
+            "CS 1.6",
+            "Revive",
+            "Rank"
+          ],
+          "links": [
+            {
+              "label": "Conectare",
+              "href": "steam://connect/sodoberki.go.ro:27015"
+            }
+          ],
+          "server": {
+            "address": "sodoberki.go.ro:27015",
+            "name": "3 GAMEMODES | REVIVE | RANKS | QUESTS | CUSTOM PACK"
+          },
+          "about": [
+            "Un server de Counter-Strike 1.6 cu 32 de sloturi, pentru cei care încă iubesc originalul. Runde relaxate, fără presiune și câteva extra care îl țin proaspăt.",
+            "Rulează pe 38 de scripturi proprii. Îți readuci colegii în viață, culegi monede de pe hartă, închei runda cu un duel, urci 18 ranguri și faci trei provocări zilnice. Ai săritură dublă, parașută și un pachet de sunete custom, pe care le poți opri. Modul de joc și harta următoare se aleg prin vot."
+          ],
+          "features": [
+            {
+              "title": "Trei moduri de joc",
+              "text": "Runde normale, GunGame cu 14 arme sau bătaie cu bulgări. Jucătorii votează."
+            },
+            {
+              "title": "Modele de jucători",
+              "text": "Patru înfățișări pentru fiecare echipă: Doctor, Scream, Lady și Alkash. După fiecare moarte primești alta."
+            },
+            {
+              "title": "Skin-uri, cuțite, grenade",
+              "text": "30 de skin-uri de arme, două cuțite și grenade în formă de doze de suc și de sticlă de țuică."
+            },
+            {
+              "title": "Monede pe hartă",
+              "text": "Cea aurie e un molotov gratuit pentru primul care ajunge la ea. Cea albastră îi dă fiecărui jucător vestă și cască."
+            },
+            {
+              "title": "Revive",
+              "text": "Ții apăsat E lângă un coechipier căzut și îl aduci înapoi în rundă."
+            },
+            {
+              "title": "Duel 1 la 1",
+              "text": "Când rămân doar doi jucători, trei lovituri de cuțit în perete cheamă la duel: cuțite, Deagle, AWP sau grenade."
+            },
+            {
+              "title": "Ranguri și provocări",
+              "text": "18 ranguri, de la Silver I la Global Elite, și trei provocări noi în fiecare zi, pentru puncte în plus."
+            },
+            {
+              "title": "Votul hărții",
+              "text": "Hărți clasice sau favorite ale comunității, precum fy_snow și hărțile de aim: jucătorii decid."
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/cs16/1-player-models.webp",
+              "alt": "Modele custom de jucători, pentru ambele echipe: Doctor, Scream, Lady și Alkash"
+            },
+            {
+              "src": "projects/cs16/2-weapon-skins.webp",
+              "alt": "Toate cele 30 de skin-uri de arme"
+            },
+            {
+              "src": "projects/cs16/3-knives-grenades.webp",
+              "alt": "Două cuțite și trei grenade custom"
+            },
+            {
+              "src": "projects/cs16/4-gold-coin.webp",
+              "alt": "Moneda aurie: un molotov gratuit pentru primul care ajunge la ea"
+            },
+            {
+              "src": "projects/cs16/5-blue-coin.webp",
+              "alt": "Moneda albastră: vestă și cască pentru fiecare jucător care o ia"
+            }
+          ],
+          "facts": [
+            {
+              "label": "Joc",
+              "value": "Counter-Strike 1.6"
+            },
+            {
+              "label": "Sloturi",
+              "value": "32"
+            },
+            {
+              "label": "Construit cu",
+              "value": "AMX Mod X"
+            },
+            {
+              "label": "Scripturi proprii",
+              "value": "38"
+            }
+          ],
+          "chips": [
+            "Clasic",
+            "GunGame",
+            "Revive",
+            "Rank",
+            "Skin-uri",
+            "Bulgări"
+          ],
+          "code": {
+            "lines": 44136,
+            "files": 89,
+            "langs": [
+              {
+                "name": "Pawn",
+                "lines": 44136
+              }
+            ]
+          },
+          "tech": [
+            "Un server HLDS clasic cu Metamod și AMX Mod X; pluginurile sunt scrise în Pawn.",
+            "89 de surse de pluginuri: setul standard AMX Mod X plus scripturi ale comunității și proprii.",
+            "Un nume DNS dinamic, ca adresa să rămână aceeași când se schimbă IP-ul.",
+            "Pornit și întreținut cu scripturi PowerShell proprii."
+          ]
+        },
+        {
+          "slug": "cs2",
+          "name": "Counter-Strike 2",
+          "kind": "server",
+          "status": "live",
+          "summary": "4 moduri de joc (Echipă, Arena 1v1, Bulgări, GunGame), revive, ranguri, provocări zilnice. Discord: discord.gg/6bhpm85v48",
+          "tagline": "4 moduri de joc (Echipă, Arena 1v1, Bulgări, GunGame), revive, ranguri, provocări zilnice. Discord: discord.gg/6bhpm85v48",
+          "tags": [
+            "CS2",
+            "1v1 Arena",
+            "Rank"
+          ],
+          "links": [
+            {
+              "label": "Conectare",
+              "href": "steam://connect/sodoberki.go.ro:27020"
+            }
+          ],
+          "server": {
+            "address": "sodoberki.go.ro:27020",
+            "name": "4 GAMEMODES | ARENA 1v1 | RANKS | REVIVE | QUESTS"
+          },
+          "about": [
+            "Serverul nostru de CS2 trece între patru moduri de joc, alese prin votul jucătorilor. Joci meciuri pe echipe, treci prin toate armele în GunGame, urci în clasamentul 1v1 Arena sau pur și simplu arunci cu bulgări.",
+            "În spate stă pluginul nostru cu 38 de module: ranguri, provocări zilnice, revive, dueluri, votul hărții și meniuri în română sau engleză, alese automat în funcție de țară."
+          ],
+          "features": [
+            {
+              "title": "1v1 Arena",
+              "text": "Un clasament de dueluri: câștigi și urci o arenă, pierzi și cobori."
+            },
+            {
+              "title": "Echipă vs Echipă",
+              "text": "Meciuri în stil competitiv pe opt hărți, de la Dust2 și Mirage la Anubis și Train."
+            },
+            {
+              "title": "Bătaie cu bulgări",
+              "text": "Doar bulgări de zăpadă. Haos total."
+            },
+            {
+              "title": "Ranguri",
+              "text": "Fiecare kill contează, de la Silver I până la Global Elite."
+            },
+            {
+              "title": "GunGame",
+              "text": "14 arme la rând, de la Glock la cuțit. Câștigă primul care le termină."
+            },
+            {
+              "title": "Provocări zilnice",
+              "text": "Trei ținte noi în fiecare zi, cu puncte de rang în plus."
+            },
+            {
+              "title": "Voturi și dueluri",
+              "text": "Votezi următorul mod sau următoarea hartă, ori provoci pe cineva la duel."
+            },
+            {
+              "title": "Două limbi",
+              "text": "Meniuri în română sau engleză, setate automat."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Joc",
+              "value": "Counter-Strike 2"
+            },
+            {
+              "label": "Sloturi",
+              "value": "32"
+            },
+            {
+              "label": "Moduri",
+              "value": "4"
+            },
+            {
+              "label": "Plugin",
+              "value": "CounterStrikeSharp (C#)"
+            }
+          ],
+          "chips": [
+            "Echipă vs Echipă",
+            "1v1 Arena",
+            "GunGame",
+            "Bătaie cu bulgări",
+            "Rank"
+          ],
+          "code": {
+            "lines": 10739,
+            "files": 38,
+            "langs": [
+              {
+                "name": "C#",
+                "lines": 10739
+              }
+            ]
+          },
+          "tech": [
+            "Pluginul nostru CounterStrikeSharp în C# pe .NET 10, împărțit în 38 de module.",
+            "Modurile, rangurile, provocările zilnice, revive, duelurile și voturile sunt toate în același plugin.",
+            "Meniuri în română sau engleză, alese automat după țara jucătorului.",
+            "Același nume DNS dinamic ca la serverul CS 1.6, pe portul 27020."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "development",
+      "name": "Dezvoltare",
+      "short": "Site-uri, aplicații și unelte făcute la comandă.",
+      "intro": "Site-uri, aplicații și unelte construite de la zero, pentru proiectele noastre și pentru oameni și firme care au vrut mai mult decât un șablon.",
+      "icon": "development",
+      "soon": true,
+      "palette": {
+        "a": "#a5f3fc",
+        "b": "#1d4ed8",
+        "glow": "rgba(56, 189, 248, 0.65)"
+      },
+      "projects": [
+        {
+          "slug": "nest",
+          "name": "NEST Valea Jiului",
+          "kind": "web",
+          "status": "live",
+          "url": "nest · valea jiului",
+          "summary": "Un portal comunitar pentru cele șase orașe din Valea Jiului.",
+          "tagline": "Un portal comunitar pentru cele șase orașe din Valea Jiului: vreme, evenimente, locuri și ajutor.",
+          "tags": [
+            "Portal",
+            "Web",
+            "Proiect propriu"
+          ],
+          "links": [
+            {
+              "label": "Vezi site-ul",
+              "href": "https://rocketknife1.github.io/proiect-site/"
+            }
+          ],
+          "about": [
+            "NEST este un ghid al Văii Jiului din România: ce se întâmplă, ce poți vizita și pe cine poți suna, toate într-un singur loc.",
+            "Vreme și ore de apus în timp real, o hartă a orașelor, o agendă de evenimente, locuri și excursii de o zi, plus numere de urgență. Conținutul se actualizează de pe telefon, prin propria noastră aplicație."
+          ],
+          "features": [
+            {
+              "title": "Vreme în timp real",
+              "text": "Vremea curentă și ora apusului pentru fiecare oraș."
+            },
+            {
+              "title": "Evenimente",
+              "text": "O agendă cu ce urmează în vale."
+            },
+            {
+              "title": "Locuri și excursii",
+              "text": "Unde să mergi și ce să vezi, aproape de casă."
+            },
+            {
+              "title": "Căutare și hartă",
+              "text": "Găsești rapid un loc, pe o hartă a tuturor celor șase orașe."
+            },
+            {
+              "title": "Numere de urgență",
+              "text": "Numerele importante, la o atingere distanță."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Tip",
+              "value": "Portal comunitar"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "HTML, CSS, JavaScript"
+            },
+            {
+              "label": "Date",
+              "value": "Open-Meteo"
+            }
+          ],
+          "code": {
+            "lines": 920,
+            "files": 4,
+            "langs": [
+              {
+                "name": "JavaScript",
+                "lines": 406
+              },
+              {
+                "name": "CSS",
+                "lines": 320
+              },
+              {
+                "name": "HTML",
+                "lines": 194
+              }
+            ],
+            "size": {
+              "value": "60 KB",
+              "label": "de cod în total"
+            }
+          },
+          "tech": [
+            "HTML, CSS și JavaScript simplu: fără framework și fără pas de build, doar 4 fișiere.",
+            "Vreme și ore de apus în timp real, din API-ul Open-Meteo.",
+            "Conținutul se editează de pe telefon prin Organizator și se publică direct pe site.",
+            "Găzduit gratuit, ca site static."
+          ]
+        },
+        {
+          "slug": "bloom",
+          "name": "Florăria Bloom",
+          "kind": "web",
+          "status": "live",
+          "url": "bloom · florărie",
+          "summary": "Un site de florărie cu comenzi pe WhatsApp și hartă 3D a traseelor.",
+          "tagline": "Un site pentru o florărie locală, cu comenzi pe WhatsApp și hartă 3D a traseelor.",
+          "tags": [
+            "Client",
+            "Hărți",
+            "Web"
+          ],
+          "links": [
+            {
+              "label": "Vezi site-ul",
+              "href": "https://rocketknife1.github.io/floraria-bloom/"
+            }
+          ],
+          "about": [
+            "Făcut pentru o florărie locală care a vrut ca clienții să găsească magazinul și să comande din câteva atingeri.",
+            "Comenzile merg direct pe WhatsApp, o hartă 3D arată traseul din orașele din apropiere, iar un editor încorporat îi permite magazinului să-și schimbe conținutul fără să umble la cod."
+          ],
+          "features": [
+            {
+              "title": "Comenzi pe WhatsApp",
+              "text": "Alegi un buchet și trimiți comanda dintr-o atingere."
+            },
+            {
+              "title": "Hartă 3D a traseelor",
+              "text": "Trasee spre magazin din fiecare oraș din apropiere, pe o hartă 3D."
+            },
+            {
+              "title": "Îngrijirea florilor",
+              "text": "O mică unealtă care îți spune cum să îngrijești florile în funcție de temperatură."
+            },
+            {
+              "title": "Editor încorporat",
+              "text": "Magazinul își actualizează singur textele și pozele, fără cod."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Tip",
+              "value": "Site pentru client"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "HTML, CSS, JS, MapLibre"
+            }
+          ],
+          "code": {
+            "lines": 5141,
+            "files": 10,
+            "langs": [
+              {
+                "name": "JavaScript",
+                "lines": 3215
+              },
+              {
+                "name": "CSS",
+                "lines": 1348
+              },
+              {
+                "name": "HTML",
+                "lines": 578
+              }
+            ],
+            "size": {
+              "value": "330 KB",
+              "label": "de cod în total"
+            }
+          },
+          "tech": [
+            "JavaScript simplu, cu MapLibre GL pentru harta 3D a traseelor.",
+            "Comenzile se compun în pagină și se trimit direct pe WhatsApp.",
+            "Un editor încorporat îi permite magazinului să actualizeze textele și pozele fără să umble la cod.",
+            "Găzduire statică, fără bază de date de întreținut."
+          ]
+        },
+        {
+          "slug": "sodo-store",
+          "name": "Sodo Store",
+          "kind": "web",
+          "status": "beta",
+          "url": "sodo store · plată",
+          "summary": "Un magazin online pentru UE, cu plată prin Stripe și confirmări pe email. În previzualizare.",
+          "tagline": "Un magazin online pentru UE, construit de la zero cu Next.js și Stripe.",
+          "tags": [
+            "Magazin online",
+            "Next.js",
+            "Stripe"
+          ],
+          "links": [
+            {
+              "label": "Vezi previzualizarea",
+              "href": "https://rocketknife1.github.io/sitedrophip/"
+            }
+          ],
+          "about": [
+            "Sodo Store este un magazin online complet: 26 de produse în 9 categorii, un coș și o plată sigură prin Stripe.",
+            "Confirmările comenzilor pleacă automat pe email. Previzualizarea este online, cu plățile oprite, până când magazinul se pregătește de lansare."
+          ],
+          "features": [
+            {
+              "title": "Catalog",
+              "text": "26 de produse în 9 categorii."
+            },
+            {
+              "title": "Plată prin Stripe",
+              "text": "Plăți sigure cu cardul, prin Stripe Checkout."
+            },
+            {
+              "title": "Confirmări pe email",
+              "text": "Emailuri automate pentru comenzi, trimise cu Resend."
+            },
+            {
+              "title": "Tehnologii moderne",
+              "text": "Next.js 16, React 19 și Tailwind."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Tip",
+              "value": "Magazin online"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "Next.js, React, Tailwind"
+            },
+            {
+              "label": "Plăți",
+              "value": "Stripe"
+            }
+          ],
+          "code": {
+            "lines": 4468,
+            "files": 85,
+            "langs": [
+              {
+                "name": "TypeScript",
+                "lines": 4272
+              },
+              {
+                "name": "CSS",
+                "lines": 158
+              },
+              {
+                "name": "JavaScript",
+                "lines": 38
+              }
+            ]
+          },
+          "tech": [
+            "Next.js 16, React 19 și Tailwind CSS, scrise în TypeScript.",
+            "Stripe Checkout pentru plățile cu cardul, emailuri de comandă trimise cu Resend.",
+            "Previzualizarea publică este un export static, cu plățile oprite."
+          ]
+        },
+        {
+          "slug": "organizer",
+          "name": "Organizator",
+          "kind": "phone",
+          "status": "beta",
+          "summary": "O aplicație personală de Android pentru viața de zi cu zi: medicamente, bani, treburi, documente și altele.",
+          "tagline": "Viața de zi cu zi într-o singură aplicație de Android: medicamente, bani, treburi și documente.",
+          "tags": [
+            "Android",
+            "Flutter",
+            "Proiect propriu"
+          ],
+          "links": [],
+          "about": [
+            "Organizator a pornit ca aplicație personală și a ajuns un asistent complet pentru zi: mementouri pentru medicamente, cheltuieli și venituri, treburi, provizii, documente, datorii și programări.",
+            "Totul rămâne pe telefon și merge offline. Fără conturi și fără AI plătit. Se ocupă și de site-urile din acest univers: conținutul lor se editează direct din aplicație.",
+            "Capturile de pe această pagină vin din demo-ul încorporat, cu date inventate pe două luni. Aplicația în sine este în română."
+          ],
+          "features": [
+            {
+              "title": "Mementouri pentru medicamente",
+              "text": "Fiecare doză la timp, cu mementouri care nu se pierd niciodată."
+            },
+            {
+              "title": "Bani",
+              "text": "Cheltuieli și venituri, cu plățile cu cardul preluate automat."
+            },
+            {
+              "title": "Treburi și provizii",
+              "text": "Învață cât de des faci lucrurile și întreabă înainte să se termine proviziile."
+            },
+            {
+              "title": "Spune-mi ce ai făcut",
+              "text": "Scrii „am udat plantele” sau „cumpărături 50” și le trece singur la locul lor, direct pe telefon."
+            },
+            {
+              "title": "Documente și date importante",
+              "text": "Acte, programări, zile de naștere și datorii, cu un avertisment înainte să conteze."
+            },
+            {
+              "title": "Controlul site-urilor",
+              "text": "Editezi site-urile și pornești sau oprești modul de mentenanță, de pe telefon."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Platformă",
+              "value": "Android"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "Flutter, SQLite"
+            },
+            {
+              "label": "Date",
+              "value": "Rămân pe telefon"
+            },
+            {
+              "label": "Versiune",
+              "value": "1.12"
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/organizer/1-home.png",
+              "alt": "Acasă: ziua de azi dintr-o privire"
+            },
+            {
+              "src": "projects/organizer/2-add.png",
+              "alt": "Adaugi orice dintr-o atingere"
+            },
+            {
+              "src": "projects/organizer/3-tasks.png",
+              "alt": "Treburi și provizii care îți învață ritmul"
+            },
+            {
+              "src": "projects/organizer/4-balance.png",
+              "alt": "Bilanț lunar"
+            },
+            {
+              "src": "projects/organizer/5-menu.png",
+              "alt": "Totul într-un singur meniu"
+            }
+          ],
+          "code": {
+            "lines": 44542,
+            "files": 266,
+            "tests": 350,
+            "langs": [
+              {
+                "name": "Dart",
+                "lines": 40925
+              },
+              {
+                "name": "Kotlin",
+                "lines": 2250
+              },
+              {
+                "name": "Other",
+                "lines": 1367
+              }
+            ],
+            "size": {
+              "value": "75 MB",
+              "label": "mărime APK"
+            }
+          },
+          "tech": [
+            "Flutter, cu Riverpod pentru stare și drift (SQLite) pentru baza de date locală.",
+            "24 de module de funcții, de la medicamente și bani până la utilități și datorii.",
+            "Cod nativ de Android în Kotlin pentru notificările de plată și alte funcții de sistem.",
+            "Modificările bazei de date sunt doar adăugiri, testate pe versiuni vechi, cu backup înainte de fiecare.",
+            "Mementourile se planifică mai întâi și abia apoi se înlocuiesc, așa că o doză nu se pierde niciodată.",
+            "350 de teste automate, plus o simulare de utilizare pe două luni care deschide fiecare ecran."
+          ]
+        },
+        {
+          "slug": "sodo-jobs",
+          "name": "Sodo Jobs",
+          "kind": "jobs",
+          "status": "personal",
+          "summary": "Un dublu-clic adună anunțuri de angajare, aruncă gunoiul și înșelătoriile și le ordonează pe restul cu AI.",
+          "tagline": "Căutat de job fără douăzeci de tab-uri deschise: mii de anunțuri adunate, filtrate, notate și explicate.",
+          "tags": [
+            "Python",
+            "AI",
+            "Unealtă proprie"
+          ],
+          "links": [],
+          "about": [
+            "Căutatul unui job înseamnă aceleași site-uri în fiecare zi, aceleași anunțuri repetate și oferte prea bune ca să fie adevărate. Sodo Jobs face această citire în locul tău. Un dublu-clic adună anunțuri proaspete de pe mai multe site-uri de joburi și din listele sectorului public, adesea peste o mie într-o singură rulare.",
+            "Apoi se conectează la un model AI, prin API. O primă trecere rapidă peste titluri elimină ce nu merită clar: oferte care par înșelătorii, joburi doar pe comision și scheme piramidale, chat video, muncă în străinătate, limbi pe care nu le vorbești și posturi pentru care nu te califici.",
+            "Fiecare anunț rămas este deschis și citit integral. AI-ul îl compară cu profilul tău, îi dă un scor de la 0 la 100, îl pune într-una din trei coloane și îți spune pe înțelesul tuturor ce se potrivește, unde e capcana și ce ai de făcut mai departe."
+          ],
+          "features": [
+            {
+              "title": "Multe surse, o singură rulare",
+              "text": "Mai multe site-uri de joburi și posturi din sectorul public, citite în același timp."
+            },
+            {
+              "title": "Taie înșelătoriile",
+              "text": "Ofertele care par înșelătorii, joburile doar pe comision sau schemele piramidale sunt filtrate înainte să le vezi."
+            },
+            {
+              "title": "Fără dubluri",
+              "text": "Același anunț de pe două site-uri apare o singură dată, iar anunțurile vechi nu sunt citite de două ori."
+            },
+            {
+              "title": "Ordonare AI în doi pași",
+              "text": "O privire rapidă peste fiecare titlu, apoi o citire în profunzime doar a anunțurilor care trec."
+            },
+            {
+              "title": "Scor de la 0 la 100",
+              "text": "Sortate în Potrivire excelentă, Posibil și Merită o privire."
+            },
+            {
+              "title": "Avantaje, capcane, pasul următor",
+              "text": "Fiecare card spune de ce se potrivește, ce ar putea fi o problemă și ce să întrebi sau să pregătești."
+            },
+            {
+              "title": "Salariu corect",
+              "text": "Salariul apare doar așa cum îl indică anunțul, iar estimările sunt marcate. Nimic nu e inventat."
+            },
+            {
+              "title": "Sfaturi săptămânale",
+              "text": "Trei notițe sus: cea mai bună șansă acum, ce tot apare și ce ai de făcut săptămâna asta."
+            },
+            {
+              "title": "Zonele tale",
+              "text": "Filtrezi după orașul tău, zonă apropiată, orașe mari sau la distanță."
+            },
+            {
+              "title": "Salvezi, ascunzi, cauți",
+              "text": "Marchezi cu stea anunțurile bune, le ascunzi pe restul și cauți după orice cuvânt."
+            },
+            {
+              "title": "Ce e nou",
+              "text": "Anunțurile apărute de la ultima căutare sunt marcate."
+            },
+            {
+              "title": "Rămâne pe PC-ul tău",
+              "text": "O pagină locală cu mod luminos și mod întunecat. Nimic nu e găzduit online."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Tip",
+              "value": "Asistent personal pentru căutarea unui job"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "Python, BeautifulSoup"
+            },
+            {
+              "label": "AI",
+              "value": "Un model AI, prin API, în doi pași"
+            },
+            {
+              "label": "Rezultat",
+              "value": "O pagină HTML locală"
+            }
+          ],
+          "matches": [
+            {
+              "title": "Dezvoltator web junior",
+              "meta": "Oraș din apropiere",
+              "score": 94,
+              "fresh": true
+            },
+            {
+              "title": "Specialist suport IT",
+              "meta": "La distanță",
+              "score": 88,
+              "fresh": true
+            },
+            {
+              "title": "Tehnician la magazin de calculatoare",
+              "meta": "Orașul meu",
+              "score": 81
+            },
+            {
+              "title": "Editor de conținut",
+              "meta": "Oraș din apropiere",
+              "score": 61
+            }
+          ],
+          "steps": [
+            {
+              "title": "Colectare",
+              "text": "Un dublu-clic citește toate sursele și numără ce e nou.",
+              "img": "projects/jobs/1-collect.png",
+              "alt": "Terminal: anunțuri colectate din cinci surse"
+            },
+            {
+              "title": "Sortare rapidă",
+              "text": "AI-ul parcurge rapid fiecare titlu și elimină gunoiul și înșelătoriile.",
+              "img": "projects/jobs/2-triage.png",
+              "alt": "Terminal: triere rapidă pe titluri, în loturi"
+            },
+            {
+              "title": "Deschide-le pe cele bune",
+              "text": "Se descarcă descrierea completă a fiecărui anunț rămas.",
+              "img": "projects/jobs/3-details.png",
+              "alt": "Terminal: descărcarea detaliilor anunțurilor"
+            },
+            {
+              "title": "Citire în profunzime",
+              "text": "Fiecare anunț este comparat cu profilul tău, notat și explicat.",
+              "img": "projects/jobs/4-analysis.png",
+              "alt": "Terminal: analiză detaliată, în loturi"
+            },
+            {
+              "title": "Raportul tău",
+              "text": "Se deschide singură o pagină curată, cu cele mai bune potriviri primele.",
+              "img": "projects/jobs/5-report.png",
+              "alt": "Raport: totaluri și cele trei notițe ale săptămânii"
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/jobs/6-columns.png",
+              "alt": "Trei coloane: Potrivire excelentă, Posibil, Merită o privire"
+            },
+            {
+              "src": "projects/jobs/7-remote.png",
+              "alt": "Filtrat doar pe joburi la distanță"
+            },
+            {
+              "src": "projects/jobs/5-report.png",
+              "alt": "Totaluri și sfaturi în partea de sus a raportului"
+            }
+          ],
+          "code": {
+            "lines": 1041,
+            "files": 5,
+            "langs": [
+              {
+                "name": "Python",
+                "lines": 612
+              },
+              {
+                "name": "HTML",
+                "lines": 412
+              },
+              {
+                "name": "Other",
+                "lines": 17
+              }
+            ]
+          },
+          "tech": [
+            "Python cu BeautifulSoup citește site-urile de joburi, cu pauze scurte și reîncercări.",
+            "Două treceri AI prin API: o triere rapidă pe titluri, apoi o citire în profunzime în loturi, mai multe în paralel.",
+            "Răspunsurile vin ca JSON strict, verificat față de o schemă.",
+            "Un site care eșuează își păstrează rezultatele anterioare, iar un lot eșuat se reia pur și simplu data viitoare.",
+            "Totul rămâne pe PC: un fișier JSON și o pagină HTML."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "games",
+      "name": "Jocuri",
+      "short": "SodoQuizz, quiz-ul nostru cu poze pentru Android și web.",
+      "intro": "Jocuri făcute în casă. SodoQuizz este un quiz cu poze pentru Android și browser, construit de la zero.",
+      "icon": "games",
+      "palette": {
+        "a": "#fde68a",
+        "b": "#db2777",
+        "glow": "rgba(236, 72, 153, 0.6)"
+      },
+      "projects": [
+        {
+          "slug": "sodoquizz",
+          "name": "SodoQuizz",
+          "kind": "app",
+          "status": "beta",
+          "summary": "Ghicește poza neclară: aproape 1.500 de întrebări, misiuni zilnice, ligi și multiplayer live.",
+          "tagline": "Ghicește poza. Un joc quiz gratuit, în română, pe Android și în browser.",
+          "tags": [
+            "Android",
+            "Web",
+            "Quiz",
+            "Flutter"
+          ],
+          "links": [
+            {
+              "label": "Joacă în browser",
+              "href": "https://rocketknife1.github.io/SodoQuizz/"
+            }
+          ],
+          "about": [
+            "SodoQuizz este un quiz cu poze: o imagine neclară, patru răspunsuri și indicii care te costă puncte. Este în română și gratuit.",
+            "În jurul quiz-ului există un joc întreg: niveluri, misiuni zilnice, ligi lunare, un magazin cu avatare și multiplayer în timp real cu prietenii."
+          ],
+          "features": [
+            {
+              "title": "Quiz cu poze",
+              "text": "Aproape 1.500 de întrebări în 15 categorii, de la sigle la monumente."
+            },
+            {
+              "title": "Mai mult sau mai puțin",
+              "text": "Care e mai mare? Zece secunde să te decizi."
+            },
+            {
+              "title": "Multiplayer live",
+              "text": "Șase moduri de petrecere, până la 11 jucători, meciuri de 60 de secunde."
+            },
+            {
+              "title": "Misiuni zilnice",
+              "text": "Peste 70 de misiuni, un set nou în fiecare zi."
+            },
+            {
+              "title": "Ligi și Elo",
+              "text": "Ligi lunare cu recompense de sezon și un clasament global."
+            },
+            {
+              "title": "Provoacă un prieten",
+              "text": "Trimiți aceleași întrebări și comparați scorurile."
+            }
+          ],
+          "facts": [
+            {
+              "label": "Platformă",
+              "value": "Android, browser"
+            },
+            {
+              "label": "Limbă",
+              "value": "Română"
+            },
+            {
+              "label": "Tehnologii",
+              "value": "Flutter, Firebase"
+            },
+            {
+              "label": "Preț",
+              "value": "Gratuit"
+            }
+          ],
+          "banner": {
+            "src": "projects/sodoquizz/banner.png",
+            "alt": "SodoQuizz: ghicește ce e în poză. 15 categorii, multiplayer live cu prietenii."
+          },
+          "gallery": [
+            {
+              "src": "projects/sodoquizz/1-acasa.png",
+              "alt": "Ecranul principal SodoQuizz"
+            },
+            {
+              "src": "projects/sodoquizz/2-categorii.png",
+              "alt": "Alegerea unei categorii"
+            },
+            {
+              "src": "projects/sodoquizz/3-intrebare.png",
+              "alt": "O întrebare cu poză neclară"
+            },
+            {
+              "src": "projects/sodoquizz/4-raspuns.png",
+              "alt": "Răspuns corect, cu monede și XP"
+            },
+            {
+              "src": "projects/sodoquizz/5-questuri.png",
+              "alt": "Misiuni zilnice"
+            },
+            {
+              "src": "projects/sodoquizz/6-higher-lower.png",
+              "alt": "Modul Mai mult sau mai puțin"
+            },
+            {
+              "src": "projects/sodoquizz/7-multiplayer.png",
+              "alt": "Holul multiplayer live"
+            },
+            {
+              "src": "projects/sodoquizz/8-pariu.png",
+              "alt": "Pariu înainte de un meci multiplayer"
+            }
+          ],
+          "code": {
+            "lines": 83411,
+            "files": 332,
+            "tests": 595,
+            "langs": [
+              {
+                "name": "Dart",
+                "lines": 78192
+              },
+              {
+                "name": "Python",
+                "lines": 3452
+              },
+              {
+                "name": "JavaScript",
+                "lines": 1144
+              },
+              {
+                "name": "Other",
+                "lines": 623
+              }
+            ]
+          },
+          "tech": [
+            "Un singur cod Flutter pentru Android și web.",
+            "Backend Firebase: Firestore, Auth, Cloud Functions, Messaging, Remote Config, App Check și Crashlytics.",
+            "Camere multiplayer în timp real pentru până la 11 jucători.",
+            "595 de teste automate în 73 de fișiere.",
+            "Unelte Python pentru imagini, muzică și sunete generate și întreținerea bazei de date.",
+            "Versiunea web este construită și publicată automat cu GitHub Actions."
+          ]
+        }
+      ]
+    }
+  ]
+}
