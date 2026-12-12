@@ -469,12 +469,12 @@ const current = categories.find((c) => path === `/${c.slug}` || path.startsWith(
   }
   .m-social .m-dc {
     display: flex;
-    flex: 1 1 40%;
+    flex: 1 1 calc(50% - 5px);
     align-items: center;
     gap: 10px;
     padding: 0 14px;
   }
-  .m-dc span {
+  .m-dc > span {
     display: grid;
     line-height: 1.15;
     text-align: left;
