@@ -2,6 +2,7 @@
 // Pagina unei lumi (folosită de pages/[category].astro și pages/ro/[category].astro); limba vine din adresă.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
 import { useSite } from '../data/universe';
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 const { categories, paletteVars, projectHref, statusLabel, url, t } = useSite(Astro.url);
 const c = categories.find((x) => x.slug === Astro.props.slug)!;
 const live = c.projects.filter((p) => p.status === 'live').length;
+const v = c.soon ? null : c.video;
 ---
 
 <Base title={`${c.name} | SODOBERKI`} description={c.intro}>
@@ -78,6 +80,33 @@ const live = c.projects.filter((p) => p.status === 'live').length;
         ))
       }
     </div>}
+
+    {
+      v && (
+        <figure class="video reveal">
+          <button
+            type="button"
+            class="video-box"
+            data-yt={v.youtube}
+            data-title={v.title}
+            aria-label={`${t.playVideo}: ${v.title}`}
+          >
+            {v.poster ? (
+              <Image src={v.poster.src} alt="" widths={[480, 800, 1280]} sizes="(max-width: 900px) 100vw, 860px" loading="lazy" />
+            ) : (
+              <img src={`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`} alt="" loading="lazy" />
+            )}
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+            </span>
+          </button>
+          <figcaption>
+            <span class="v-title" data-edit={`${c.path}/video/title`}>{v.title}</span>
+            <a href={`https://youtu.be/${v.youtube}`} target="_blank" rel="noopener">YouTube <Icon name="arrow-right" size={14} /></a>
+          </figcaption>
+        </figure>
+      )
+    }
   </section>
 
 </Base>
@@ -193,6 +222,89 @@ const live = c.projects.filter((p) => p.status === 'live').length;
       opacity: 0;
       scale: 0.85;
     }
+  }
+
+  /* ---------- clipul (YouTube se încarcă abia la clic: pe pagină e doar coperta) ---------- */
+  .video {
+    max-width: 860px;
+    margin: 56px auto 0;
+  }
+  .video-box {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0b0a14;
+    cursor: pointer;
+    box-shadow: 0 24px 70px -30px var(--glow, rgba(139, 92, 246, 0.6));
+  }
+  .video-box :global(img),
+  .video-box :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  .video-box :global(img) {
+    transition: scale 0.5s var(--ease), filter 0.3s;
+    filter: brightness(0.82);
+  }
+  .video-box:hover :global(img),
+  .video-box:focus-visible :global(img) {
+    scale: 1.03;
+    filter: brightness(0.95);
+  }
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.08), 0 10px 40px -6px var(--glow, rgba(139, 92, 246, 0.7));
+    transition: scale 0.25s var(--ease);
+  }
+  .play svg {
+    margin-left: 4px;
+  }
+  .video-box:hover .play {
+    scale: 1.08;
+  }
+  .video-box.on {
+    cursor: auto;
+  }
+  .video figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+    padding: 0 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .v-title {
+    color: #e9e4ff;
+    font-weight: 600;
+  }
+  .video figcaption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .video figcaption a:hover {
+    color: #fff;
   }
 
   /* ---------- proiectele ---------- */
@@ -348,3 +460,26 @@ const live = c.projects.filter((p) => p.status === 'live').length;
     }
   }
 </style>
+
+<script>
+  // clic pe copertă: abia acum vine playerul YouTube (fără cookie-uri), pornit direct
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.video-box[data-yt]')) {
+    b.addEventListener(
+      'click',
+      () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+        f.title = b.dataset.title || 'Video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        // iframe-ul nu poate sta într-un buton: coperta e înlocuită cu o cutie simplă
+        const box = document.createElement('div');
+        box.className = b.className + ' on';
+        for (const a of b.getAttributeNames()) if (a.startsWith('data-astro-cid')) box.setAttribute(a, '');
+        box.append(f);
+        b.replaceWith(box);
+      },
+      { once: true },
+    );
+  }
+</script>

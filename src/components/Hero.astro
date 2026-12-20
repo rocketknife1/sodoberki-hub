@@ -5,13 +5,64 @@ import Graffiti from './Graffiti.astro';
 import '@fontsource/sedgwick-ave-display';
 import { useSite } from '../data/universe';
 const { site } = useSite(Astro.url);
+
+// Rețeaua de paralele și meridiane de pe planetă (calculată o dată, la build): sfera de 1100 px, înclinată spre noi,
+// așa că polul cade chiar sub S, iar liniile se strâng spre el. Se văd doar fețele dinspre noi.
+const R = 1100;
+const tilt = (24 * Math.PI) / 180;
+const pt = (lat: number, lon: number) => {
+  const [a, o] = [(lat * Math.PI) / 180, (lon * Math.PI) / 180];
+  const x = Math.cos(a) * Math.sin(o);
+  const y = Math.sin(a);
+  const z = Math.cos(a) * Math.cos(o);
+  const yv = y * Math.cos(tilt) - z * Math.sin(tilt);
+  const zv = y * Math.sin(tilt) + z * Math.cos(tilt);
+  return zv > 0 ? `${(R + R * x).toFixed(1)},${(R - R * yv).toFixed(1)}` : null;
+};
+const line = (pts: (string | null)[]) => {
+  let d = '';
+  let pen = false;
+  for (const p of pts) {
+    if (!p) {
+      pen = false;
+      continue;
+    }
+    d += (pen ? 'L' : 'M') + p;
+    pen = true;
+  }
+  return d;
+};
+const range = (a: number, b: number, s: number) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
+const parallels = [86, 82, 77, 71, 64, 56, 47, 37, 26].map((lat) => line(range(-180, 180, 3).map((lon) => pt(lat, lon)))).join('');
+const meridians = range(0, 350, 15)
+  .map((lon) => line(range(-10, 88, 2).map((lat) => pt(lat, lon))))
+  .join('');
+const pole = pt(90, 0)!.split(',').map(Number);
 ---
 
 <section class="hero">
   <div class="visual" aria-hidden="true">
     <div class="nebula n1"></div>
     <div class="nebula n2"></div>
-    <div class="horizon"></div>
+    <div class="atmo"></div>
+    <div class="horizon">
+      <svg class="grid" viewBox={`0 0 ${2 * R} ${2 * R}`}>
+        <defs>
+          <radialGradient id="grid-fade" gradientUnits="userSpaceOnUse" cx={pole[0]} cy={pole[1]} r="820">
+            <stop offset="0" stop-color="#fff"></stop>
+            <stop offset="0.45" stop-color="#fff" stop-opacity="0.45"></stop>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+          </radialGradient>
+          <mask id="grid-mask"><rect width="100%" height="100%" fill="url(#grid-fade)"></rect></mask>
+        </defs>
+        <g mask="url(#grid-mask)">
+          <path class="mer" d={meridians}></path>
+          <path class="par" d={parallels}></path>
+        </g>
+      </svg>
+      <span class="beacon" style={`left:${pole[0]}px;top:${pole[1]}px`}><i></i><i></i></span>
+    </div>
+    <div class="glint"><i></i></div>
     <div class="flare"></div>
     <div class="hero-logo">
       <div class="float">
@@ -174,6 +225,109 @@ const { site } = useSite(Astro.url);
       0 -80px 190px 0 rgba(91, 33, 182, 0.5);
     animation: horizon-in 2s var(--ease) both;
   }
+  /* a doua linie a atmosferei, fină, puțin deasupra marginii planetei */
+  .atmo {
+    position: absolute;
+    width: 2236px;
+    height: 2236px;
+    left: calc(var(--x) - 1118px);
+    top: calc(var(--hz) - 18px);
+    border-radius: 50%;
+    border: 1px solid rgba(196, 181, 253, 0.22);
+    -webkit-mask: linear-gradient(90deg, transparent 30%, #000 44%, #000 56%, transparent 70%);
+    mask: linear-gradient(90deg, transparent 30%, #000 44%, #000 56%, transparent 70%);
+    animation: horizon-in 2s var(--ease) both;
+  }
+  .horizon {
+    overflow: hidden;
+  }
+  /* rețeaua de pe planetă: meridianele se strâng în polul de sub S */
+  .grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .mer {
+    stroke: rgba(167, 139, 250, 0.26);
+    stroke-width: 1;
+  }
+  .par {
+    stroke: rgba(196, 181, 253, 0.32);
+    stroke-width: 1.1;
+  }
+  /* polul: un punct de lumină și două unde care pleacă din el, ca un semnal */
+  .beacon {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+  .beacon::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f5f0ff;
+    box-shadow: 0 0 12px 4px rgba(196, 167, 255, 0.85), 0 0 40px 12px rgba(139, 92, 246, 0.5);
+  }
+  .beacon i {
+    position: absolute;
+    left: -160px;
+    top: -36px;
+    width: 320px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(221, 214, 254, 0.7);
+    opacity: 0;
+    animation: ping 5s cubic-bezier(0.2, 0.6, 0.3, 1) 3.4s infinite;
+  }
+  .beacon i + i {
+    animation-delay: 5.9s;
+  }
+  @keyframes ping {
+    0% {
+      opacity: 0;
+      scale: 0.05;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+  /* o sclipire care alunecă încet pe marginea planetei (doar rotire, ieftin) */
+  .glint {
+    position: absolute;
+    left: var(--x);
+    top: calc(var(--hz) + 1100px);
+    width: 0;
+    height: 0;
+    animation: glint 16s ease-in-out 2.5s infinite alternate both;
+  }
+  .glint i {
+    position: absolute;
+    left: -130px;
+    top: -1104px;
+    width: 260px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff, rgba(233, 213, 255, 0.6) 40%, transparent);
+  }
+  @keyframes glint {
+    from {
+      rotate: -34deg;
+    }
+    to {
+      rotate: 34deg;
+    }
+  }
   .flare {
     position: absolute;
     left: var(--x);
@@ -253,6 +407,10 @@ const { site } = useSite(Astro.url);
     .moon {
       display: none;
     }
+    .beacon i,
+    .glint {
+      display: none;
+    }
   }
   /* hero-ul ieșit din ecran: animațiile stau (scriptul de jos pune clasa) */
   .hero.off :global(*) {
@@ -295,6 +453,9 @@ const { site } = useSite(Astro.url);
     .visual {
       --x: 50%;
       --hz: 44%;
+    }
+    .grid {
+      opacity: 0.6;
     }
     .hero-logo {
       top: 25%;

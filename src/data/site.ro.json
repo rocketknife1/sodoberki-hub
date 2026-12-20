@@ -14,8 +14,7 @@
     "discordUser": "sodoberki",
     "discordProfile": "https://discord.com/users/1210954500433645689",
     "discordInvite": "https://discord.gg/6bhpm85v48",
-    "steam": "https://steamcommunity.com/profiles/76561198079233297",
-    "instagram": "https://www.instagram.com/sodoberki/"
+    "steam": "https://steamcommunity.com/profiles/76561198079233297"
   },
   "categories": [
     {
@@ -504,7 +503,15 @@
             "Același nume DNS dinamic ca la serverul CS 1.6, pe portul 27020."
           ]
         }
-      ]
+      ],
+      "video": {
+        "youtube": "Lx5j0Gb0phA",
+        "title": "Serverele noastre în 90 de secunde",
+        "poster": {
+          "src": "projects/cs16/video.webp",
+          "alt": "Serverele noastre în 90 de secunde"
+        }
+      }
     },
     {
       "slug": "development",
@@ -523,7 +530,7 @@
           "slug": "nest",
           "name": "NEST Valea Jiului",
           "kind": "web",
-          "status": "live",
+          "status": "beta",
           "url": "nest · valea jiului",
           "summary": "Un portal comunitar pentru cele șase orașe din Valea Jiului.",
           "tagline": "Un portal comunitar pentru cele șase orașe din Valea Jiului: vreme, evenimente, locuri și ajutor.",
@@ -611,7 +618,7 @@
           "slug": "bloom",
           "name": "Florăria Bloom",
           "kind": "web",
-          "status": "live",
+          "status": "beta",
           "url": "bloom · florărie",
           "summary": "Un site de florărie cu comenzi pe WhatsApp și hartă 3D a traseelor.",
           "tagline": "Un site pentru o florărie locală, cu comenzi pe WhatsApp și hartă 3D a traseelor.",
@@ -770,7 +777,7 @@
           "slug": "organizer",
           "name": "Organizator",
           "kind": "phone",
-          "status": "beta",
+          "status": "personal",
           "summary": "O aplicație personală de Android pentru viața de zi cu zi: medicamente, bani, treburi, documente și altele.",
           "tagline": "Viața de zi cu zi într-o singură aplicație de Android: medicamente, bani, treburi și documente.",
           "tags": [
@@ -886,7 +893,7 @@
           "slug": "sodo-jobs",
           "name": "Sodo Jobs",
           "kind": "jobs",
-          "status": "personal",
+          "status": "beta",
           "summary": "Un dublu-clic adună anunțuri de angajare, aruncă gunoiul și înșelătoriile și le ordonează pe restul cu AI.",
           "tagline": "Căutat de job fără douăzeci de tab-uri deschise: mii de anunțuri adunate, filtrate, notate și explicate.",
           "tags": [

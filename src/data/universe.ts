@@ -94,6 +94,8 @@ export interface Category {
   palette: { a: string; b: string; glow: string };
   /** „în construcție”: lumea rămâne pe site, dar fără proiecte (nici pagini, nici în liste sau la numărători) */
   soon: boolean;
+  /** clipul de prezentare al lumii (YouTube, se încarcă doar la clic) */
+  video: { youtube: string; title: string; poster: Pic | null } | null;
   projects: Project[];
   /** unde stă în site.json, pentru editor (ex. "categories/2") */
   path: string;
@@ -157,6 +159,13 @@ function pic(v: unknown, n: number, where: string): Pic | null {
     return null;
   }
   return { src, path, alt: str(o.alt), n };
+}
+
+function video(v: unknown, where: string) {
+  const o = obj(v);
+  const youtube = str(o.youtube).trim();
+  if (!/^[\w-]{11}$/.test(youtube)) return null;
+  return { youtube, title: str(o.title), poster: o.poster ? pic(o.poster, 0, `${where}/poster`) : null };
 }
 
 function project(v: unknown, path: string, used: Set<string>, lang: Lang): Project {
@@ -234,6 +243,7 @@ function build(rawData: unknown, lang: Lang) {
       icon: oneOf(c.icon, ['community', 'gaming', 'development', 'games'] as const, 'development'),
       palette: { a: color(palette.a, '#c4b5fd'), b: color(palette.b, '#6d28d9'), glow: color(palette.glow, 'rgba(168, 85, 247, 0.6)') },
       soon: c.soon === true,
+      video: video(c.video, `${path}/video`),
       projects: arr(c.projects).map((p, pi) => project(p, `${path}/projects/${pi}`, used, lang)),
       path,
     };
@@ -261,7 +271,6 @@ function build(rawData: unknown, lang: Lang) {
     discordProfile: safeHref(so.discordProfile),
     discordInvite: safeHref(so.discordInvite),
     steam: safeHref(so.steam),
-    instagram: safeHref(so.instagram),
   };
 
   // doar ce se arată pe site (fără proiectele `hidden` și fără cele din lumile `soon`)

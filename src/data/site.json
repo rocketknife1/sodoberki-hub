@@ -14,8 +14,7 @@
     "discordUser": "sodoberki",
     "discordProfile": "https://discord.com/users/1210954500433645689",
     "discordInvite": "https://discord.gg/6bhpm85v48",
-    "steam": "https://steamcommunity.com/profiles/76561198079233297",
-    "instagram": "https://www.instagram.com/sodoberki/"
+    "steam": "https://steamcommunity.com/profiles/76561198079233297"
   },
   "categories": [
     {
@@ -504,7 +503,15 @@
             "The same dynamic DNS name as the CS 1.6 server, on port 27020."
           ]
         }
-      ]
+      ],
+      "video": {
+        "youtube": "Lx5j0Gb0phA",
+        "title": "Our servers in 90 seconds",
+        "poster": {
+          "src": "projects/cs16/video.webp",
+          "alt": "Our servers in 90 seconds"
+        }
+      }
     },
     {
       "slug": "development",
@@ -523,7 +530,7 @@
           "slug": "nest",
           "name": "NEST Valea Jiului",
           "kind": "web",
-          "status": "live",
+          "status": "beta",
           "url": "nest · valea jiului",
           "summary": "A community portal for the six towns of the Jiu Valley.",
           "tagline": "A community portal for the six towns of the Jiu Valley: weather, events, places and help.",
@@ -611,7 +618,7 @@
           "slug": "bloom",
           "name": "Bloom Flower Shop",
           "kind": "web",
-          "status": "live",
+          "status": "beta",
           "url": "bloom · flower shop",
           "summary": "A florist website with WhatsApp ordering and a 3D route map.",
           "tagline": "A website for a local flower shop, with WhatsApp ordering and a 3D route map.",
@@ -777,7 +784,7 @@
           "slug": "organizer",
           "name": "Organizer",
           "kind": "phone",
-          "status": "beta",
+          "status": "personal",
           "summary": "A personal Android app for everyday life: medicine, money, chores, documents and more.",
           "tagline": "Everyday life in one Android app: medicine, money, chores and documents.",
           "tags": [
@@ -893,7 +900,7 @@
           "slug": "sodo-jobs",
           "name": "Sodo Jobs",
           "kind": "jobs",
-          "status": "personal",
+          "status": "beta",
           "summary": "One double-click gathers job ads, throws out the junk and scams, and ranks the rest with AI.",
           "tagline": "Job hunting without twenty open tabs: thousands of ads gathered, filtered, scored and explained.",
           "tags": [
