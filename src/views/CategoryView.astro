@@ -83,7 +83,7 @@ const v = c.soon ? null : c.video;
 
     {
       v && (
-        <figure class="video reveal">
+        <figure class="video reveal" id="video">
           <button
             type="button"
             class="video-box"
@@ -226,6 +226,7 @@ const v = c.soon ? null : c.video;
 
   /* ---------- clipul (YouTube se încarcă abia la clic: pe pagină e doar coperta) ---------- */
   .video {
+    scroll-margin-top: 110px;
     max-width: 860px;
     margin: 56px auto 0;
   }
