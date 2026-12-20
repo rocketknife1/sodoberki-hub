@@ -38,6 +38,47 @@ const meridians = range(0, 350, 15)
   .map((lon) => line(range(-10, 88, 2).map((lat) => pt(lat, lon))))
   .join('');
 const pole = pt(90, 0)!.split(',').map(Number);
+
+// Rețeaua de date: câteva „orașe” pe partea văzută a planetei, legate prin arce care ies din atmosferă,
+// pe care circulă pachete (vizite care vin spre polul de sub S, date care pleacă din el).
+const vec = (lat: number, lon: number): [number, number, number] => {
+  const [a, o] = [(lat * Math.PI) / 180, (lon * Math.PI) / 180];
+  return [Math.cos(a) * Math.sin(o), Math.sin(a), Math.cos(a) * Math.cos(o)];
+};
+const proj = ([x, y, z]: number[], k = 1) => {
+  const yv = y * Math.cos(tilt) - z * Math.sin(tilt);
+  return [R + R * k * x, R - R * k * yv];
+};
+const arc = (a: number[], b: number[], h: number) => {
+  // drumul pe sferă (slerp) ridicat la mijloc cu h
+  const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const w = Math.acos(Math.min(1, Math.max(-1, dot)));
+  let d = '';
+  for (let i = 0; i <= 40; i++) {
+    const s = i / 40;
+    const [ka, kb] = [Math.sin((1 - s) * w) / Math.sin(w), Math.sin(s * w) / Math.sin(w)];
+    const p = [ka * a[0] + kb * b[0], ka * a[1] + kb * b[1], ka * a[2] + kb * b[2]];
+    const [X, Y] = proj(p, 1 + h * Math.sin(Math.PI * s));
+    d += `${i ? 'L' : 'M'}${X.toFixed(1)},${Y.toFixed(1)}`;
+  }
+  return d;
+};
+const P90 = vec(90, 0);
+const C = [[66, -38], [58, -14], [71, 22], [52, 9], [61, 41], [74, -70], [49, -30], [55, 30], [79, 58]].map(([a, o]) => vec(a, o));
+const cities = C.map((c) => proj(c));
+// [de unde, până unde, înălțime, durată, întârziere]
+const links: [number[], number[], number, number, number][] = [
+  [C[0], P90, 0.05, 3.4, 0],
+  [P90, C[2], 0.045, 3, 1.1],
+  [C[3], P90, 0.06, 3.8, 2.3],
+  [P90, C[4], 0.05, 3.2, 0.6],
+  [C[5], P90, 0.04, 3.6, 1.8],
+  [C[1], C[3], 0.03, 2.6, 2.9],
+  [C[6], C[1], 0.025, 2.8, 0.3],
+  [C[7], C[4], 0.03, 2.9, 3.4],
+  [P90, C[8], 0.035, 2.7, 2.6],
+];
+const routes = links.map(([a, b, h, dur, delay]) => ({ d: arc(a, b, h), dur, delay }));
 ---
 
 <section class="hero">
@@ -59,6 +100,31 @@ const pole = pt(90, 0)!.split(',').map(Number);
           <path class="mer" d={meridians}></path>
           <path class="par" d={parallels}></path>
         </g>
+      </svg>
+      <canvas class="dots" width="2200" height="400"></canvas>
+      <svg class="net" viewBox={`0 0 ${2 * R} ${2 * R}`}>
+        <defs>
+          <linearGradient id="net-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#a78bfa" stop-opacity="0.15"></stop>
+            <stop offset="0.5" stop-color="#ddd6fe" stop-opacity="0.75"></stop>
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0.25"></stop>
+          </linearGradient>
+          <radialGradient id="net-p">
+            <stop offset="0" stop-color="#fff"></stop>
+            <stop offset="0.35" stop-color="#e9d5ff" stop-opacity="0.9"></stop>
+            <stop offset="1" stop-color="#a78bfa" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        {routes.map((r) => <path class="route" d={r.d} stroke="url(#net-g)"></path>)}
+        {cities.map(([x, y]) => <circle class="city" cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.6"></circle>)}
+        {
+          routes.map((r) => (
+            <circle r="9" fill="url(#net-p)" opacity="0">
+              <animateMotion dur={`${r.dur}s`} begin={`${3 + r.delay}s`} repeatCount="indefinite" path={r.d}></animateMotion>
+              <animate attributeName="opacity" dur={`${r.dur}s`} begin={`${3 + r.delay}s`} repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"></animate>
+            </circle>
+          ))
+        }
       </svg>
       <span class="beacon" style={`left:${pole[0]}px;top:${pole[1]}px`}><i></i><i></i></span>
     </div>
@@ -251,12 +317,55 @@ const pole = pt(90, 0)!.split(',').map(Number);
     stroke-linecap: round;
   }
   .mer {
-    stroke: rgba(167, 139, 250, 0.26);
+    stroke: rgba(167, 139, 250, 0.13);
     stroke-width: 1;
   }
   .par {
-    stroke: rgba(196, 181, 253, 0.32);
+    stroke: rgba(196, 181, 253, 0.16);
     stroke-width: 1.1;
+  }
+  /* continentele din puncte (desenate o dată, în scriptul de jos) și rețeaua de date */
+  .dots {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2200px;
+    height: 400px;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+  .dots.on {
+    opacity: 1;
+  }
+  .net {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    overflow: visible;
+  }
+  .route {
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+  .city {
+    fill: #f5f0ff;
+    stroke: rgba(196, 167, 255, 0.45);
+    stroke-width: 5;
+    animation: city 3.2s ease-in-out infinite alternate;
+  }
+  .city:nth-of-type(2n) {
+    animation-delay: -1.4s;
+  }
+  .city:nth-of-type(3n) {
+    animation-delay: -2.3s;
+  }
+  @keyframes city {
+    from {
+      opacity: 0.45;
+    }
   }
   /* polul: un punct de lumină și două unde care pleacă din el, ca un semnal */
   .beacon {
@@ -408,7 +517,8 @@ const pole = pt(90, 0)!.split(',').map(Number);
       display: none;
     }
     .beacon i,
-    .glint {
+    .glint,
+    .net circle[fill] {
       display: none;
     }
   }
@@ -457,6 +567,13 @@ const pole = pt(90, 0)!.split(',').map(Number);
     .grid {
       opacity: 0.6;
     }
+    /* pe telefon planeta e sub text: rețeaua de date mai stinsă */
+    .dots.on {
+      opacity: 0.45;
+    }
+    .net {
+      opacity: 0.6;
+    }
     .hero-logo {
       top: 25%;
       width: min(52vw, 240px);
@@ -470,10 +587,63 @@ const pole = pt(90, 0)!.split(',').map(Number);
 </style>
 
 <script>
+  // continentele planetei, din puncte: aceeași sferă și înclinare ca rețeaua din frontmatter; desenate o singură dată
+  const cv = document.querySelector<HTMLCanvasElement>('.hero .dots');
+  if (cv) {
+    const draw = () => {
+      const k = Math.min(window.devicePixelRatio || 1, 1.5);
+      cv.width = 2200 * k;
+      cv.height = 400 * k;
+      const g = cv.getContext('2d')!;
+      g.scale(k, k);
+      const R = 1100;
+      const t = (24 * Math.PI) / 180;
+      const [ct, st] = [Math.cos(t), Math.sin(t)];
+      const py = R - R * ct; // polul, pe ecran
+      // „uscatul”: câteva unde pe sferă, fixe, ca să iasă forme de continente
+      const land = (x: number, y: number, z: number) =>
+        Math.sin(x * 4.1 + 1.7) * Math.cos(y * 3.3 - 0.6) +
+        0.8 * Math.sin(z * 3.2 + x * 2.1 + 0.9) +
+        0.55 * Math.cos((x - y) * 7.3 + z * 4.4) +
+        0.4 * Math.sin(y * 11.7 - z * 9.1 + x * 5) +
+        0.3 * Math.sin(x * 17 + z * 13 - y * 6) +
+        0.22 * Math.cos(z * 23 - x * 19 + y * 7) +
+        0.15 * Math.sin(y * 31 + x * 27);
+      const step = 0.55;
+      for (let lat = 89.5; lat > 10; lat -= step) {
+        const a = (lat * Math.PI) / 180;
+        const ls = step / Math.max(Math.cos(a), 0.02);
+        for (let lon = -180; lon < 180; lon += ls) {
+          const o = (lon * Math.PI) / 180;
+          const x = Math.cos(a) * Math.sin(o);
+          const y = Math.sin(a);
+          const z = Math.cos(a) * Math.cos(o);
+          const zv = y * st + z * ct;
+          if (zv <= 0.02) continue;
+          const X = R + R * x;
+          const Y = R - R * (y * ct - z * st);
+          if (Y > 400) continue;
+          const v = land(x, y, z);
+          if (v < 0.25) continue;
+          const dist = Math.hypot(X - R, (Y - py) * 2.2);
+          const fade = Math.max(0, 1 - dist / 980) * Math.min(1, zv * 3);
+          if (fade <= 0.03) continue;
+          g.globalAlpha = fade * (v > 0.9 ? 0.95 : 0.6);
+          g.fillStyle = v > 0.9 ? '#ddd6fe' : '#a78bfa';
+          g.beginPath();
+          g.arc(X, Y, 1.1 + zv * 0.4, 0, 6.283);
+          g.fill();
+        }
+      }
+      cv.classList.add('on');
+    };
+    'requestIdleCallback' in window ? requestIdleCallback(draw, { timeout: 1500 }) : setTimeout(draw, 300);
+  }
+
   // când hero-ul iese din ecran, oprește animațiile lui (CSS + luna SMIL), ca să nu lucreze degeaba
   const hero = document.querySelector<HTMLElement>('.hero');
   if (hero) {
-    const svgs = [...hero.querySelectorAll<SVGSVGElement>('svg.orbit')];
+    const svgs = [...hero.querySelectorAll<SVGSVGElement>('svg.orbit, svg.net')];
     new IntersectionObserver(([e]) => {
       hero.classList.toggle('off', !e.isIntersecting);
       for (const s of svgs) e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations();
