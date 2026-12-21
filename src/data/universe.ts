@@ -228,9 +228,14 @@ const raws: Record<Lang, unknown> = { en: raw, ro: roFile ?? raw };
 
 function build(rawData: unknown, lang: Lang) {
   const data = obj(rawData);
+  // Ce se vede (lume „în curând”, proiect ascuns, status) vine DOAR din engleză: româna dă doar textele.
+  // Pe 21 dec 2026 Dezvoltare era „în curând” doar în română (`soon` uitat în site.ro.json).
+  const enCats = arr(obj(raw).categories);
   const usedCats = new Set<string>();
   const allCategories: Category[] = arr(data.categories).map((v, ci) => {
     const c = obj(v);
+    const enCat = obj(enCats[ci]);
+    const enProjects = arr(enCat.projects);
     const path = `categories/${ci}`;
     const name = str(c.name, 'World');
     const used = new Set<string>();
@@ -242,9 +247,12 @@ function build(rawData: unknown, lang: Lang) {
       intro: str(c.intro),
       icon: oneOf(c.icon, ['community', 'gaming', 'development', 'games'] as const, 'development'),
       palette: { a: color(palette.a, '#c4b5fd'), b: color(palette.b, '#6d28d9'), glow: color(palette.glow, 'rgba(168, 85, 247, 0.6)') },
-      soon: c.soon === true,
+      soon: enCat.soon === true,
       video: video(c.video, `${path}/video`),
-      projects: arr(c.projects).map((p, pi) => project(p, `${path}/projects/${pi}`, used, lang)),
+      projects: arr(c.projects).map((p, pi) => {
+        const enP = obj(enProjects[pi]);
+        return project({ ...obj(p), status: enP.status, hidden: enP.hidden }, `${path}/projects/${pi}`, used, lang);
+      }),
       path,
     };
   });
